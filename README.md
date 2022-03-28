@@ -3,7 +3,7 @@
     <img alt="Module: Spieleprogrammierung" src="https://img.shields.io/badge/Module-Spieleprogrammierung-blueviolet?style=for-the-badge" />
     <img alt="Lecturer: Prof. Dr.-Ing. Knut Hartmann" src="https://img.shields.io/badge/Lecturer-Prof. Dr.--Ing. Knut Hartmann-blue?style=for-the-badge&link=http://gitlab.inf.fh-flensburg.de/hartmannk" /><br/>
     <img alt="Made with Unity" src="https://img.shields.io/badge/Made%20with-Unity 2020.3 LTS-darkblue?style=for-the-badge&link=https://processing.org/" target="_blank" />
-    <img alt="Gluten Free" src="https://img.shields.io/badge/Gluten-Free-008080?style=for-the-badge"/>
+    <img alt="Lactose Free" src="https://img.shields.io/badge/Lactose-Free-008080?style=for-the-badge"/>
 </p>
 
 
