@@ -6,28 +6,34 @@ using UnityEngine.InputSystem;
 
 public class PlayerBallControl : MonoBehaviour
 {
-    // Player properties
-    private Rigidbody rigidbody;
+    // Player metric properties
+    private Rigidbody _rigidbody;
+    private Collider _collider;
+    private float currentJumpForce;
     
-    // Movement
-    private float movementX, movementY;
-    private float originalDrag;
-    [Min(5)] 
-    public float baseBreakDrag = 5;
+    // Movement metrics
+    private bool _isMoving = false;
+    private float _movementX, _movementY;
+    // Movement parameter properties
     [Range(0.0f, 15.0f)] 
     public float speedFactor = 1;
     [Range(0.0f, 1.0f)] 
-    float breakFactor = 0.25f;
+    public float breakFactor = 0.25f;
     
-    // Jumping
+    // Jumping metrics
+    private bool _isJumping = false;
+    private float _elapsedJumpActionTime = 0;
+    // Jumping parameter properties
     [Range(0.0f,15.0f)]
     public float maxJumpingForce = 1;
-
+    [Range(0.0f,2.0f)]
+    public float maxJumpingTime = 0.1f;
+    
     // Start is called before the first frame update
     void Start()
     {
-        rigidbody = GetComponent<Rigidbody>();
-        originalDrag = rigidbody.drag;
+        _rigidbody = GetComponent<Rigidbody>();
+        _collider = GetComponent<Collider>();
     }
 
     /// <summary>
@@ -39,25 +45,27 @@ public class PlayerBallControl : MonoBehaviour
         // Get vector from input system
         var movementVector = context.ReadValue<Vector2>();
 
-        Debug.Log(context);
-        
         // Check for context state
-        if (context.started)
+        if (context.started && IsGrounded())
         {
-            rigidbody.drag = originalDrag;
-            movementX = movementVector.x * 50;
-            movementY = movementVector.y * 50;
+            _isMoving = true;
+            _movementX = movementVector.x * 50;
+            _movementY = movementVector.y * 50;
         }
-        else if (context.performed)
+        else if (context.performed && IsGrounded())
         {
-            movementX = movementVector.x;
-            movementY = movementVector.y;
+            _movementX = movementVector.x;
+            _movementY = movementVector.y;
         }
-        else if (context.canceled)
+        else if (context.canceled && IsGrounded())
         {
-            movementX = movementVector.x * 0.1f;
-            movementY = movementVector.y * 0.1f;
-            rigidbody.drag = speedFactor < 2 ? baseBreakDrag : baseBreakDrag * (speedFactor * breakFactor);
+            _movementX = 0;
+            _movementY = 0;
+        }
+        
+        if (!context.action.inProgress)
+        {
+            _isMoving = false;
         }
     }
 
@@ -67,15 +75,20 @@ public class PlayerBallControl : MonoBehaviour
     /// <param name="context">Information provided to action callbacks about what triggered an action.</param>
     public void OnJump(InputAction.CallbackContext context)
     {
-        Debug.Log(context);
-        
-        if (context.started)
+        if (context.started && IsGrounded())
         {
-            rigidbody.AddForce(0, speedFactor, 0, ForceMode.Impulse);
+            currentJumpForce = maxJumpingForce * 0.2f;
+            _isJumping = true;
+            _elapsedJumpActionTime = 0;
+        } else if (context.performed && _isJumping)
+        {
+            currentJumpForce = maxJumpingForce * 0.009f;
         } else if (context.canceled)
         {
-            var velocity = rigidbody.velocity;
-            rigidbody.velocity = new Vector3(velocity.x, velocity.y * 0.25f, velocity.z);
+            _isJumping = false;
+            currentJumpForce = 0;
+            _movementX = 0;
+            _movementY = 0;
         }
     }
 
@@ -88,9 +101,42 @@ public class PlayerBallControl : MonoBehaviour
         Debug.Log(context);
     }
 
+    private void Update()
+    {
+        if (_isJumping == true)
+        {
+            _rigidbody.AddForce(0, currentJumpForce, 0, ForceMode.Impulse);
+            _elapsedJumpActionTime += Time.deltaTime;
+        }
+        if (_elapsedJumpActionTime > maxJumpingTime)
+        {
+            _isJumping = false;
+            _elapsedJumpActionTime = 0;
+        }
+        
+    }
+
     private void FixedUpdate()
     {
-        var movement = new Vector3(movementX, 0.0f, movementY);
-        rigidbody.AddForce(movement * speedFactor);
+        var movement = new Vector3(_movementX, 0.0f, _movementY);
+        _rigidbody.AddForce(movement * speedFactor);
+        
+        if (!_isMoving && !_isJumping && IsGrounded() && _rigidbody.velocity.magnitude > 0)
+        {
+            _rigidbody.velocity *= 0.90f;
+        }
     }
+
+    #region Utilities
+
+    private bool IsGrounded()
+    {
+        var distanceToFloor = _collider.bounds.extents.y;
+        var position = transform.position;
+        Debug.DrawRay(position, -Vector3.up * (distanceToFloor + 0.1f));
+        return Physics.Raycast(position, -Vector3.up, distanceToFloor + 0.1f);
+    }
+
+    #endregion
+    
 }
