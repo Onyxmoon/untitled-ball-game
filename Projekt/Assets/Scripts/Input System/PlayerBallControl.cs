@@ -23,11 +23,12 @@ public class PlayerBallControl : MonoBehaviour
     // Jumping metrics
     private bool _isJumping = false;
     private float _elapsedJumpActionTime = 0;
+    private bool _canWallJump = false;
     // Jumping parameter properties
     [Range(0.0f,15.0f)]
-    public float maxJumpingForce = 1;
+    public float maxJumpingForce = 12;
     [Range(0.0f,2.0f)]
-    public float maxJumpingTime = 0.1f;
+    public float maxJumpingTime = 0.2f;
     
     // Start is called before the first frame update
     void Start()
@@ -89,6 +90,36 @@ public class PlayerBallControl : MonoBehaviour
             currentJumpForce = 0;
             _movementX = 0;
             _movementY = 0;
+        }
+
+        if (context.started && !IsGrounded() && _canWallJump)
+        {
+            Debug.Log("WALL JUMP POSSIBLE");
+        }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="other"></param>
+    private void OnTriggerEnter(Collider other)
+    {
+        Debug.Log(other);
+        if (other.tag == "Allowed Walljump")
+        {
+            _canWallJump = true;
+        }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="other"></param>
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.tag == "Allowed Walljump")
+        {
+            _canWallJump = false;
         }
     }
 
