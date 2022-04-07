@@ -510,7 +510,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 494750963, guid: 97f4ceb84955a1a46b2aeb159d99a64e, type: 3}
       propertyPath: easeInOutRange
-      value: 1
+      value: 0.41
       objectReference: {fileID: 0}
     - target: {fileID: 494750968, guid: 97f4ceb84955a1a46b2aeb159d99a64e, type: 3}
       propertyPath: m_Constraints
