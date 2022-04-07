@@ -82,7 +82,7 @@ public class PlayerBallControl : MonoBehaviour
             _elapsedJumpActionTime = 0;
         } else if (context.performed && _isJumping)
         {
-            currentJumpForce = maxJumpingForce * 0.009f;
+            currentJumpForce = maxJumpingForce * 0.05f;
         } else if (context.canceled)
         {
             _isJumping = false;
@@ -103,16 +103,7 @@ public class PlayerBallControl : MonoBehaviour
 
     private void Update()
     {
-        if (_isJumping == true)
-        {
-            _rigidbody.AddForce(0, currentJumpForce, 0, ForceMode.Impulse);
-            _elapsedJumpActionTime += Time.deltaTime;
-        }
-        if (_elapsedJumpActionTime > maxJumpingTime)
-        {
-            _isJumping = false;
-            _elapsedJumpActionTime = 0;
-        }
+        
         
     }
 
@@ -124,6 +115,17 @@ public class PlayerBallControl : MonoBehaviour
         if (!_isMoving && !_isJumping && IsGrounded() && _rigidbody.velocity.magnitude > 0)
         {
             _rigidbody.velocity *= 0.90f;
+        }
+        
+        if (_isJumping == true)
+        {
+            _rigidbody.AddForce(0, currentJumpForce, 0, ForceMode.Impulse);
+            _elapsedJumpActionTime += Time.deltaTime;
+        }
+        if (_elapsedJumpActionTime > maxJumpingTime)
+        {
+            _isJumping = false;
+            _elapsedJumpActionTime = 0;
         }
     }
 
