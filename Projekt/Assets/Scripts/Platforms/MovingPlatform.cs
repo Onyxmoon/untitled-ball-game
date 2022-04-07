@@ -34,7 +34,6 @@ public class MovingPlatform : MonoBehaviour
         Vector3 currentPosition = transform.position;
         Vector3 EaseModifier = new Vector3(1, 1, 1);
         // X
-        // TODO: function for negative movement (endPos < OriginPos)
         if (currentPosition.x >= highPos.x)
         {
             // X Max
@@ -53,9 +52,9 @@ public class MovingPlatform : MonoBehaviour
         {
             EaseModifier.x = (highPos.x - currentPosition.x) / (pathLength.x * easeInOutRange / 0.5f);
         }
-        float test = (Mathf.Abs(0.5f * Mathf.Sin((0.5f) * Mathf.PI * EaseModifier.x))) +0.5f;
-        internalSpeed.x = test * internalSpeedModifier.x * speed.x;
-        Debug.Log(test);
+        float EaseSpeedModifier = (Mathf.Abs(0.9f * Mathf.Sin((0.5f) * Mathf.PI * EaseModifier.x))) +0.1f;
+        internalSpeed.x = EaseSpeedModifier * internalSpeedModifier.x * Mathf.Abs(speed.x);
+        Debug.Log(EaseSpeedModifier);
         // TODO: Prevent it from going over the maximum and minimum
         rb.MovePosition(currentPosition + internalSpeed);
     }
