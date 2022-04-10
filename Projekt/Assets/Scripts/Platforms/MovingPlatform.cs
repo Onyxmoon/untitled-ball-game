@@ -4,23 +4,68 @@ using UnityEngine;
 
 public class MovingPlatform : MonoBehaviour
 {
-    public Vector3 speed = new Vector3(0, 0, 0);
-    public Vector3 pathLength = new Vector3(0, 0, 0);
-    [Range(0.001f, 1.0f)]
-    public float easeInOutRange = 0.1f;
+    public Vector3 startPosPath = new Vector3(0, 0, 0);
+    public Vector3 endPosPath = new Vector3(0, 0, 0);
+    public Vector3 movementTime = new Vector3(0, 0, 0);
+
+    public bool easeInOut;
+    public bool easeInMiddle;
+
+
+    [Range(0.0f, 1.0f)]
+    public float platformStartingPosition = 0.0f;
     
     private Rigidbody rb;
     
-    private Vector3 internalSpeedModifier = new Vector3(1.0f, 1.0f, 1.0f);
-    private Vector3 internalSpeed;
     private Vector3 lowPos = new Vector3(0, 0, 0);
     private Vector3 highPos = new Vector3(0, 0, 0);
+    private Vector3 distances = new Vector3(0, 0, 0);
 
+    private AnimationCurve positionCurve;
+    private Vector3 elapsedTime = new Vector3(0, 0, 0);
+    private Vector3 evaluatedSpeed = new Vector3(0, 0, 0);
+    private Vector3 internalMovement;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         initLowPosHighPost();
+        distances.x = Mathf.Abs(highPos.x - lowPos.x);
+        distances.y = Mathf.Abs(highPos.y - lowPos.y);
+        distances.z = Mathf.Abs(highPos.z - lowPos.z);
+
+        // Setting the Position the platform will start in by adjusting the time it is starting with
+        elapsedTime = new Vector3(platformStartingPosition * movementTime.x, platformStartingPosition * movementTime.y, platformStartingPosition * movementTime.z);
+        
+        if(easeInOut) {
+            if(easeInMiddle)
+            {   
+                
+                float middleTangent = 0.5f;
+                float middleWeight = 1.0f/3.0f;
+                Keyframe[] keyframes = new Keyframe[3];
+                keyframes[0] = new Keyframe(0.0f, 0.0f);
+                keyframes[1] = new Keyframe(0.5f, 0.5f);
+                keyframes[2] = new Keyframe(1.0f, 1.0f);
+                keyframes[0].weightedMode = WeightedMode.Both;
+                keyframes[1].weightedMode = WeightedMode.Both;
+                keyframes[2].weightedMode = WeightedMode.Both;
+                keyframes[1].inTangent = middleTangent;
+                keyframes[1].outTangent = middleTangent;
+                keyframes[1].inWeight = middleWeight;
+                keyframes[1].outWeight = middleWeight;
+
+                positionCurve = new AnimationCurve(keyframes);
+            } else if (!easeInMiddle){
+                positionCurve = AnimationCurve.EaseInOut(0.0f, 0.0f, 1.0f, 1.0f);
+            }
+            
+        }
+        else if(!easeInOut) {
+            positionCurve = AnimationCurve.Linear(0.0f, 0.0f, 1.0f, 1.0f);
+        }
+        positionCurve.preWrapMode = WrapMode.PingPong;
+        positionCurve.postWrapMode = WrapMode.PingPong;
 
 
     }
@@ -31,43 +76,49 @@ public class MovingPlatform : MonoBehaviour
     }
     void FixedUpdate()
     {
-        Vector3 currentPosition = transform.position;
-        Vector3 EaseModifier = new Vector3(1, 1, 1);
-        // X
-        if (currentPosition.x >= highPos.x)
-        {
-            // X Max
-            internalSpeedModifier.x = -1.0f;
+        // Preventing the platform to evaluate Movement with the Speed 0 even if the movement is 0 itself.
+        if(movementTime.x != 0) {
+        evaluatedSpeed.x = Mathf.Abs(elapsedTime.x/movementTime.x);
         }
-        if (currentPosition.x <= lowPos.x)
-        {
-            //X Min
-            internalSpeedModifier.x = 1.0f;
+        if(movementTime.y != 0) {
+        evaluatedSpeed.y = Mathf.Abs(elapsedTime.y/movementTime.y);
         }
-        if (currentPosition.x <= lowPos.x +(easeInOutRange * pathLength.x * 0.5f))
-        {
-            EaseModifier.x = (currentPosition.x - lowPos.x) / (pathLength.x * easeInOutRange / 0.5f);
+        if(movementTime.z != 0) {
+        evaluatedSpeed.z = Mathf.Abs(elapsedTime.z/movementTime.z);
         }
-        if (currentPosition.x >= highPos.x - (easeInOutRange * pathLength.x / 0.5f))
-        {
-            EaseModifier.x = (highPos.x - currentPosition.x) / (pathLength.x * easeInOutRange / 0.5f);
+
+        // Resetting elapsed Times after a full loop to prevent them to go to infinity
+        if(evaluatedSpeed.x >= 2.0f){
+            elapsedTime.x = 0.0f;
         }
-        float EaseSpeedModifier = (Mathf.Abs(0.9f * Mathf.Sin((0.5f) * Mathf.PI * EaseModifier.x))) +0.1f;
-        internalSpeed.x = EaseSpeedModifier * internalSpeedModifier.x * Mathf.Abs(speed.x);
-        Debug.Log(EaseSpeedModifier);
-        // TODO: Prevent it from going over the maximum and minimum
-        rb.MovePosition(currentPosition + internalSpeed);
+        if(evaluatedSpeed.y >= 2.0f){
+            elapsedTime.y = 0.0f;
+        }
+        if(evaluatedSpeed.z >= 2.0f){
+            elapsedTime.z = 0.0f;
+        }
+        
+        
+        internalMovement.x = positionCurve.Evaluate(evaluatedSpeed.x) * distances.x;
+        internalMovement.y = positionCurve.Evaluate(evaluatedSpeed.y) * distances.y;
+        internalMovement.z = positionCurve.Evaluate(evaluatedSpeed.z) * distances.z;
+        rb.MovePosition(lowPos + internalMovement);
+        elapsedTime.x += Time.deltaTime;
+        elapsedTime.y += Time.deltaTime;
+        elapsedTime.z += Time.deltaTime;
+        
     }
 
 
 
     void initLowPosHighPost()
     {
-        lowPos.x = pathLength.x > 0.0f ? transform.position.x : transform.position.x + pathLength.x;
-        lowPos.y = pathLength.y > 0.0f ? transform.position.y : transform.position.y + pathLength.y;
-        lowPos.z = pathLength.z > 0.0f ? transform.position.z : transform.position.z + pathLength.z;
-        highPos.x = pathLength.x > 0.0f ? transform.position.x + pathLength.x : transform.position.x;
-        highPos.y = pathLength.y > 0.0f ? transform.position.y + pathLength.y : transform.position.y;
-        highPos.z = pathLength.z > 0.0f ? transform.position.z + pathLength.z : transform.position.z;
+        lowPos.x = startPosPath.x < endPosPath.x ? startPosPath.x : endPosPath.x;
+        lowPos.y = startPosPath.y < endPosPath.y ? startPosPath.y : endPosPath.y;
+        lowPos.z = startPosPath.z < endPosPath.z ? startPosPath.z : endPosPath.z;
+        
+        highPos.x = startPosPath.x < endPosPath.x ? endPosPath.x : startPosPath.x;
+        highPos.y = startPosPath.y < endPosPath.y ? endPosPath.y : startPosPath.y;
+        highPos.z = startPosPath.z < endPosPath.z ? endPosPath.z : startPosPath.z;
     }
 }
