@@ -112,13 +112,15 @@ public class MovingPlatform : MonoBehaviour
 
 
     void initLowPosHighPost()
-    {
+    {   
+        Vector3 currentPos = transform.position;
         lowPos.x = startPosPath.x < endPosPath.x ? startPosPath.x : endPosPath.x;
         lowPos.y = startPosPath.y < endPosPath.y ? startPosPath.y : endPosPath.y;
         lowPos.z = startPosPath.z < endPosPath.z ? startPosPath.z : endPosPath.z;
-        
+        lowPos = lowPos + currentPos;
         highPos.x = startPosPath.x < endPosPath.x ? endPosPath.x : startPosPath.x;
         highPos.y = startPosPath.y < endPosPath.y ? endPosPath.y : startPosPath.y;
         highPos.z = startPosPath.z < endPosPath.z ? endPosPath.z : startPosPath.z;
+        highPos = highPos + currentPos;
     }
 }
