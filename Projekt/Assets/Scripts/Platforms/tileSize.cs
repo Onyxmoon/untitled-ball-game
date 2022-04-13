@@ -4,7 +4,7 @@ using UnityEngine;
 [ExecuteAlways, RequireComponent(typeof(Collider))]
 public class TileSize : MonoBehaviour
 {
-    Collider collider;
+    Collider myCollider;
     MovingPlatform movingPlatform;
     public Vector3 center;
     public Vector3 size;
@@ -13,7 +13,7 @@ public class TileSize : MonoBehaviour
     
     void Start()
     {
-    collider = GetComponent<Collider>();
+    myCollider = GetComponent<Collider>();
     
     }
 
@@ -22,10 +22,10 @@ public class TileSize : MonoBehaviour
     {
         if(!Application.IsPlaying(gameObject))
         {
-            center = collider.bounds.center;
-            size = collider.bounds.size;
-            min = collider.bounds.min;
-            max = collider.bounds.max;
+            center = myCollider.bounds.center;
+            size = myCollider.bounds.size;
+            min = myCollider.bounds.min;
+            max = myCollider.bounds.max;
             movingPlatform = GetComponent<MovingPlatform>();
             if(movingPlatform != null)
             {
