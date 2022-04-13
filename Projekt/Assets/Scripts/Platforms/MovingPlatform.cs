@@ -124,4 +124,14 @@ public class MovingPlatform : MonoBehaviour
         highPos.z = startPosPath.z < endPosPath.z ? endPosPath.z : startPosPath.z;
         highPos = highPos + currentPos;
     }
+    public Vector3 getLowPos()
+    {
+        initLowPosHighPost();
+        return lowPos;
+    }
+    public Vector3 getHighPos()
+    {
+        initLowPosHighPost();
+        return highPos;
+    }
 }
