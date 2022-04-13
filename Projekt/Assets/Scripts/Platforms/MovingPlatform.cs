@@ -90,13 +90,13 @@ public class MovingPlatform : MonoBehaviour
 
         // Resetting elapsed Times after a full loop to prevent them to go to infinity
         if(evaluatedSpeed.x >= 2.0f){
-            elapsedTime.x = 0.0f;
+            elapsedTime.x = elapsedTime.x - (2.0f * Mathf.Abs(movementTime.x));
         }
         if(evaluatedSpeed.y >= 2.0f){
-            elapsedTime.y = 0.0f;
+            elapsedTime.y = elapsedTime.y - (2.0f * Mathf.Abs(movementTime.y));
         }
         if(evaluatedSpeed.z >= 2.0f){
-            elapsedTime.z = 0.0f;
+            elapsedTime.z = elapsedTime.z - (2.0f * Mathf.Abs(movementTime.z));
         }
         
         
