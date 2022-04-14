@@ -1,5 +1,5 @@
 {
-    "name": "Player_Ball",
+    "name": "PlayerInputActions",
     "maps": [
         {
             "name": "Player",
@@ -29,7 +29,7 @@
                     "id": "267827fd-c423-42b8-97b7-8df49c765f72",
                     "expectedControlType": "Button",
                     "processors": "",
-                    "interactions": "",
+                    "interactions": "Hold",
                     "initialStateCheck": false
                 },
                 {

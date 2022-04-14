@@ -615,7 +615,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1601864620}
-        m_TargetAssemblyTypeName: PlayerBallControl, Assembly-CSharp
+        m_TargetAssemblyTypeName: PlayerControl, Assembly-CSharp
         m_MethodName: OnJump
         m_Mode: 0
         m_Arguments:
@@ -645,6 +645,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b80e2eed8f4403842bb5e374487f2387, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  colliderContactOffset: 0.25
   speedFactor: 5
   breakFactor: 0.25
   maxJumpingForce: 12
