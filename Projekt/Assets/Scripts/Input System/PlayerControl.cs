@@ -11,6 +11,9 @@ public class PlayerControl : MonoBehaviour
     private Collider _collider;
     private float _currentJumpForce;
 
+    // Player properties
+    [Range(0.0f, 1.0f)] public float colliderContactOffset = 0.01f;
+
     // Movement metrics
     private bool _isMoving = false;
     private float _movementX, _movementY;
@@ -23,19 +26,21 @@ public class PlayerControl : MonoBehaviour
     private bool _isJumping = false;
     private float _elapsedJumpActionTime = 0;
 
-    // Wall jump metrics
-    private bool _canWallJump = false;
-    private Collision _lastCollision = null;
-
     // Jumping parameter properties
     [Range(0.0f, 15.0f)] public float maxJumpingForce = 12;
     [Range(0.0f, 2.0f)] public float maxJumpingTime = 0.2f;
+
+    // Wall jump metrics
+    private bool _canWallJump = false;
+    private Collision _lastCollision = null;
+    
 
     // Start is called before the first frame update
     void Start()
     {
         _rigidbody = GetComponent<Rigidbody>();
         _collider = GetComponent<Collider>();
+        _collider.contactOffset = colliderContactOffset;
     }
 
     /// <summary>
@@ -102,7 +107,7 @@ public class PlayerControl : MonoBehaviour
             {
                 _rigidbody.AddForce(_lastCollision.GetContact(0).normal 
                                     * Mathf.Min(_rigidbody.velocity.magnitude, 2)
-                                    * (maxJumpingForce * 0.2f), ForceMode.Impulse);
+                                    * (maxJumpingForce * 0.4f), ForceMode.Impulse);
             }
 
         }
