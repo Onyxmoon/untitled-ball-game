@@ -5,195 +5,54 @@ using UnityEngine;
 [ExecuteAlways, RequireComponent(typeof(TileSize))]
 public class NodeContainer : MonoBehaviour
 {
-    private TileSize MyTileSize;
-    
-    [SerializeField]private List<Node> nodeGroup;
+    private TileSize myTileSize;
+    [Serializable]
+    private class Node
+    {
+        public Vector3 Position = Vector3.zero;
+        public bool isExitOnly = false;
+    }
+    [Serializable]
+    private class DependentNodeGroup
+    {
+        public Node[] DependentNodeArray;
+    }
+    [SerializeField]private DependentNodeGroup[] IndependentNodeGroups;
     void Start()
     {
-        MyTileSize = GetComponent<TileSize>();
-        if(nodeGroup == null)
+        myTileSize = GetComponent<TileSize>();
+        if(IndependentNodeGroups == null)
         {
         AssumeNodes();
         }
     }
+
+    // Update is called once per frame
     void Update()
     {
         
     }
     void AssumeNodes(){
-        nodeGroup = new List<Node>();
-        for(int i = 0; i < 4; i++)
+        IndependentNodeGroups = new DependentNodeGroup[4];
+        for(int i = 0; i < IndependentNodeGroups.Length; i++)
         {
-                nodeGroup.Add(new Node());
-                nodeGroup[i].GroupID = i;
+            IndependentNodeGroups[i] = new DependentNodeGroup();
+            IndependentNodeGroups[i].DependentNodeArray = new Node[1];
+            for(int j = 0; j < IndependentNodeGroups[i].DependentNodeArray.Length; j++)
+            {
+                IndependentNodeGroups[i].DependentNodeArray[j] = new Node();
+            }
         }
         // North
-        nodeGroup[0].Position.z = MyTileSize.max.z;
-        nodeGroup[0].Direction = Direction.North;
+        IndependentNodeGroups[0].DependentNodeArray[0].Position.z = myTileSize.max.z;
         // East
-        nodeGroup[1].Position.x = MyTileSize.max.x;
-        nodeGroup[1].Direction = Direction.East;
+        
+        IndependentNodeGroups[1].DependentNodeArray[0].Position.x = myTileSize.max.x;
         // West
-        nodeGroup[2].Position.z = MyTileSize.min.z;
-        nodeGroup[2].Direction = Direction.South;
+        
+        IndependentNodeGroups[2].DependentNodeArray[0].Position.z = myTileSize.min.z;
         // South
-        nodeGroup[3].Position.x = MyTileSize.min.x;
-        nodeGroup[3].Direction = Direction.West;
+        
+        IndependentNodeGroups[3].DependentNodeArray[0].Position.x = myTileSize.min.x;
     }
-    
-    public List<Node> GetAllEntries(){
-        List<Node> EntryNodes = new List<Node>();
-        foreach(Node node in nodeGroup)
-        {
-            if(node.IsEntry == true)
-            {
-                EntryNodes.Add(node);
-            }
-        }
-        return EntryNodes;
-    }
-     //TODO ALL ENTRIES Direction Testing
-    public List<Node> GetAllEntries(Direction Direction){
-        List<Node> EntryNodes = new List<Node>();
-        foreach(Node node in nodeGroup)
-        {
-            if(node.IsEntry == true)
-            {
-                if(node.Direction == Direction)
-                {
-                    EntryNodes.Add(node);
-                }
-            }
-        }
-        return EntryNodes;
-    }
-    public List<Node> GetAllEntriesExceptID(int GroupID){
-        List<Node> EntryNodesWithoutID = new List<Node>();
-        foreach(Node node in nodeGroup)
-        {
-            if(node.GroupID != GroupID)
-            {
-                if(node.IsEntry == true) 
-                {
-                    EntryNodesWithoutID.Add(node);
-                }
-            }
-        }
-        return EntryNodesWithoutID;
-    }
-    //TODO ALL ENTRIES Direction + ID Testing
-    public List<Node> GetAllEntriesExceptID(int GroupID, Direction Direction){
-        List<Node> EntryNodesWithoutID = new List<Node>();
-        foreach(Node node in nodeGroup)
-        {
-            if(node.GroupID != GroupID)
-            {
-                if(node.IsEntry == true) 
-                {
-                    if(node.Direction == Direction)
-                    {
-                        EntryNodesWithoutID.Add(node);
-                    }
-                }
-            }
-        }
-        return EntryNodesWithoutID;
-    }
-    public List<Node> GetAllExists(){
-        List<Node> ExitNodes = new List<Node>();
-        foreach(Node node in nodeGroup)
-        {
-            if(node.IsExit == true)
-            {
-                ExitNodes.Add(node);
-            }
-        }
-        return ExitNodes;
-    }
-    //TODO All Exits Direction Testing
-    public List<Node> GetAllExists(Direction Direction){
-        List<Node> ExitNodes = new List<Node>();
-        foreach(Node node in nodeGroup)
-        {
-            if(node.IsExit == true)
-            {
-                if(node.Direction == Direction)
-                {
-                    ExitNodes.Add(node);
-                }
-            }
-        }
-        return ExitNodes;
-    }
-    public List<Node> GetAllExitsExceptID(int GroupID){
-        List<Node> ExitNodesWithoutID = new List<Node>();
-        foreach(Node node in nodeGroup)
-        {
-            if(node.GroupID != GroupID)
-            {
-                if(node.IsEntry == true) 
-                {
-                    ExitNodesWithoutID.Add(node);
-                }
-            }
-        }
-        return ExitNodesWithoutID;
-    }
-    //TODO All Exits Direction + ID Testing
-    public List<Node> GetAllExitsExceptID(int GroupID, Direction Direction){
-        List<Node> ExitNodesWithoutID = new List<Node>();
-        foreach(Node node in nodeGroup)
-        {
-            if(node.GroupID != GroupID)
-            {
-                if(node.IsEntry == true) 
-                {
-                    if(node.Direction == Direction)
-                    {
-                        ExitNodesWithoutID.Add(node);
-                    }
-                }
-            }
-        }
-        return ExitNodesWithoutID;
-    }
-    public void SetNodes(List<Node> NewNodes)
-    {
-        nodeGroup = NewNodes;
-    }
-}
-[Serializable]
-public class Node
-{
-    public Vector3 Position = Vector3.zero;
-    public int GroupID = 0;
-    public bool IsExit = true;
-    public bool IsEntry = true;
-    public Direction Direction = Direction.North;
-    public static Direction getOppositeDirection(Direction NormalDirection)
-    {
-        Direction OppositeDirection = Direction.North;
-        switch ((int)NormalDirection){
-            case 0:
-                OppositeDirection = Direction.South;
-                break;
-            case 1:
-                OppositeDirection = Direction.West;
-                break;
-            case 2:
-                OppositeDirection = Direction.North;
-                break;
-            case 3:
-                OppositeDirection = Direction.East;
-                break;
-        }
-        return OppositeDirection;
-    }
-}
-public enum Direction
-{
-    North = 0,
-    East = 1,
-    South = 2,
-    West = 3
 }
