@@ -93,6 +93,10 @@ public class NodeContainer : MonoBehaviour
         }
         return ExitNodesWithoutID;
     }
+    public void SetNodes(List<Node> NewNodes)
+    {
+        nodeGroup = NewNodes;
+    }
 }
 [Serializable]
     public class Node
