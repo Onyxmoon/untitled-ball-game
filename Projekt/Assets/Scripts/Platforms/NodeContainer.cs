@@ -23,10 +23,10 @@ public class NodeContainer : MonoBehaviour
         
     }
     void AssumeNodes(){
-        //nodeGroup = new Node[4];
+        nodeGroup = new List<Node>();
         for(int i = 0; i < 4; i++)
         {
-                nodeGroup[i] = new Node();
+                nodeGroup.Add(new Node());
                 nodeGroup[i].GroupID = i;
         }
         // North
