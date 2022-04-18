@@ -54,6 +54,20 @@ public class NodeContainer : MonoBehaviour
         }
         return EntryNodes;
     }
+    public List<Node> GetAllEntriesExceptID(int GroupID){
+        List<Node> EntryNodesWithoutID = new List<Node>();
+        foreach(Node node in nodeGroup)
+        {
+            if(node.GroupID != GroupID)
+            {
+                if(node.IsEntry == true) 
+                {
+                    EntryNodesWithoutID.Add(node);
+                }
+            }
+        }
+        return EntryNodesWithoutID;
+    }
     public List<Node> GetAllExists(){
         List<Node> ExitNodes = new List<Node>();
         foreach(Node node in nodeGroup)
@@ -64,6 +78,20 @@ public class NodeContainer : MonoBehaviour
             }
         }
         return ExitNodes;
+    }
+    public List<Node> GetAllExitsExceptID(int GroupID){
+        List<Node> ExitNodesWithoutID = new List<Node>();
+        foreach(Node node in nodeGroup)
+        {
+            if(node.GroupID != GroupID)
+            {
+                if(node.IsEntry == true) 
+                {
+                    ExitNodesWithoutID.Add(node);
+                }
+            }
+        }
+        return ExitNodesWithoutID;
     }
 }
 [Serializable]
