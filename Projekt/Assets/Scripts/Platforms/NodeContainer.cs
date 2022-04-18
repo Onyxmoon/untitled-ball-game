@@ -5,23 +5,13 @@ using UnityEngine;
 [ExecuteAlways, RequireComponent(typeof(TileSize))]
 public class NodeContainer : MonoBehaviour
 {
-    private TileSize myTileSize;
-    [Serializable]
-    private class Node
-    {
-        public Vector3 Position = Vector3.zero;
-        public bool isExitOnly = false;
-    }
-    [Serializable]
-    private class DependentNodeGroup
-    {
-        public Node[] DependentNodeArray;
-    }
-    [SerializeField]private DependentNodeGroup[] IndependentNodeGroups;
+    private TileSize MyTileSize;
+    
+    [SerializeField]private List<Node> nodeGroup;
     void Start()
     {
-        myTileSize = GetComponent<TileSize>();
-        if(IndependentNodeGroups == null)
+        MyTileSize = GetComponent<TileSize>();
+        if(nodeGroup == null)
         {
         AssumeNodes();
         }
@@ -33,26 +23,36 @@ public class NodeContainer : MonoBehaviour
         
     }
     void AssumeNodes(){
-        IndependentNodeGroups = new DependentNodeGroup[4];
-        for(int i = 0; i < IndependentNodeGroups.Length; i++)
+        //nodeGroup = new Node[4];
+        for(int i = 0; i < 4; i++)
         {
-            IndependentNodeGroups[i] = new DependentNodeGroup();
-            IndependentNodeGroups[i].DependentNodeArray = new Node[1];
-            for(int j = 0; j < IndependentNodeGroups[i].DependentNodeArray.Length; j++)
-            {
-                IndependentNodeGroups[i].DependentNodeArray[j] = new Node();
-            }
+                nodeGroup[i] = new Node();
+                nodeGroup[i].GroupID = i;
         }
         // North
-        IndependentNodeGroups[0].DependentNodeArray[0].Position.z = myTileSize.max.z;
+        nodeGroup[0].Position.z = MyTileSize.max.z;
+        nodeGroup[0].IsNorth = true;
         // East
-        
-        IndependentNodeGroups[1].DependentNodeArray[0].Position.x = myTileSize.max.x;
+        nodeGroup[1].Position.x = MyTileSize.max.x;
+        nodeGroup[1].IsEast = true;
         // West
-        
-        IndependentNodeGroups[2].DependentNodeArray[0].Position.z = myTileSize.min.z;
+        nodeGroup[2].Position.z = MyTileSize.min.z;
+        nodeGroup[2].IsWest = true;
         // South
-        
-        IndependentNodeGroups[3].DependentNodeArray[0].Position.x = myTileSize.min.x;
+        nodeGroup[3].Position.x = MyTileSize.min.x;
+        nodeGroup[3].IsSouth = true;
     }
+
 }
+[Serializable]
+    public class Node
+    {
+        public Vector3 Position = Vector3.zero;
+        public int GroupID = 0;
+        public bool IsExit = true;
+        public bool IsEntry = true;
+        public bool IsNorth = false;
+        public bool IsEast = false;
+        public bool IsSouth = false;
+        public bool IsWest = false;
+    }
