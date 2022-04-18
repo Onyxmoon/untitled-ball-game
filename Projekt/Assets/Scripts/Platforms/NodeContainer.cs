@@ -42,7 +42,29 @@ public class NodeContainer : MonoBehaviour
         nodeGroup[3].Position.x = MyTileSize.min.x;
         nodeGroup[3].IsSouth = true;
     }
-
+    
+    public List<Node> GetAllEntries(){
+        List<Node> EntryNodes = new List<Node>();
+        foreach(Node node in nodeGroup)
+        {
+            if(node.IsEntry == true)
+            {
+                EntryNodes.Add(node);
+            }
+        }
+        return EntryNodes;
+    }
+    public List<Node> GetAllExists(){
+        List<Node> ExitNodes = new List<Node>();
+        foreach(Node node in nodeGroup)
+        {
+            if(node.IsExit == true)
+            {
+                ExitNodes.Add(node);
+            }
+        }
+        return ExitNodes;
+    }
 }
 [Serializable]
     public class Node
