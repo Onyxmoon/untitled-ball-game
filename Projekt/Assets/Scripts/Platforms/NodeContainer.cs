@@ -29,16 +29,16 @@ public class NodeContainer : MonoBehaviour
         }
         // North
         nodeGroup[0].Position.z = MyTileSize.max.z;
-        nodeGroup[0].IsNorth = true;
+        nodeGroup[0].Direction = Direction.North;
         // East
         nodeGroup[1].Position.x = MyTileSize.max.x;
-        nodeGroup[1].IsEast = true;
+        nodeGroup[1].Direction = Direction.East;
         // West
         nodeGroup[2].Position.z = MyTileSize.min.z;
-        nodeGroup[2].IsSouth = true;
+        nodeGroup[2].Direction = Direction.South;
         // South
         nodeGroup[3].Position.x = MyTileSize.min.x;
-        nodeGroup[3].IsWest = true;
+        nodeGroup[3].Direction = Direction.West;
     }
     
     public List<Node> GetAllEntries(){
@@ -97,14 +97,18 @@ public class NodeContainer : MonoBehaviour
     }
 }
 [Serializable]
-    public class Node
-    {
-        public Vector3 Position = Vector3.zero;
-        public int GroupID = 0;
-        public bool IsExit = true;
-        public bool IsEntry = true;
-        public bool IsNorth = false;
-        public bool IsEast = false;
-        public bool IsSouth = false;
-        public bool IsWest = false;
-    }
+public class Node
+{
+    public Vector3 Position = Vector3.zero;
+    public int GroupID = 0;
+    public bool IsExit = true;
+    public bool IsEntry = true;
+    public Direction Direction = Direction.North;
+}
+public enum Direction
+{
+    North = 0,
+    East = 1,
+    South = 2,
+    West = 3
+}
