@@ -16,8 +16,6 @@ public class NodeContainer : MonoBehaviour
         AssumeNodes();
         }
     }
-
-    // Update is called once per frame
     void Update()
     {
         
@@ -37,10 +35,10 @@ public class NodeContainer : MonoBehaviour
         nodeGroup[1].IsEast = true;
         // West
         nodeGroup[2].Position.z = MyTileSize.min.z;
-        nodeGroup[2].IsWest = true;
+        nodeGroup[2].IsSouth = true;
         // South
         nodeGroup[3].Position.x = MyTileSize.min.x;
-        nodeGroup[3].IsSouth = true;
+        nodeGroup[3].IsWest = true;
     }
     
     public List<Node> GetAllEntries(){
