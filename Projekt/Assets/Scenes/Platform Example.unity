@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.44657874, g: 0.49641275, b: 0.5748172, a: 1}
+  m_IndirectSpecularColor: {r: 0.44657874, g: 0.49641258, b: 0.5748172, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -361,35 +361,25 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 6351577616393200002, guid: 1e681d78ef213449faed5b827ae97a43,
-        type: 3}
-      propertyPath: speedFactor
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 6351577616393200002, guid: 1e681d78ef213449faed5b827ae97a43,
-        type: 3}
-      propertyPath: maxJumpingForce
-      value: 15
-      objectReference: {fileID: 0}
     - target: {fileID: 6351577616393200004, guid: 1e681d78ef213449faed5b827ae97a43,
         type: 3}
       propertyPath: m_RootOrder
-      value: 5
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6351577616393200004, guid: 1e681d78ef213449faed5b827ae97a43,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 45.65
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6351577616393200004, guid: 1e681d78ef213449faed5b827ae97a43,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6351577616393200004, guid: 1e681d78ef213449faed5b827ae97a43,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 37.7
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6351577616393200004, guid: 1e681d78ef213449faed5b827ae97a43,
         type: 3}
@@ -429,10 +419,30 @@ PrefabInstance:
     - target: {fileID: 6351577616393200011, guid: 1e681d78ef213449faed5b827ae97a43,
         type: 3}
       propertyPath: m_Name
-      value: Player
+      value: 'Player (Missing Prefab with guid: 1e681d78ef213449faed5b827ae97a43)'
+      objectReference: {fileID: 0}
+    - target: {fileID: 605114917711886665, guid: 504dfe6abb7305d4eb5a3da06eef8a04,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 605114917711886670, guid: 504dfe6abb7305d4eb5a3da06eef8a04,
+        type: 3}
+      propertyPath: playerSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 605114917711886670, guid: 504dfe6abb7305d4eb5a3da06eef8a04,
+        type: 3}
+      propertyPath: playerSize.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 605114917711886670, guid: 504dfe6abb7305d4eb5a3da06eef8a04,
+        type: 3}
+      propertyPath: playerSize.z
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 1e681d78ef213449faed5b827ae97a43, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: 504dfe6abb7305d4eb5a3da06eef8a04, type: 3}
 --- !u!1001 &1926089251
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -615,7 +625,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2007871686}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &2007871688
 Camera:
   m_ObjectHideFlags: 0
@@ -683,7 +693,7 @@ PrefabInstance:
     - target: {fileID: 2608582144695022756, guid: 5a7b1d3a2fff9e944aa864aa2b1b21d8,
         type: 3}
       propertyPath: m_RootOrder
-      value: 7
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2608582144695022756, guid: 5a7b1d3a2fff9e944aa864aa2b1b21d8,
         type: 3}
@@ -762,7 +772,7 @@ PrefabInstance:
     - target: {fileID: 6930588995311150358, guid: 2721f091929cce34fa8b03a6dc37b3c7,
         type: 3}
       propertyPath: m_RootOrder
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6930588995311150358, guid: 2721f091929cce34fa8b03a6dc37b3c7,
         type: 3}
