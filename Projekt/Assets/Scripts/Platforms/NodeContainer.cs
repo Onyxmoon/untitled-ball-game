@@ -52,6 +52,21 @@ public class NodeContainer : MonoBehaviour
         }
         return EntryNodes;
     }
+     //TODO ALL ENTRIES Direction Testing
+    public List<Node> GetAllEntries(Direction Direction){
+        List<Node> EntryNodes = new List<Node>();
+        foreach(Node node in nodeGroup)
+        {
+            if(node.IsEntry == true)
+            {
+                if(node.Direction == Direction)
+                {
+                    EntryNodes.Add(node);
+                }
+            }
+        }
+        return EntryNodes;
+    }
     public List<Node> GetAllEntriesExceptID(int GroupID){
         List<Node> EntryNodesWithoutID = new List<Node>();
         foreach(Node node in nodeGroup)
@@ -66,6 +81,24 @@ public class NodeContainer : MonoBehaviour
         }
         return EntryNodesWithoutID;
     }
+    //TODO ALL ENTRIES Direction + ID Testing
+    public List<Node> GetAllEntriesExceptID(int GroupID, Direction Direction){
+        List<Node> EntryNodesWithoutID = new List<Node>();
+        foreach(Node node in nodeGroup)
+        {
+            if(node.GroupID != GroupID)
+            {
+                if(node.IsEntry == true) 
+                {
+                    if(node.Direction == Direction)
+                    {
+                        EntryNodesWithoutID.Add(node);
+                    }
+                }
+            }
+        }
+        return EntryNodesWithoutID;
+    }
     public List<Node> GetAllExists(){
         List<Node> ExitNodes = new List<Node>();
         foreach(Node node in nodeGroup)
@@ -73,6 +106,21 @@ public class NodeContainer : MonoBehaviour
             if(node.IsExit == true)
             {
                 ExitNodes.Add(node);
+            }
+        }
+        return ExitNodes;
+    }
+    //TODO All Exits Direction Testing
+    public List<Node> GetAllExists(Direction Direction){
+        List<Node> ExitNodes = new List<Node>();
+        foreach(Node node in nodeGroup)
+        {
+            if(node.IsExit == true)
+            {
+                if(node.Direction == Direction)
+                {
+                    ExitNodes.Add(node);
+                }
             }
         }
         return ExitNodes;
@@ -91,6 +139,24 @@ public class NodeContainer : MonoBehaviour
         }
         return ExitNodesWithoutID;
     }
+    //TODO All Exits Direction + ID Testing
+    public List<Node> GetAllExitsExceptID(int GroupID, Direction Direction){
+        List<Node> ExitNodesWithoutID = new List<Node>();
+        foreach(Node node in nodeGroup)
+        {
+            if(node.GroupID != GroupID)
+            {
+                if(node.IsEntry == true) 
+                {
+                    if(node.Direction == Direction)
+                    {
+                        ExitNodesWithoutID.Add(node);
+                    }
+                }
+            }
+        }
+        return ExitNodesWithoutID;
+    }
     public void SetNodes(List<Node> NewNodes)
     {
         nodeGroup = NewNodes;
@@ -104,6 +170,25 @@ public class Node
     public bool IsExit = true;
     public bool IsEntry = true;
     public Direction Direction = Direction.North;
+    public static Direction getOppositeDirection(Direction NormalDirection)
+    {
+        Direction OppositeDirection = Direction.North;
+        switch ((int)NormalDirection){
+            case 0:
+                OppositeDirection = Direction.South;
+                break;
+            case 1:
+                OppositeDirection = Direction.West;
+                break;
+            case 2:
+                OppositeDirection = Direction.East;
+                break;
+            case 3:
+                OppositeDirection = Direction.North;
+                break;
+        }
+        return OppositeDirection;
+    }
 }
 public enum Direction
 {
