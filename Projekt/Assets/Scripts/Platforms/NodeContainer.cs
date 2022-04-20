@@ -181,10 +181,10 @@ public class Node
                 OppositeDirection = Direction.West;
                 break;
             case 2:
-                OppositeDirection = Direction.East;
+                OppositeDirection = Direction.North;
                 break;
             case 3:
-                OppositeDirection = Direction.North;
+                OppositeDirection = Direction.East;
                 break;
         }
         return OppositeDirection;
