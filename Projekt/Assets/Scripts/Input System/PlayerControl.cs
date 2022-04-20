@@ -172,6 +172,7 @@ public class PlayerControl : MonoBehaviour
         if (!_isMoving && !_isJumping && IsGrounded() && _rigidbody.velocity.magnitude > 0)
         {
             _rigidbody.velocity *= 0.90f;
+            _rigidbody.angularVelocity *= 0.90f;
         }
 
         #endregion
