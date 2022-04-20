@@ -12,6 +12,10 @@ public class ProcedualLevelGenerator : MonoBehaviour
         public GameObject EndingPlatform;
         [SerializeField]
         private GameObject[] generationPlatforms;
+        [Range(0.1f, 42)]
+        public float MinimumJumpDistance;
+        [Range(0.1f, 42)]
+        public float MaximumJumpDistance;
         [Range(2, 42)]
         public int PlatformAmount;
         public int GenerationSeed;
@@ -24,8 +28,9 @@ public class ProcedualLevelGenerator : MonoBehaviour
             GenerationData dataClone = new GenerationData();
             dataClone.StartingPlatform = this.StartingPlatform;
             dataClone.EndingPlatform = this.EndingPlatform;
-            
-            dataClone.generationPlatforms = (GameObject[])generationPlatforms.Clone();
+            dataClone.generationPlatforms = (GameObject[])this.generationPlatforms.Clone();
+            dataClone.MinimumJumpDistance = this.MinimumJumpDistance;
+            dataClone.MaximumJumpDistance = this.MaximumJumpDistance;
             dataClone.PlatformAmount = this.PlatformAmount;
             dataClone.GenerationSeed = this.GenerationSeed;
             return dataClone;
@@ -66,7 +71,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
                 {
                     if(!IsAlreadyGenerated())
                     {
-                        CleanUpGeneratedAndReset();
+                        CleanUpResetAndSetup();
                         GenerateStartPlatform();
                         GenerateMiddlePlatforms();
                     }
@@ -110,8 +115,10 @@ public class ProcedualLevelGenerator : MonoBehaviour
             
             for(int platformNumber = 1; platformNumber < generationData.PlatformAmount-1; platformNumber++)
             {
+                // Make a Cloned List so that Objects can be removed
+                GameObject[] currentPlatformList = (GameObject[])generationData.GetGenerationPlatforms().Clone();
                 // Choose a Platform
-                int Max = generationData.GetGenerationPlatforms().Length;
+                int Max = currentPlatformList.Length;
                 GameObject choosenPlatform = generationData.GetGenerationPlatforms()[RandomGenerator.Next(0 , Max)];
                 // Instantiating Platform with Name
                 GeneratedPlatforms.Add(Instantiate(choosenPlatform, transform));
@@ -124,21 +131,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
                 ChoosenEntry.Add(allEntriesWithDirection[RandomGenerator.Next(0 , MaxEntries)]);
                 Node ChoosenExit = Exits[0];
                 // Handling Jump Distance
-                Vector3 jumpDistance = Vector3.zero;
-                switch(ChoosenExit.Direction){
-                    case Direction.North:
-                            jumpDistance = Vector3.forward;
-                        break;
-                    case Direction.East:
-                            jumpDistance = Vector3.right;
-                        break;
-                    case Direction.South:
-                            jumpDistance = Vector3.back;
-                        break;
-                    case Direction.West:
-                            jumpDistance = Vector3.left;
-                        break;
-                }
+                Vector3 jumpDistance = getJumpDistanceVector3(ChoosenExit.Direction);
                 // Platform Positioning
                 GeneratedPlatforms[platformNumber].transform.position = this.transform.position - ChoosenEntry[0].Position + ChoosenExit.Position + jumpDistance;
                 
@@ -149,7 +142,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
         }
     }
 
-    void CleanUpGeneratedAndReset()
+    void CleanUpResetAndSetup()
     {
         // Removing Starting Platform
         if(currentGeneratedStartingPlatform != null)
@@ -172,6 +165,8 @@ public class ProcedualLevelGenerator : MonoBehaviour
         }
         // New Random
         RandomGenerator = new System.Random(generationData.GenerationSeed);
+        // Giving MaximumJumpDistance a correct value
+        generationData.MaximumJumpDistance = generationData.MaximumJumpDistance > generationData.MinimumJumpDistance ? generationData.MaximumJumpDistance : generationData.MinimumJumpDistance;
         
         
 
@@ -208,6 +203,31 @@ public class ProcedualLevelGenerator : MonoBehaviour
         AllNodes.InsertRange(AllNodes.Count, Entries);
         AllNodes.InsertRange(AllNodes.Count, Exits);
         MyNodeContainer.SetNodes(AllNodes);
+    }
+    Vector3 getJumpDistanceVector3(Direction direction)
+    {
+        Vector3 jumpDistance = Vector3.zero;
+                switch(direction){
+                    case Direction.North:
+                            jumpDistance = Vector3.forward;
+                        break;
+                    case Direction.East:
+                            jumpDistance = Vector3.right;
+                        break;
+                    case Direction.South:
+                            jumpDistance = Vector3.back;
+                        break;
+                    case Direction.West:
+                            jumpDistance = Vector3.left;
+                        break;
+                }
+                // Cause the Unity Editor only allows incrementes in the 10.000ths
+                // System.Random can only Pick random ints in a range
+                // So if you Shift the values, you still can get floats that are as accurate as the original inputs
+                float ConversionMargin = 100000f;
+                float jumpDistanceFactor = (float)RandomGenerator.Next((int)(generationData.MinimumJumpDistance*ConversionMargin), (int)(generationData.MaximumJumpDistance*ConversionMargin)) / ConversionMargin;
+                jumpDistance = jumpDistance * jumpDistanceFactor;
+        return jumpDistance;
     }
     // Prevent from trying to Generate something, while there are Null references
     // TODO make Boolean to be more consistent
@@ -268,6 +288,19 @@ public class ProcedualLevelGenerator : MonoBehaviour
                     IsGenerated = false;
                     Debug.Log("Different Generation Platforms, Determined by Object Number: " + i);
                 }
+            }
+        }
+        if(generationData.MinimumJumpDistance != lastGenerationData.MinimumJumpDistance)
+        {
+            IsGenerated = false;
+            Debug.Log("Different Minimum Jump Distance");
+        }
+        if(generationData.MaximumJumpDistance != lastGenerationData.MaximumJumpDistance)
+        {
+            if(generationData.MaximumJumpDistance != lastGenerationData.MinimumJumpDistance)
+            {
+                IsGenerated = false;
+                Debug.Log("Different Maximum Jump Distance");
             }
         }
         
