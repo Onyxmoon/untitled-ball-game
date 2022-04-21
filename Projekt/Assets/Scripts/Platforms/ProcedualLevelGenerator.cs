@@ -16,7 +16,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
         public float MinimumJumpDistance = 0.1f;
         [Range(0.1f, 42)]
         public float MaximumJumpDistance = 0.1f;
-        [Range(2, 42)]
+        [Range(2, 1000)]
         public int PlatformAmount;
         public int GenerationSeed;
         public List<GameObject> GetGenerationPlatforms()
@@ -74,7 +74,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
                     {
                         CleanUpResetAndSetup();
                         GenerateStartPlatform();
-                        GenerateMiddlePlatforms();
+                        GeneratePathPlatforms();
                     }
                     lastGenerationData = generationData.Clone();
                 }
@@ -109,12 +109,12 @@ public class ProcedualLevelGenerator : MonoBehaviour
         CombineEntriesAndExitsInNodeContainer();
     }
 
-    void GenerateMiddlePlatforms()
+    void GeneratePathPlatforms()
     {
-        if(generationData.PlatformAmount > 2)
+        if(generationData.PlatformAmount > 1)
         {
             
-            for(int platformNumber = 1; platformNumber < generationData.PlatformAmount-1; platformNumber++)
+            for(int platformNumber = 1; platformNumber < generationData.PlatformAmount; platformNumber++)
             {
                 if(platformNumber <= 0)
                 {
@@ -133,11 +133,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
                     List<Node> CurrentExits = new List<Node>();
                     CurrentExits.InsertRange(0, Exits);
                     int ExitChoosenNumber = RandomGenerator.Next(0, CurrentExits.Count);
-                    Debug.Log("Eingrenzung");
-                    Debug.Log("Current Count: " + CurrentExits.Count);
-                    Debug.Log("Current Number: " + ExitChoosenNumber);
                     Node ChoosenExit = CurrentExits[ExitChoosenNumber];
-                    Debug.Log("Eingrenzung Unten");
                 do
                 {
                     // Choose a Platform
@@ -154,8 +150,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
                         GeneratedPlatforms.Add(Instantiate(choosenPlatform, transform));
                         GeneratedPlatforms[GeneratedPlatforms.Count-1].name = "Middle Platform Number: " + platformNumber;
                     }
-                    
-
+                    GeneratedPlatforms[GeneratedPlatforms.Count-1].transform.position = new Vector3(0, 999, 0);
                     // ----------------Try All Entries Beginning----------------
                     TileSize generatedTileSize;
                     // Entry Handling
@@ -184,7 +179,8 @@ public class ProcedualLevelGenerator : MonoBehaviour
                             GeneratedPlatforms.Remove(removingObject);
                             currentPlatformList.Remove(removingObject);
                             DestroyImmediate(removingObject);
-                            //platformNumber--;
+                            platformNumber--;
+                            // TODO Still skips platform if the clearance is small
                             
                         }
                         finishedStep = IsEnoughSpaceAtExit(generatedTileSize, PotentialPlatformPosition, ChoosenExit.Direction);
@@ -348,11 +344,11 @@ public class ProcedualLevelGenerator : MonoBehaviour
         Physics.Simulate(Time.fixedDeltaTime);
         Physics.autoSimulation = true;
         bool IsEmpty = true;
-        float clearanceSize = 0.01f;
-        // TODO triggers to early
+        float clearanceSize = 20.0f;
         Vector3 clearanceVec = clearanceSize * Vector3.one;
-        Vector3 minPos = PotentialPlatformPosition + generatedTileSize.min - clearanceVec;
-        Vector3 maxPos = PotentialPlatformPosition + generatedTileSize.max + clearanceVec;
+        // TODO Solve it more smoothly if the generation platform hits its instance
+        Vector3 minPos = PotentialPlatformPosition + generatedTileSize.min - clearanceVec - generatedTileSize.center;
+        Vector3 maxPos = PotentialPlatformPosition + generatedTileSize.max + clearanceVec - generatedTileSize.center;
         switch(exitDirection)
         {
             case Direction.North:
