@@ -144,6 +144,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
                     {
                         GeneratedPlatforms.Add(Instantiate(generationData.EndingPlatform, transform));
                         GeneratedPlatforms[GeneratedPlatforms.Count-1].name = "Ending Platform";
+                        GeneratedPlatforms[GeneratedPlatforms.Count-1].tag = "Finish";
                     }
                     else
                     {
