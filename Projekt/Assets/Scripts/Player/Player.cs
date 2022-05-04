@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 public class Player : MonoBehaviour
 {
@@ -14,7 +15,18 @@ public class Player : MonoBehaviour
             Debug.Log("Triggered");
             OnFinished.Invoke();
         }
+        
     }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Respawn"))
+        {
+            Debug.Log("Leider VERLOREN");
+            SceneManager.LoadScene(0);
+        }
+    }
+
 
 
 }

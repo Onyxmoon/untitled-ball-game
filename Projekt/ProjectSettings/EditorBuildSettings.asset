@@ -4,7 +4,10 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Platform Example.unity
+    guid: 53df64955ff95c243830cc954d310287
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 4f32e1c58082b844bb75abdc91c9bf20,
       type: 2}
