@@ -1,0 +1,49 @@
+.menu-button:hover {
+    background-image: url('/Assets/UI Toolkit/Textures/Menu/Buttons/Button_Hovered.png');
+    -unity-background-image-tint-color: rgb(0, 122, 255);
+    color: rgba(210, 210, 210, 0.88);
+}
+
+.menu-button {
+    font-size: 60px;
+    -unity-font-definition: url('/Assets/Resources/Fonts/Technor-Regular SDF.asset');
+    -unity-font: url('/Assets/External/Fonts/Technor/OTF/Technor-Regular.otf');
+    -unity-background-scale-mode: scale-and-crop;
+    border-left-color: rgba(0, 0, 0, 0);
+    border-right-color: rgba(0, 0, 0, 0);
+    border-top-color: rgba(0, 0, 0, 0);
+    border-bottom-color: rgba(0, 0, 0, 0);
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    color: rgb(200, 200, 200);
+    -unity-background-image-tint-color: rgb(0, 26, 255);
+    padding-left: 50px;
+    padding-right: 50px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    margin-left: 3px;
+    margin-right: 3px;
+    margin-top: 0;
+    margin-bottom: 1px;
+    background-color: rgba(255, 255, 255, 0);
+    -unity-font-style: normal;
+    background-image: url('/Assets/UI Toolkit/Textures/Menu/Buttons/Button_Normal.png');
+    opacity: 1;
+    height: auto;
+    -unity-slice-top: 0;
+    -unity-slice-bottom: 0;
+    -unity-slice-left: 0;
+    -unity-slice-right: 0;
+}
+
+.menu-button:active {
+    background-image: url('/Assets/UI Toolkit/Textures/Menu/Buttons/Button_Pressed.png');
+    -unity-background-image-tint-color: rgb(0, 161, 255);
+    color: rgba(210, 210, 210, 0.59);
+}
