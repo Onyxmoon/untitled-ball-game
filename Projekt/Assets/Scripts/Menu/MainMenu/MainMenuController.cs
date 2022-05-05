@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -9,7 +10,7 @@ public class MainMenuController : MonoBehaviour
     private UIDocument _uiDocument;
     private Button _buttonStartGame, _buttonSelectLevel, _buttonSettings, _buttonCredits, _buttonQuit;
 
-    public AudioSource audioSource;
+    public AudioSource soundAudioSource;
     public AudioClip audioClipButtonHoverSound;
     public AudioClip audioClipButtonClickSound;
     
@@ -40,14 +41,14 @@ public class MainMenuController : MonoBehaviour
             button.RegisterCallback<MouseEnterEvent>(evt =>
             {
                 Debug.Log("Play Sound");
-                audioSource.PlayOneShot(audioClipButtonHoverSound);
+                soundAudioSource.PlayOneShot(audioClipButtonHoverSound);
             });
             
             
             // Set click sound
             button.clicked += delegate
             {
-                audioSource.PlayOneShot(audioClipButtonClickSound);
+                soundAudioSource.PlayOneShot(audioClipButtonClickSound);
             };
         });
 
@@ -88,6 +89,12 @@ public class MainMenuController : MonoBehaviour
 
     private void ButtonStartGameOnclicked()
     {
+        StartCoroutine(LoadScene(0, LoadSceneMode.Single));
+    }
+
+    private IEnumerator LoadScene(int sceneId, LoadSceneMode mode)
+    {
+        yield return new WaitWhile(() => soundAudioSource.isPlaying);
         SceneManager.LoadScene(0, LoadSceneMode.Single);
     }
 
