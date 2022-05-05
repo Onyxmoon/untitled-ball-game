@@ -1,0 +1,95 @@
+using System;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
+
+public class MainMenuController : MonoBehaviour
+{
+
+    private UIDocument _uiDocument;
+    private Button _buttonStartGame, _buttonSelectLevel, _buttonSettings, _buttonCredits, _buttonQuit;
+
+    public AudioSource audioSource;
+    public AudioClip audioClipButtonHoverSound;
+    public AudioClip audioClipButtonClickSound;
+    
+    #region Prepare menu
+
+    private void OnEnable()
+    {
+        // Get ui document
+        _uiDocument = GetComponent<UIDocument>();
+
+        // Bind ui elements
+        _buttonStartGame = _uiDocument.rootVisualElement.Q<Button>("Button_StartGame");
+        _buttonSelectLevel = _uiDocument.rootVisualElement.Q<Button>("Button_SelectLevel");
+        _buttonSettings = _uiDocument.rootVisualElement.Q<Button>("Button_Settings");
+        _buttonCredits = _uiDocument.rootVisualElement.Q<Button>("Button_Credits");
+        _buttonQuit = _uiDocument.rootVisualElement.Q<Button>("Button_Quit");
+
+        PrepareMenuItems();
+        HookUpMenuEvents();
+    }
+
+    private void PrepareMenuItems()
+    {
+        var allMenuButtons = _uiDocument.rootVisualElement.Query<Button>();
+        // Set sound
+        allMenuButtons.ForEach(button =>
+        {
+            button.RegisterCallback<MouseEnterEvent>(evt =>
+            {
+                Debug.Log("Play Sound");
+                audioSource.PlayOneShot(audioClipButtonHoverSound);
+            });
+            
+            
+            // Set click sound
+            button.clicked += delegate
+            {
+                audioSource.PlayOneShot(audioClipButtonClickSound);
+            };
+        });
+
+    }
+
+    private void HookUpMenuEvents()
+    {
+        _buttonStartGame.clicked += ButtonStartGameOnclicked;
+        _buttonSelectLevel.clicked += ButtonSelectLevelOnclicked;
+        _buttonSettings.clicked += ButtonSettingsOnclicked;
+        _buttonCredits.clicked += ButtonCreditsOnclicked;
+        _buttonQuit.clicked += ButtonQuitOnclicked;
+    }
+
+    #endregion
+
+    #region Button events
+
+    private void ButtonQuitOnclicked()
+    {
+        Application.Quit();
+    }
+
+    private void ButtonCreditsOnclicked()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ButtonSettingsOnclicked()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ButtonSelectLevelOnclicked()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ButtonStartGameOnclicked()
+    {
+        SceneManager.LoadScene(0, LoadSceneMode.Single);
+    }
+
+    #endregion
+}

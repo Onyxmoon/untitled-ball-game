@@ -8,7 +8,7 @@
     font-size: 60px;
     -unity-font-definition: url('/Assets/Resources/Fonts/Technor-Regular SDF.asset');
     -unity-font: url('/Assets/External/Fonts/Technor/OTF/Technor-Regular.otf');
-    -unity-background-scale-mode: scale-and-crop;
+    -unity-background-scale-mode: stretch-to-fill;
     border-left-color: rgba(0, 0, 0, 0);
     border-right-color: rgba(0, 0, 0, 0);
     border-top-color: rgba(0, 0, 0, 0);
