@@ -1,0 +1,9 @@
+:root {
+    -unity-font-definition: resource('Fonts/Technor-Regular SDF');
+    font-size: 24px;
+    color: rgba(212, 209, 209, 255);
+}
+
+.textHeadline {
+    font-size: 60px;
+}

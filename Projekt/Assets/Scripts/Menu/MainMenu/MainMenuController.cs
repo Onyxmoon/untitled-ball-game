@@ -13,6 +13,8 @@ public class MainMenuController : MonoBehaviour
     public AudioSource soundAudioSource;
     public AudioClip audioClipButtonHoverSound;
     public AudioClip audioClipButtonClickSound;
+
+    public GameObject creditsPopup;
     
     #region Prepare menu
 
@@ -40,7 +42,6 @@ public class MainMenuController : MonoBehaviour
         {
             button.RegisterCallback<MouseEnterEvent>(evt =>
             {
-                Debug.Log("Play Sound");
                 soundAudioSource.PlayOneShot(audioClipButtonHoverSound);
             });
             
@@ -74,7 +75,8 @@ public class MainMenuController : MonoBehaviour
 
     private void ButtonCreditsOnclicked()
     {
-        throw new NotImplementedException();
+        var controller = Instantiate(creditsPopup, gameObject.transform.parent);
+        controller.GetComponent<CreditsPopupController>().soundAudioSource = soundAudioSource;
     }
 
     private void ButtonSettingsOnclicked()
