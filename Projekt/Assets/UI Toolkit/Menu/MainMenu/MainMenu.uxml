@@ -1,9 +1,11 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
-    <Style src="project://database/Assets/UI%20Toolkit/Menu/MainMenu/Default.uss?fileID=7433441132597879392&amp;guid=4c85b0e5eb0f3d348bfb0803f840d606&amp;type=3#Default" />
+    <Style src="project://database/Assets/UI%20Toolkit/Menu/MainMenu/MainMenuStyle.uss?fileID=7433441132597879392&amp;guid=4c85b0e5eb0f3d348bfb0803f840d606&amp;type=3#MainMenuStyle" />
+    <Style src="project://database/Assets/UI%20Toolkit/Menu/MenuStyle.uss?fileID=7433441132597879392&amp;guid=2dd086fdae910f74494cc0c70e59e6c3&amp;type=3#MenuStyle" />
+    <Style src="project://database/Assets/UI%20Toolkit/RootStyle.uss?fileID=7433441132597879392&amp;guid=6ef72ba4c0b6af34385eb3209b020b9b&amp;type=3#RootStyle" />
     <ui:VisualElement style="width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0);">
         <ui:VisualElement style="flex-direction: column; font-size: 12px; align-items: flex-start; left: auto; margin-left: 100px; margin-top: 80px;">
-            <ui:VisualElement style="margin-bottom: 100px; padding-left: 30px;">
-                <ui:Label text="UNTITLED BALL GAME" display-tooltip-when-elided="true" style="align-items: auto; -unity-text-align: upper-center; font-size: 150px; -unity-font: none; color: rgb(255, 255, 255); -unity-font-definition: url(&apos;/Assets/Resources/Fonts/Technor-Regular SDF.asset&apos;); -unity-font-style: normal;" />
+            <ui:VisualElement style="margin-bottom: 100px; padding-left: 70px;">
+                <ui:Label text="UNTITLED BALL GAME" display-tooltip-when-elided="true" style="align-items: auto; -unity-text-align: upper-center; font-size: 150px; -unity-font: none; color: rgb(255, 255, 255); -unity-font-definition: url(&apos;project://database/Assets/Resources/Fonts/Technor-Regular%20SDF.asset?fileID=11400000&amp;guid=cd60cf7d620219c4db3993a1910dae61&amp;type=2#Technor-Regular SDF&apos;); -unity-font-style: normal;" />
             </ui:VisualElement>
             <ui:Button text="Start Game" display-tooltip-when-elided="true" name="Button_StartGame" class="menu-button" style="min-width: 400px; -unity-text-align: middle-left;" />
             <ui:Button text="Select Level" display-tooltip-when-elided="true" name="Button_SelectLevel" class="menu-button" style="min-width: 400px; -unity-text-align: middle-left;" />

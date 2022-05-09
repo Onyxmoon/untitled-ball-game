@@ -1,3 +1,26 @@
+.dim {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.76);
+}
+
+.canvas {
+    width: 100%;
+    height: 100%;
+    transition-duration: 0.5s;
+    transition-property: opacity;
+    opacity: 1;
+}
+
+.dropdown {
+    flex-basis: 0;
+    margin-bottom: 16px;
+    font-size: 25px;
+    flex-direction: row;
+    align-items: center;
+}
+
 .container {
     align-items: center;
     justify-content: flex-start;
@@ -5,6 +28,25 @@
     margin-left: 40px;
     margin-right: 40px;
     margin-bottom: 70px;
+}
+
+.row {
+    flex-direction: row;
+    min-width: auto;
+    min-height: auto;
+    margin-bottom: 10px;
+}
+
+.close-button {
+    background-image: url('project://database/Assets/UI%20Toolkit/Textures/Buttons/Close-1/Close-1.png?fileID=2800000&guid=d219b7e27a23f6e4a8e92760f000526f&type=3#Close-1');
+    background-color: rgba(88, 88, 88, 0);
+    -unity-background-scale-mode: scale-to-fit;
+    min-width: 40px;
+    transition-duration: 0.3s;
+}
+
+.close-button:hover {
+    opacity: 0.5;
 }
 
 .button {

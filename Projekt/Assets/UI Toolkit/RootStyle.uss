@@ -1,9 +1,17 @@
 :root {
     -unity-font-definition: resource('Fonts/Technor-Regular SDF');
     font-size: 24px;
-    color: rgba(212, 209, 209, 255);
+    color: rgb(212, 209, 209);
 }
 
 .textHeadline {
     font-size: 60px;
+}
+
+.textSubhead {
+    font-size: 30px;
+    -unity-font-style: normal;
+    -unity-font-definition: resource('Fonts/Technor-Medium SDF');
+    margin-bottom: 16px;
+    padding-bottom: 4px;
 }

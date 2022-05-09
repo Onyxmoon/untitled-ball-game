@@ -64,9 +64,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   soundAudioSource: {fileID: 1175558618042961604}
-  audioClipButtonHoverSound: {fileID: 8300000, guid: 36696ffc512634927a98ba7c0b1dbef5,
+  audioClipButtonHoverSound: {fileID: 8300000, guid: 23c5033e778b94aa0b223272690d5844,
     type: 3}
-  audioClipButtonClickSound: {fileID: 8300000, guid: 77943399288a26a47bd223e97613c920,
+  audioClipButtonClickSound: {fileID: 8300000, guid: 599a4f0411054a4498b45e6cd36c35a0,
     type: 3}
 --- !u!82 &1175558618042961604
 AudioSource:
