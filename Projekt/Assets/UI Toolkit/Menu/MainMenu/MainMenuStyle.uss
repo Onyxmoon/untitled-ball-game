@@ -1,0 +1,50 @@
+.menu-button:hover {
+    background-image: url('project://database/Assets/UI%20Toolkit/Textures/Menu/Buttons/Button_Hovered.png?fileID=21300000&guid=a670d59cdc2420a45b964d27f171c715&type=3#Button_Hovered');
+    -unity-background-image-tint-color: rgb(0, 122, 255);
+    color: rgba(210, 210, 210, 0.88);
+}
+
+.menu-button {
+    font-size: 60px;
+    -unity-font-definition: url('project://database/Assets/Resources/Fonts/Technor-Regular%20SDF.asset?fileID=11400000&guid=cd60cf7d620219c4db3993a1910dae61&type=2#Technor-Regular SDF');
+    -unity-font: url('project://database/Assets/External/Fonts/Technor/OTF/Technor-Regular.otf?fileID=12800000&guid=c734e5c8a33f2e14ebc3577a761163b2&type=3#Technor-Regular');
+    -unity-background-scale-mode: stretch-to-fill;
+    border-left-color: rgba(0, 0, 0, 0);
+    border-right-color: rgba(0, 0, 0, 0);
+    border-top-color: rgba(0, 0, 0, 0);
+    border-bottom-color: rgba(0, 0, 0, 0);
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    color: rgb(200, 200, 200);
+    -unity-background-image-tint-color: rgb(0, 26, 255);
+    padding-left: 70px;
+    padding-right: 70px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    margin-left: 3px;
+    margin-right: 3px;
+    margin-top: 0;
+    margin-bottom: 1px;
+    background-color: rgba(255, 255, 255, 0);
+    -unity-font-style: normal;
+    background-image: url('project://database/Assets/UI%20Toolkit/Textures/Menu/Buttons/Button_Normal.png?fileID=21300000&guid=f54ee4ae1d789724c8cac335ff13e006&type=3#Button_Normal');
+    opacity: 1;
+    height: auto;
+    -unity-slice-top: 5;
+    -unity-slice-bottom: 5;
+    -unity-slice-left: 5;
+    -unity-slice-right: 5;
+    transition-duration: 0.3s;
+}
+
+.menu-button:active {
+    background-image: url('project://database/Assets/UI%20Toolkit/Textures/Menu/Buttons/Button_Pressed.png?fileID=21300000&guid=fcb2aa1caf2dfad42ba96c641cc6b8cc&type=3#Button_Pressed');
+    -unity-background-image-tint-color: rgb(0, 161, 255);
+    color: rgba(210, 210, 210, 0.59);
+}

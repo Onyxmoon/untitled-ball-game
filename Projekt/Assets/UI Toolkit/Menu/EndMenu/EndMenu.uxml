@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/RootStyle.uss?fileID=7433441132597879392&amp;guid=6ef72ba4c0b6af34385eb3209b020b9b&amp;type=3#RootStyle" />
+    <Style src="project://database/Assets/UI%20Toolkit/Menu/MenuStyle.uss?fileID=7433441132597879392&amp;guid=2dd086fdae910f74494cc0c70e59e6c3&amp;type=3#MenuStyle" />
+    <ui:VisualElement name="Canvas" class="canvas" style="justify-content: flex-start; background-color: rgba(0, 0, 0, 0);">
+        <ui:VisualElement class="container" style="height: 48%; background-image: url(&apos;project://database/Assets/UI%20Toolkit/Textures/Popup/Background.png?fileID=21300000&amp;guid=0be4e7c5f9ff0684b97e495024b6fbea&amp;type=3#Background&apos;); -unity-background-scale-mode: stretch-to-fill; padding-bottom: 160px; padding-top: 80px; padding-right: 125px; padding-left: 80px; -unity-background-image-tint-color: rgba(255, 255, 255, 0.9); -unity-slice-left: 100; -unity-slice-top: 100; -unity-slice-right: 100; -unity-slice-bottom: 100;">
+            <ui:Label text="Congratulations" display-tooltip-when-elided="true" name="Headline" class="textHeadline" />
+            <ui:VisualElement name="Spacer" style="max-height: 15%; min-height: 10%; height: auto; flex-basis: auto; flex-grow: 1;" />
+            <ui:Label text="You successfully passed all levels!" display-tooltip-when-elided="true" name="Description" style="-unity-font-style: normal; margin-left: 10px; margin-right: 10px; margin-top: 0; margin-bottom: 80px;" />
+            <ui:Label text="Your time" display-tooltip-when-elided="true" name="Label_Time" style="-unity-font-style: bold; margin-bottom: 10px;" />
+            <ui:Label text="00h:00m:00s:00ms" display-tooltip-when-elided="true" name="Time" style="padding-bottom: 0; margin-bottom: 40px;" />
+        </ui:VisualElement>
+        <ui:Button text="Back to main menu" display-tooltip-when-elided="true" name="Button_Menu" class="button" style="position: absolute; left: 80px; top: auto; bottom: 75px;" />
+    </ui:VisualElement>
+</ui:UXML>
