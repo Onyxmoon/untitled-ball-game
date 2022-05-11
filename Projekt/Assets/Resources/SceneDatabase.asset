@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 886b956c4e376d14ab63eb240dce49c0, type: 3}
+  m_Name: SceneDatabase
+  m_EditorClassIdentifier: 
+  sceneDatas:
+  - sceneBuildIndex: 0
+    backgroundMusic:
+    - {fileID: 8300000, guid: adc8fa2e526971f4fa343f781beac082, type: 3}
+    battleMusic: []
+  - sceneBuildIndex: 1
+    backgroundMusic:
+    - {fileID: 8300000, guid: bdd454eb280bc6341b3688ceeabbf2b9, type: 3}
+    battleMusic: []
+  - sceneBuildIndex: 2
+    backgroundMusic:
+    - {fileID: 8300000, guid: bdd454eb280bc6341b3688ceeabbf2b9, type: 3}
+    battleMusic: []
+  - sceneBuildIndex: 3
+    backgroundMusic:
+    - {fileID: 8300000, guid: d9f8ea1eb0af6432492702cf3e9a853a, type: 3}
+    battleMusic: []
