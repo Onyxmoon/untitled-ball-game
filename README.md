@@ -9,7 +9,7 @@
 
 > This repository contains the data of the laboratory tasks/assignment to be processed in the game development module of Prof. Dr.-Ing. Knut Hartmann and Thorben Haase.
 
-Current version: **MS1.0.0**
+Current version: **MS2.0.1**
 
 
 ## Contact
