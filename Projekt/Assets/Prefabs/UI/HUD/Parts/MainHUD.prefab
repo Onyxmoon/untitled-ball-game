@@ -1213,7 +1213,7 @@ GameObject:
   - component: {fileID: 224998712914620934}
   - component: {fileID: -8300657809726885600}
   m_Layer: 5
-  m_Name: Main
+  m_Name: MainHUD
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -1,7 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
+using Random = UnityEngine.Random;
 
 public class GameManager : MonoBehaviour
 {
@@ -19,16 +22,18 @@ public class GameManager : MonoBehaviour
             return _instance;
         }
     }
-    
+
     public UnityEvent<float> onHealthDeltaChanged = new UnityEvent<float>();
     public UnityEvent<float> onEnergyDeltaChanged = new UnityEvent<float>();
     public UnityEvent<int> onBitsDeltaChanged = new UnityEvent<int>();
-    public UnityEvent onLevelFailed = new UnityEvent();
-    public UnityEvent onLevelSucceed = new UnityEvent();
+    public UnityEvent<PlayerData> onLevelFailed = new UnityEvent<PlayerData>();
+    public UnityEvent<PlayerData> onLevelFinished = new UnityEvent<PlayerData>();
 
     private PlayerData _playerData = new PlayerData();
-
-
+    private MusicMode _musicMode = MusicMode.Background;
+    private SceneController _sceneController;
+    private AudioSource _audioSource;
+    
     private void Awake()
     {
         if (_instance)
@@ -46,15 +51,30 @@ public class GameManager : MonoBehaviour
             
     }
 
-    public void OnFinished()
+    private void Start()
     {
-        Debug.Log("Do something");
+        _sceneController = SceneController.Instance;
+        _audioSource = GetComponent<AudioSource>();
+        _audioSource.volume = 0.2f;
+    }
+
+    private void Update()
+    {
+        if (!_audioSource.isPlaying)
+        {
+            PlayRandomMusic();
+        }
     }
 
     public void OnHealthDeltaChanged(float delta)
     {
         _playerData.Health = Mathf.Clamp01(_playerData.Health + delta);
         onHealthDeltaChanged.Invoke(_playerData.Health);
+        
+        if (_playerData.Health <= 0)
+        {
+            onLevelFailed.Invoke(_playerData);
+        }
     }
     
     public void OnEnergyDeltaChanged(float delta)
@@ -71,12 +91,51 @@ public class GameManager : MonoBehaviour
 
     public void OnLevelFailed()
     {
-        onLevelFailed.Invoke();
+        onLevelFailed.Invoke(_playerData);
     }
 
-    public void OnLevelSuccess()
+    public void OnLevelFinish()
     {
-        onLevelSucceed.Invoke();
+        onLevelFinished.Invoke(_playerData);
+    }
+
+    public void ReturnToMenu()
+    {
+        _sceneController.LoadScene(0, LoadSceneMode.Single);
+    }
+
+    public void ReloadLevel()
+    {
+        _sceneController.ReloadScene();
     }
     
+    public void NextLevel()
+    {
+        _sceneController.NextScene();
+    }
+
+    private void PlayRandomMusic()
+    {
+        List<AudioClip> clips;
+        switch (_musicMode)
+        {
+            case MusicMode.Background: clips = _sceneController.GetBackgroundMusic(); break;
+            case MusicMode.Battle: clips = _sceneController.GetBattleMusic(); break;
+            default:
+                clips = new List<AudioClip>(); break;
+        }
+
+        if (clips is {Count: >= 1})
+        {
+            _audioSource.clip = clips[Random.Range(0, clips.Count)];
+            _audioSource.Play();
+        }
+    }
+    
+}
+
+enum MusicMode
+{
+    Background,
+    Battle
 }
