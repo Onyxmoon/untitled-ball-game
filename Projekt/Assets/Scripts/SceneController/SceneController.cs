@@ -45,6 +45,13 @@ public class SceneController : MonoBehaviour
         _currentScene = SceneManager.GetActiveScene();
     }
 
+    public Scene GetSceneInformation()
+    {
+        return _currentScene;
+    }
+
+    #region Scene control
+
     public void ReloadScene()
     {
         LoadScene(_currentScene.buildIndex, LoadSceneMode.Single);
@@ -55,6 +62,10 @@ public class SceneController : MonoBehaviour
         LoadScene(sceneDatabase.GetNextSceneData(_currentScene.buildIndex).sceneBuildIndex, LoadSceneMode.Single);
     }
 
+    #endregion
+
+    #region Music clips
+
     public List<AudioClip> GetBackgroundMusic()
     {
         return sceneDatabase.GetSceneDataFromBuildIndex(_currentScene.buildIndex).backgroundMusic;
@@ -64,6 +75,8 @@ public class SceneController : MonoBehaviour
     {
         return sceneDatabase.GetSceneDataFromBuildIndex(_currentScene.buildIndex).battleMusic;
     }
+
+    #endregion
 
     #region Load Scene
 

@@ -14,6 +14,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Levels/Level 2/Level 2.unity
     guid: 11cde5f191f46174a94b8f2c99c73f0e
+  - enabled: 1
+    path: Assets/Scenes/Menu/EndMenu/EndMenu.unity
+    guid: b0b37d41c252dab40a4f578ff6e29084
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 4f32e1c58082b844bb75abdc91c9bf20,
       type: 2}

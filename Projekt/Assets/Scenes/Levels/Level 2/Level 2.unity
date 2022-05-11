@@ -4364,7 +4364,7 @@ PrefabInstance:
     - target: {fileID: 189033985080625257, guid: b20ed1f8920f2f743b2d28aa494431f6,
         type: 3}
       propertyPath: m_TagString
-      value: Finish
+      value: Untagged
       objectReference: {fileID: 0}
     - target: {fileID: 7050925345391753613, guid: b20ed1f8920f2f743b2d28aa494431f6,
         type: 3}

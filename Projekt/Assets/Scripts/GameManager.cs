@@ -32,6 +32,7 @@ public class GameManager : MonoBehaviour
     private PlayerData _playerData = new PlayerData();
     private MusicMode _musicMode = MusicMode.Background;
     private SceneController _sceneController;
+    private HighscoreDatabase _highscoreDatabase;
     private AudioSource _audioSource;
     
     private void Awake()
@@ -54,6 +55,8 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         _sceneController = SceneController.Instance;
+        _highscoreDatabase = Resources.Load<HighscoreDatabase>("HighscoreDatabase");
+        Debug.Log(_highscoreDatabase);
         _audioSource = GetComponent<AudioSource>();
         _audioSource.volume = 0.2f;
     }
@@ -97,6 +100,8 @@ public class GameManager : MonoBehaviour
     public void OnLevelFinish()
     {
         onLevelFinished.Invoke(_playerData);
+        _highscoreDatabase.SaveHighscoreForLevel(_sceneController.GetSceneInformation().buildIndex, 
+            TimeSpan.FromSeconds(Time.timeSinceLevelLoad));
     }
 
     public void ReturnToMenu()

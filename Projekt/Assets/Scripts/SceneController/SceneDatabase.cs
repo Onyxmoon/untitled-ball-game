@@ -23,7 +23,6 @@ public class SceneDatabase : ScriptableObject
 
     public SceneData GetNextSceneData(int buildIndex)
     {
-        Debug.Log((sceneDatas.IndexOf(GetSceneDataFromBuildIndex(buildIndex))));
         return sceneDatas[(sceneDatas.IndexOf(GetSceneDataFromBuildIndex(buildIndex)) + 1) % sceneDatas.Count];
     }
 }
