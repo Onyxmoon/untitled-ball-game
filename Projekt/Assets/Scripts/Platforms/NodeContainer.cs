@@ -131,7 +131,7 @@ public class NodeContainer : MonoBehaviour
         {
             if(node.GroupID != GroupID)
             {
-                if(node.IsEntry == true) 
+                if(node.IsExit == true) 
                 {
                     ExitNodesWithoutID.Add(node);
                 }
@@ -146,7 +146,7 @@ public class NodeContainer : MonoBehaviour
         {
             if(node.GroupID != GroupID)
             {
-                if(node.IsEntry == true) 
+                if(node.IsExit == true) 
                 {
                     if(node.Direction == Direction)
                     {
@@ -173,18 +173,18 @@ public class Node
     public static Direction getOppositeDirection(Direction NormalDirection)
     {
         Direction OppositeDirection = Direction.North;
-        switch ((int)NormalDirection){
-            case 0:
+        switch (NormalDirection){
+            case Direction.North:
                 OppositeDirection = Direction.South;
                 break;
-            case 1:
+            case Direction.East:
                 OppositeDirection = Direction.West;
                 break;
-            case 2:
-                OppositeDirection = Direction.East;
-                break;
-            case 3:
+            case Direction.South:
                 OppositeDirection = Direction.North;
+                break;
+            case Direction.West:
+                OppositeDirection = Direction.East;
                 break;
         }
         return OppositeDirection;
