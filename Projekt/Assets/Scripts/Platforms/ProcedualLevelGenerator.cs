@@ -16,7 +16,8 @@ public class ProcedualLevelGenerator : MonoBehaviour
         public float MinimumJumpDistance = 0.1f;
         [Range(0.1f, 42)]
         public float MaximumJumpDistance = 0.1f;
-        [Range(2, 1000)]
+        public float clearanceSize = 20.0f;
+        [Range(5, 1000)]
         public int PlatformAmount;
         public int GenerationSeed;
         public List<GameObject> GetGenerationPlatforms()
@@ -32,6 +33,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
             dataClone.generationPlatforms.InsertRange(0, this.generationPlatforms);
             dataClone.MinimumJumpDistance = this.MinimumJumpDistance;
             dataClone.MaximumJumpDistance = this.MaximumJumpDistance;
+            dataClone.clearanceSize = this.clearanceSize;
             dataClone.PlatformAmount = this.PlatformAmount;
             dataClone.GenerationSeed = this.GenerationSeed;
             return dataClone;
@@ -41,16 +43,17 @@ public class ProcedualLevelGenerator : MonoBehaviour
     [SerializeField]
     private GenerationData generationData;
     private GenerationData lastGenerationData;
-    private bool StartGeneration = false; 
     private NodeContainer MyNodeContainer;
     private GameObject currentGeneratedStartingPlatform;
     private GameObject currentGeneratedEndingPlatform;
     private List<GameObject> GeneratedPlatforms = new List<GameObject>();
     private List<Node> Entries = new List<Node>();
     private List<Node> Exits = new List<Node>();
+    private List<Node> CurrentPathExits = new List<Node>();
     private System.Random RandomGenerator;
 
     private GenerationData GenerationData1 { get => generationData; set => generationData = value; }
+    private int clearanceMultiplier = 5;
 
     void Start()
     {
@@ -62,13 +65,9 @@ public class ProcedualLevelGenerator : MonoBehaviour
     {
         if (!Application.IsPlaying(gameObject))
         {
-            CheckforNull();
-            // TODO SetUp Components
-            // TODO SetUp Node Information
-            // TODO Place first Platforms
             if(!KillSwitch)
             {
-                if (StartGeneration)
+                if (!hasNullRef())
                 {
                     if(!IsAlreadyGenerated())
                     {
@@ -84,11 +83,11 @@ public class ProcedualLevelGenerator : MonoBehaviour
     void GenerateStartPlatform()
     {
         Debug.Log("Starting Platform Generation");
-        currentGeneratedStartingPlatform = Instantiate(generationData.StartingPlatform, transform);
-        currentGeneratedStartingPlatform.name = "currentGeneratedStartingPlatform";
-        NodeContainer currentStartingPlatformContainer = currentGeneratedStartingPlatform.GetComponent<NodeContainer>();
-        if(currentGeneratedStartingPlatform.GetComponent<NodeContainer>() == null){
-            Debug.Log("Crap Start");
+        instantiatePlatform(new List<GameObject>());
+        GeneratedPlatforms[GeneratedPlatforms.Count-1].SetActive(true);
+        NodeContainer currentStartingPlatformContainer = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<NodeContainer>();
+        if(currentStartingPlatformContainer == null){
+            Debug.Log("No Node Container in start");
         }
         
         Exits = currentStartingPlatformContainer.GetAllExists(Direction.North);
@@ -98,22 +97,22 @@ public class ProcedualLevelGenerator : MonoBehaviour
             // TODO Backup Plan, wenn es nicht nach Norden geht oder gar nicht.
         }
         // Exits
-        int chooseExitNumber = RandomGenerator.Next(0, Exits.Count-1);
         List<Node> ExitsOfCurrentPlatform = new List<Node>();
-        ExitsOfCurrentPlatform.Add(Exits[chooseExitNumber]);
+        ExitsOfCurrentPlatform.Add(chooseRandomNodeFromList(Exits));
         // Entries
-        List<Node> ChoosenEntry = currentStartingPlatformContainer.GetAllEntriesExceptID(Exits[0].GroupID);
+        List<Node> ChoosenEntry = currentStartingPlatformContainer.GetAllEntriesExceptID(ExitsOfCurrentPlatform[0].GroupID);
         
-        UpdateNodes(currentGeneratedStartingPlatform, ChoosenEntry, ExitsOfCurrentPlatform);
+        UpdateNodes(GeneratedPlatforms[GeneratedPlatforms.Count-1], ChoosenEntry, ExitsOfCurrentPlatform, true);
         Entries = currentStartingPlatformContainer.GetAllEntries();
-        CombineEntriesAndExitsInNodeContainer();
+        EntryAndExitCombineToNodeContainer(ChoosenEntry, ExitsOfCurrentPlatform, MyNodeContainer);
     }
 
     void GeneratePathPlatforms()
     {
+        
         if(generationData.PlatformAmount > 1)
         {
-            
+            Debug.Log("GeneratePathPlatforms");
             for(int platformNumber = 1; platformNumber < generationData.PlatformAmount; platformNumber++)
             {
                 if(platformNumber <= 0)
@@ -121,105 +120,174 @@ public class ProcedualLevelGenerator : MonoBehaviour
                     Debug.Log("Abruch");
                     return;
                 }
-                Debug.Log("MiddlePlatform");
-                // ----------------Try All Platforms Beginning----------------
                 // Make a Cloned List so that Objects can be removed
                 List<GameObject> currentPlatformList = new List<GameObject>();
                 currentPlatformList.InsertRange(0, generationData.GetGenerationPlatforms());
-                Vector3 PotentialPlatformPosition;
-                List<Node> ChoosenEntry;
-                bool finishedStep;
-                // Exit Handling
-                    List<Node> CurrentExits = new List<Node>();
-                    CurrentExits.InsertRange(0, Exits);
-                    int ExitChoosenNumber = RandomGenerator.Next(0, CurrentExits.Count);
-                    Node ChoosenExit = CurrentExits[ExitChoosenNumber];
-                do
+                TileSize generatedPlatformTileSize;
+
+                Vector3 PotentialPlatformPosition = Vector3.zero;
+                bool isPlaced = false;
+
+                // Setting to values, which always will be overwritten by runtime
+                List<Node> ChoosenEntry = new List<Node>();
+                Node ChoosenExit = new Node();
+                Direction EntryDirection = Direction.North;
+                List<Node> allEntriesWithDirection = new List<Node>();
+
+                if(Exits.Count > 0)
                 {
-                    // Choose a Platform
-                    int Max = currentPlatformList.Count;
-                    GameObject choosenPlatform = currentPlatformList[RandomGenerator.Next(0 , Max)];
-                    // Instantiating Platform with Name
-                    if(platformNumber == generationData.PlatformAmount-1)
+                    ChoosenExit = chooseRandomNodeFromList(Exits);
+                    currentPlatformList = instantiatePlatform(currentPlatformList);
+                    EntryDirection = Node.getOppositeDirection(ChoosenExit.Direction);
+                    allEntriesWithDirection = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<NodeContainer>().GetAllEntries(EntryDirection);
+                    ChoosenEntry.Add(chooseRandomNodeFromList(allEntriesWithDirection));
+                }
+                while((!isPlaced) && Exits.Count > 0)
+                {
+                    // Handling Jump Distance
+                    Vector3 jumpDistance = getJumpDistanceVector3(ChoosenExit.Direction);
+                    // Platform Positioning Calculation
+                    PotentialPlatformPosition = this.transform.position - ChoosenEntry[0].Position + ChoosenExit.Position + jumpDistance;
+                    generatedPlatformTileSize = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<TileSize>();
+                    
+                    isPlaced = IsEnoughSpaceAtExit(generatedPlatformTileSize, PotentialPlatformPosition, ChoosenExit.Direction);
+                    GeneratedPlatforms[GeneratedPlatforms.Count-1].SetActive(true);
+                    //Debug.Log(isPlaced);
+                    if(!isPlaced)
                     {
-                        GeneratedPlatforms.Add(Instantiate(generationData.EndingPlatform, transform));
-                        GeneratedPlatforms[GeneratedPlatforms.Count-1].name = "Ending Platform";
-                        GeneratedPlatforms[GeneratedPlatforms.Count-1].tag = "Finish";
-                    }
-                    else
-                    {
-                        GeneratedPlatforms.Add(Instantiate(choosenPlatform, transform));
-                        GeneratedPlatforms[GeneratedPlatforms.Count-1].name = "Middle Platform Number: " + platformNumber;
-                    }
-                    GeneratedPlatforms[GeneratedPlatforms.Count-1].transform.position = new Vector3(0, 999, 0);
-                    // ----------------Try All Entries Beginning----------------
-                    TileSize generatedTileSize;
-                    // Entry Handling
-                    Direction EntryDirection = Node.getOppositeDirection(ChoosenExit.Direction);
-                    List<Node> allEntriesWithDirection = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<NodeContainer>().GetAllEntries(EntryDirection);
-                    do
-                    {
-                        int MaxEntries = allEntriesWithDirection.Count;
-                        int EntryChoosenNumber = RandomGenerator.Next(0 , MaxEntries);
-                        ChoosenEntry = new List<Node>();
-                        ChoosenEntry.Add(allEntriesWithDirection[EntryChoosenNumber]);
-                        // Handling Jump Distance
-                        Vector3 jumpDistance = getJumpDistanceVector3(ChoosenExit.Direction);
-                        // Platform Positioning Calculation
-                        PotentialPlatformPosition = this.transform.position - ChoosenEntry[0].Position + ChoosenExit.Position + jumpDistance;
-                        generatedTileSize = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<TileSize>();
-                        
-                        Debug.Log(IsEnoughSpaceAtExit(generatedTileSize, PotentialPlatformPosition, ChoosenExit.Direction));
-                        if(!IsEnoughSpaceAtExit(generatedTileSize, PotentialPlatformPosition, ChoosenExit.Direction))
+                        //Debug.Log("Could not place platform with this entry");
+                        allEntriesWithDirection.Remove(ChoosenEntry[0]);
+                        if (allEntriesWithDirection.Count > 0)
                         {
-                            allEntriesWithDirection.Remove(ChoosenEntry[0]);
+                            //EntryChoosenNumber = RandomGenerator.Next(0 , allEntriesWithDirection.Count);
                         }
-                        if(allEntriesWithDirection.Count <= 0){
-                            Debug.Log("failed to find entry");
-                            GameObject removingObject = GeneratedPlatforms[GeneratedPlatforms.Count-1];
-                            GeneratedPlatforms.Remove(removingObject);
-                            currentPlatformList.Remove(removingObject);
-                            DestroyImmediate(removingObject);
-                            platformNumber--;
-                            // TODO Still skips platform if the clearance is small
+                        else if(allEntriesWithDirection.Count <= 0)
+                        {
+                            //Debug.Log("failed to find entry for this platform");
+                            // Delete choosenPlatform
+                            GameObject choosenInstantiatedPlatform = GeneratedPlatforms[GeneratedPlatforms.Count-1];
+                            //Debug.Log("Destroy: " + choosenInstantiatedPlatform.name);
+                            GeneratedPlatforms.Remove(choosenInstantiatedPlatform);
+                            //currentPlatformList.Remove(choosenInstantiatedPlatform);
+                            DestroyImmediate(choosenInstantiatedPlatform);
+                            if(currentPlatformList.Count > 0)
+                            {
+                                //Debug.Log("currentPlatformList.Count is" + currentPlatformList.Count);
+                                // Choose a new Platform
+                                //choosenPlatformNumber = RandomGenerator.Next(0 , currentPlatformList.Count);
+                                // Instantiating Platform with Name
+                                //instantiatePlatform(choosenPlatformNumber, currentPlatformList);
+                                // new Entries
+                                //allEntriesWithDirection = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<NodeContainer>().GetAllEntries(EntryDirection);
+                                // new choosen Entry
+                                //EntryChoosenNumber = RandomGenerator.Next(0 , allEntriesWithDirection.Count);
+                            }
+                            else if(currentPlatformList.Count <= 0)
+                            {
+                                // Remove Exit cause no Platform fits
+                                //Debug.Log("Failed to find platform for this exit");
+                                Exits.Remove(ChoosenExit);
+                                //Debug.Log("Exits.Count: " + Exits.Count);
+                                if(Exits.Count > 0)
+                                {
+                                    // new Exit
+                                    ChoosenExit = chooseRandomNodeFromList(Exits);
+                                    EntryDirection = Node.getOppositeDirection(ChoosenExit.Direction);
+                                    currentPlatformList.InsertRange(0, generationData.GetGenerationPlatforms());
+                                    // Choose a new Platform
+                                    //choosenPlatformNumber = RandomGenerator.Next(0 , currentPlatformList.Count);
+                                    // Instantiating Platform with Name
+                                    //instantiatePlatform(choosenPlatformNumber, currentPlatformList);
+                                    // new Entries
+                                    // = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<NodeContainer>().GetAllEntries(EntryDirection);
+                                    // new choosen Entry
+                                    //EntryChoosenNumber = RandomGenerator.Next(0 , allEntriesWithDirection.Count);
+                                }
+                            }
+                            if(Exits.Count > 0)
+                                {
+                                    currentPlatformList = instantiatePlatform(currentPlatformList);
+                                    allEntriesWithDirection = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<NodeContainer>().GetAllEntries(EntryDirection);
+                                    //return;
+                                }
                             
                         }
-                        finishedStep = IsEnoughSpaceAtExit(generatedTileSize, PotentialPlatformPosition, ChoosenExit.Direction);
-                    } while(!finishedStep && allEntriesWithDirection.Count > 0);
-                    // ----------------Try All Entries End----------------
-                    if(allEntriesWithDirection.Count <= 0)
-                    {
-                        Debug.Log("failed to find platform");
-                        Exits.Remove(ChoosenExit);
-                        // TODO find the mistake
+                        if(Exits.Count > 0)
+                        {
+                            ChoosenEntry = new List<Node>();
+                            ChoosenEntry.Add(chooseRandomNodeFromList(allEntriesWithDirection));
+
+                        }
+                        
                     }
-                    if(Exits.Count <= 0)
-                    {
-                        Debug.Log("Out of Exits");
-                        GameObject removingObject = GeneratedPlatforms[GeneratedPlatforms.Count-1];
-                        GeneratedPlatforms.Remove(removingObject);
-                        currentPlatformList.Remove(removingObject);
-                        DestroyImmediate(removingObject);
-                        Exits = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<NodeContainer>().GetAllExists();
-                    }
-                } while(false);//while(!finishedStep && currentPlatformList.Count > 0);
-                // ----------------Try All Platforms End----------------
-                Debug.Log(finishedStep);
-                if(finishedStep)
-                {
-                //Setting Platform Position
-                Debug.Log("GeneratedPlatforms.Count" + GeneratedPlatforms.Count);
-                Debug.Log("platformNumber" + platformNumber);
-                GeneratedPlatforms[GeneratedPlatforms.Count-1].transform.position = PotentialPlatformPosition;
-                
-                // Node Updating
-                List<Node> NewExits = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<NodeContainer>().GetAllExitsExceptID(ChoosenEntry[0].GroupID);
-                UpdateNodes(GeneratedPlatforms[GeneratedPlatforms.Count-1], ChoosenEntry, NewExits);
+                    
+                    
                 }
-                Debug.Log("Not the problem");
+                if(Exits.Count <= 0)
+                {
+                    Debug.Log("Out of Exits");
+                    GameObject choosenInstantiatedPlatform = GeneratedPlatforms[GeneratedPlatforms.Count-1];
+                    GeneratedPlatforms.Remove(choosenInstantiatedPlatform);
+                    DestroyImmediate(choosenInstantiatedPlatform);
+                    Node problemExit = CurrentPathExits[CurrentPathExits.Count-1];
+                    Exits = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<NodeContainer>().GetAllExists();
+                    Exits.Remove(problemExit);
+                    CurrentPathExits.Remove(problemExit);
+                    List<Node> oldEntry = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<NodeContainer>().GetAllEntries();
+                    UpdateNodes(GeneratedPlatforms[GeneratedPlatforms.Count-1], oldEntry, Exits, false);
+                    //platformNumber--;
+                }
+                //Debug.Log(isPlaced);
+                if(isPlaced)
+                {
+                    //Setting Platform Position
+                    //Debug.Log("GeneratedPlatforms.Count " + GeneratedPlatforms.Count);
+                    //Debug.Log("platformNumber " + platformNumber);
+                    GeneratedPlatforms[GeneratedPlatforms.Count-1].transform.position = PotentialPlatformPosition;
+                
+                    // Node Updating
+                    List<Node> NewExits = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<NodeContainer>().GetAllExitsExceptID(ChoosenEntry[0].GroupID);
+                    UpdateNodes(GeneratedPlatforms[GeneratedPlatforms.Count-1], ChoosenEntry, NewExits, true);
+                    CurrentPathExits.Add(ChoosenExit);
+                }
+                platformNumber = GeneratedPlatforms.Count-1;
             }
             
         }
+    }
+    Node chooseRandomNodeFromList(List<Node> nodeList)
+    {
+        int randomNumber = RandomGenerator.Next(0 , nodeList.Count);
+        Node choosenNode = nodeList[randomNumber];
+        return choosenNode;
+    }
+    List<GameObject> instantiatePlatform(List<GameObject> currentPlatformList)
+    {
+        if(GeneratedPlatforms.Count == 0)
+        {
+            GeneratedPlatforms.Add(Instantiate(generationData.StartingPlatform, transform));
+            GeneratedPlatforms[GeneratedPlatforms.Count-1].name = "Starting Platform Number: " + GeneratedPlatforms.Count;
+            currentPlatformList = new List<GameObject>();
+            //currentPlatformList.InsertRange(0, generationData.GetGenerationPlatforms());
+        }
+        else if(GeneratedPlatforms.Count == generationData.PlatformAmount-1)
+        {
+            GeneratedPlatforms.Add(Instantiate(generationData.EndingPlatform, transform));
+            GeneratedPlatforms[GeneratedPlatforms.Count-1].name = "Ending Platform Number: " + GeneratedPlatforms.Count;
+            GeneratedPlatforms[GeneratedPlatforms.Count-1].tag = "Finish";
+            currentPlatformList = new List<GameObject>();
+        }
+        else
+        {
+            int choosenPlatformNumber = RandomGenerator.Next(0 , currentPlatformList.Count);
+            GameObject choosenPlatform = currentPlatformList[choosenPlatformNumber];
+            GeneratedPlatforms.Add(Instantiate(choosenPlatform, transform));
+            currentPlatformList.Remove(choosenPlatform);
+            GeneratedPlatforms[GeneratedPlatforms.Count-1].name = "Middle Platform Number: " + GeneratedPlatforms.Count;
+        }
+        // deactivating Platform, so it can't accidently occupy the space it tries to check
+        GeneratedPlatforms[GeneratedPlatforms.Count-1].SetActive(false);
+        return currentPlatformList;
     }
 
     void CleanUpResetAndSetup()
@@ -230,6 +298,10 @@ public class ProcedualLevelGenerator : MonoBehaviour
             DestroyImmediate(currentGeneratedStartingPlatform);
         }
         // Remove Middle Platforms
+        for(int i = 0; i < transform.childCount; i++)
+        {
+            GeneratedPlatforms.Add(transform.GetChild(i).gameObject);
+        }
         if(GeneratedPlatforms.Count > 0)
         {
             foreach(GameObject platform in GeneratedPlatforms)
@@ -238,6 +310,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
             }
             GeneratedPlatforms.RemoveRange(0, GeneratedPlatforms.Count-1);
         }
+        GeneratedPlatforms = new List<GameObject>();
         // Removing Ending Platform
         if(currentGeneratedEndingPlatform != null)
         {
@@ -247,42 +320,42 @@ public class ProcedualLevelGenerator : MonoBehaviour
         RandomGenerator = new System.Random(generationData.GenerationSeed);
         // Giving MaximumJumpDistance a correct value
         generationData.MaximumJumpDistance = generationData.MaximumJumpDistance > generationData.MinimumJumpDistance ? generationData.MaximumJumpDistance : generationData.MinimumJumpDistance;
+        generationData.clearanceSize = generationData.MaximumJumpDistance * clearanceMultiplier < generationData.clearanceSize ? generationData.clearanceSize : generationData.MaximumJumpDistance * clearanceMultiplier;
         
         
 
     }
     // Updates the Node Setup for all Node Objects
-    void UpdateNodes(GameObject CurrentPlatform, List<Node> ChoosenEntry, List<Node> ExitsOfCurrentPlatform)
+    void UpdateNodes(GameObject CurrentPlatform, List<Node> ChoosenEntry, List<Node> ExitsOfCurrentPlatform, bool isNewPlatform)
     {
-        foreach(Node entryNodeOfPlatformOnly in ChoosenEntry)
+        if(isNewPlatform)
         {
-            entryNodeOfPlatformOnly.IsExit = false;
-            entryNodeOfPlatformOnly.Position = entryNodeOfPlatformOnly.Position + CurrentPlatform.transform.position;
+            foreach(Node entryNodeOfPlatformOnly in ChoosenEntry)
+            {
+                entryNodeOfPlatformOnly.IsExit = false;
+                entryNodeOfPlatformOnly.Position = entryNodeOfPlatformOnly.Position + CurrentPlatform.transform.position;
+            }
+            foreach(Node exitNode in ExitsOfCurrentPlatform)
+            {
+                exitNode.IsEntry = false;
+                exitNode.Position = exitNode.Position + CurrentPlatform.transform.position;
+            }
+            Exits = ExitsOfCurrentPlatform;
         }
-        foreach(Node exitNode in ExitsOfCurrentPlatform)
-        {
-            exitNode.IsEntry = false;
-            exitNode.Position = exitNode.Position + CurrentPlatform.transform.position;
-        }
-        Exits = ExitsOfCurrentPlatform;
         // Nodes for CurrentPlatform
+        
         NodeContainer CurrentPlatformNodeContainer = CurrentPlatform.GetComponent<NodeContainer>();
-        List<Node> AllPlatformNodes = new List<Node>();
-        AllPlatformNodes.InsertRange(AllPlatformNodes.Count, ChoosenEntry);
-        AllPlatformNodes.InsertRange(AllPlatformNodes.Count, Exits);
-        CurrentPlatformNodeContainer.SetNodes(AllPlatformNodes);
-        // Combining the Nodes to store them in the NodeContainer of the GameObject this script is attached to.
-        CombineEntriesAndExitsInNodeContainer();
-        // Nodes of the Instantiated Platform get the Updated Nodes, but it does not effect the original GameObject
-        //Debug.Log("Starting Entry Nodes Amount: " + Entries.Count);
-        //Debug.Log("Starting Exit Nodes Amount: " + Exits.Count);
+        // Node Container Update for current Platform
+        EntryAndExitCombineToNodeContainer(ChoosenEntry, Exits, CurrentPlatformNodeContainer);
+        // Node Container Update for this GameObject
+        EntryAndExitCombineToNodeContainer(Entries, Exits, MyNodeContainer);
     }
-    void CombineEntriesAndExitsInNodeContainer()
+    void EntryAndExitCombineToNodeContainer(List<Node> EntrieNodes, List<Node> ExitsNodes, NodeContainer nodeContainer)
     {
         List<Node> AllNodes = new List<Node>();
-        AllNodes.InsertRange(AllNodes.Count, Entries);
-        AllNodes.InsertRange(AllNodes.Count, Exits);
-        MyNodeContainer.SetNodes(AllNodes);
+        AllNodes.InsertRange(AllNodes.Count, EntrieNodes);
+        AllNodes.InsertRange(AllNodes.Count, ExitsNodes);
+        nodeContainer.SetNodes(AllNodes);
     }
     Vector3 getJumpDistanceVector3(Direction direction)
     {
@@ -311,32 +384,40 @@ public class ProcedualLevelGenerator : MonoBehaviour
     }
     // Prevent from trying to Generate something, while there are Null references
     // TODO make Boolean to be more consistent
-    void CheckforNull()
+    private bool hasNullRef()
     {
-        StartGeneration = false;
-        if(generationData.StartingPlatform != null)
+        bool hasNull = false;
+        if(generationData.StartingPlatform == null)
         {
-            if(generationData.EndingPlatform != null)
+            hasNull = true;
+        }
+        if(generationData.EndingPlatform == null)
+        {
+            hasNull = true;
+        }
+        if(generationData.GetGenerationPlatforms() == null)
+        {
+            hasNull = true;
+        } else
+        {
+            bool IsFilled = true;
+            if(generationData.GetGenerationPlatforms().Count > 0)
             {
-                if(generationData.GetGenerationPlatforms() != null)
+                IsFilled = false;
+                for(int i = 0; i < generationData.GetGenerationPlatforms().Count; i++)
                 {
-                    if(generationData.GetGenerationPlatforms().Count > 0)
+                    if (generationData.GetGenerationPlatforms()[i]== null)
                     {
-                        bool IsFilled = true;
-                        for(int i = 0; i < generationData.GetGenerationPlatforms().Count; i++)
-                        {
-                            if (generationData.GetGenerationPlatforms()[i]== null)
-                            {
-                                IsFilled = false;
-                            }
-                        }
-                        if(IsFilled){
-                            StartGeneration = true;
-                        }
+                        IsFilled = false;
                     }
                 }
             }
+            if(IsFilled)
+            {
+                hasNull = true;
+            }
         }
+        return hasNull;
     }
     bool IsEnoughSpaceAtExit(TileSize generatedTileSize, Vector3 PotentialPlatformPosition, Direction exitDirection)
     {
@@ -345,8 +426,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
         Physics.Simulate(Time.fixedDeltaTime);
         Physics.autoSimulation = true;
         bool IsEmpty = true;
-        float clearanceSize = 20.0f;
-        Vector3 clearanceVec = clearanceSize * Vector3.one;
+        Vector3 clearanceVec = generationData.clearanceSize * Vector3.one;
         // TODO Solve it more smoothly if the generation platform hits its instance
         Vector3 minPos = PotentialPlatformPosition + generatedTileSize.min - clearanceVec - generatedTileSize.center;
         Vector3 maxPos = PotentialPlatformPosition + generatedTileSize.max + clearanceVec - generatedTileSize.center;
@@ -366,9 +446,9 @@ public class ProcedualLevelGenerator : MonoBehaviour
                 break;
             
         }
-        for(int x = 0; minPos.x + x <= Mathf.FloorToInt(maxPos.x); x++)
+        for(int x = 0; minPos.x + x <= Mathf.FloorToInt(maxPos.x) && IsEmpty; x++)
         {
-            for(int z = 0; minPos.z + z <= Mathf.FloorToInt(maxPos.z); z++)
+            for(int z = 0; minPos.z + z <= Mathf.FloorToInt(maxPos.z) && IsEmpty; z++)
             {
                 Vector3 RayPosition = new Vector3(minPos.x + x, maxPos.y, minPos.z + z);
                 float RayLength = maxPos.y - minPos.y;
@@ -425,6 +505,14 @@ public class ProcedualLevelGenerator : MonoBehaviour
             {
                 IsGenerated = false;
                 Debug.Log("Different Maximum Jump Distance");
+            }
+        }
+        if(generationData.clearanceSize != lastGenerationData.clearanceSize)
+        {
+            if(generationData.clearanceSize != lastGenerationData.MaximumJumpDistance * clearanceMultiplier)
+            {
+                IsGenerated = false;
+                Debug.Log("Different clearanceSize");
             }
         }
         
