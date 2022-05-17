@@ -17,7 +17,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
         [Range(0.1f, 42)]
         public float MaximumJumpDistance = 0.1f;
         public float clearanceSize = 20.0f;
-        [Range(5, 1000)]
+        [Range(5, 250)]
         public int PlatformAmount;
         public int GenerationSeed;
         public List<GameObject> GetGenerationPlatforms()
