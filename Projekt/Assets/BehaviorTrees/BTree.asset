@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-6417149218457684009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36e9386eb2b354440bf6e4805d624101, type: 3}
+  m_Name: SequenceNode
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 975722cc0b1568a469c482a8eb0e09b0
+  viewPosition: {x: 0, y: 0}
+  children: []
+--- !u!114 &-5279503804457309232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34957ccda0ecece4e9d27dcd624a9080, type: 3}
+  m_Name: DebugActionNode
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: fb4a09497ddeca54d84d2f7eb74d3baa
+  viewPosition: {x: 0, y: 0}
+  message: cdsfsdvsdv
+--- !u!114 &-5171003070501498179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34957ccda0ecece4e9d27dcd624a9080, type: 3}
+  m_Name: DebugActionNode
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: f02a2348be15e9e41b1fd85379508d6c
+  viewPosition: {x: 0, y: 0}
+  message: 
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7665a1b5a2389fc46bdc598f19ab9921, type: 3}
+  m_Name: BTree
+  m_EditorClassIdentifier: 
+  rootNode: {fileID: 0}
+  treeState: 0
+  nodes:
+  - {fileID: 2235789273186053945}
+  - {fileID: 6415006869703808534}
+  - {fileID: -5171003070501498179}
+--- !u!114 &2235789273186053945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36e9386eb2b354440bf6e4805d624101, type: 3}
+  m_Name: SequenceNode
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 3fcca3299255ca043ad9a776a481499f
+  viewPosition: {x: 208, y: 26}
+  children: []
+--- !u!114 &2788038488120478603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26e315b1548a9d14980c713614e647fa, type: 3}
+  m_Name: WaitNode
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 83e7ea74a5b27bb4691c71a808e62d47
+  viewPosition: {x: 0, y: 0}
+  duration: 1
+--- !u!114 &6415006869703808534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34957ccda0ecece4e9d27dcd624a9080, type: 3}
+  m_Name: DebugActionNode
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 49c1a12829d9a5b4f9f22e6de165346b
+  viewPosition: {x: 293, y: 201}
+  message: fsdfsfdsf

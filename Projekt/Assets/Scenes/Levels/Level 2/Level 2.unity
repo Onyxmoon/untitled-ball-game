@@ -659,18 +659,6 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 431933914}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &431933916 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -8300657809726885600, guid: 9b926201c5ab9294ca1aeb065c049f06,
-    type: 3}
-  m_PrefabInstance: {fileID: 431933914}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c0ffd023e7b12b48ba5c1e70aedf82e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &472736132
 GameObject:
   m_ObjectHideFlags: 0
@@ -3784,18 +3772,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e98ab35ba11634e45bc5b13af2f11ecc, type: 3}
---- !u!114 &1797292512 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5026199472022403378, guid: e98ab35ba11634e45bc5b13af2f11ecc,
-    type: 3}
-  m_PrefabInstance: {fileID: 1797292511}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 434388adef87b467c955c239a968e3bb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1866502375
 GameObject:
   m_ObjectHideFlags: 0
@@ -4197,79 +4173,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   onHealthDeltaChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 431933916}
-        m_TargetAssemblyTypeName: HUDController, Assembly-CSharp
-        m_MethodName: OnHealthChanged
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   onEnergyDeltaChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 431933916}
-        m_TargetAssemblyTypeName: HUDController, Assembly-CSharp
-        m_MethodName: OnEnergyChanged
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   onBitsDeltaChanged:
     m_PersistentCalls:
       m_Calls: []
   onLevelFailed:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1797292512}
-        m_TargetAssemblyTypeName: Player, Assembly-CSharp
-        m_MethodName: OnLevelFailed
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1638571054}
-        m_TargetAssemblyTypeName: LevelFailedPopup, Assembly-CSharp
-        m_MethodName: OnLevelFailed
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   onLevelFinished:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 382648772}
-        m_TargetAssemblyTypeName: LevelFinishedPopup, Assembly-CSharp
-        m_MethodName: OnLevelFinished
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!4 &1959498098
 Transform:
   m_ObjectHideFlags: 0
