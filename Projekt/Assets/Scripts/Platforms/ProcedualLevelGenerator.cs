@@ -38,6 +38,41 @@ public class ProcedualLevelGenerator : MonoBehaviour
             dataClone.GenerationSeed = this.GenerationSeed;
             return dataClone;
         }
+        public bool hasNullRef()
+    {
+        bool hasNull = false;
+        if(this.StartingPlatform == null)
+        {
+            hasNull = true;
+        }
+        if(this.EndingPlatform == null)
+        {
+            hasNull = true;
+        }
+        if(this.GetGenerationPlatforms() == null)
+        {
+            hasNull = true;
+        } else
+        {
+            bool IsFilled = true;
+            if(this.GetGenerationPlatforms().Count > 0)
+            {
+                IsFilled = false;
+                for(int i = 0; i < this.GetGenerationPlatforms().Count; i++)
+                {
+                    if (this.GetGenerationPlatforms()[i]== null)
+                    {
+                        IsFilled = false;
+                    }
+                }
+            }
+            if(IsFilled)
+            {
+                hasNull = true;
+            }
+        }
+        return hasNull;
+    }
     }
     public bool KillSwitch;
     [SerializeField]
@@ -67,7 +102,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
         {
             if(!KillSwitch)
             {
-                if (!hasNullRef())
+                if (!generationData.hasNullRef())
                 {
                     if(!IsAlreadyGenerated())
                     {
@@ -355,41 +390,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
         return jumpDistance;
     }
     // Prevent from trying to Generate something, while there are Null references
-    private bool hasNullRef()
-    {
-        bool hasNull = false;
-        if(generationData.StartingPlatform == null)
-        {
-            hasNull = true;
-        }
-        if(generationData.EndingPlatform == null)
-        {
-            hasNull = true;
-        }
-        if(generationData.GetGenerationPlatforms() == null)
-        {
-            hasNull = true;
-        } else
-        {
-            bool IsFilled = true;
-            if(generationData.GetGenerationPlatforms().Count > 0)
-            {
-                IsFilled = false;
-                for(int i = 0; i < generationData.GetGenerationPlatforms().Count; i++)
-                {
-                    if (generationData.GetGenerationPlatforms()[i]== null)
-                    {
-                        IsFilled = false;
-                    }
-                }
-            }
-            if(IsFilled)
-            {
-                hasNull = true;
-            }
-        }
-        return hasNull;
-    }
+    
     bool IsEnoughSpaceAtExit(TileSize generatedTileSize, Vector3 PotentialPlatformPosition, Direction exitDirection)
     {
         // Forcing the Physics to make a simulation in Editor Mode
