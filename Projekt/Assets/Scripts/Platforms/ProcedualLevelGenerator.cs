@@ -318,7 +318,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
         }
         // New Random
         RandomGenerator = new System.Random(generationData.GenerationSeed);
-        // Giving MaximumJumpDistance a correct value
+        // Giving MaximumJumpDistance, clearanceSize correct values
         generationData.MaximumJumpDistance = generationData.MaximumJumpDistance > generationData.MinimumJumpDistance ? generationData.MaximumJumpDistance : generationData.MinimumJumpDistance;
         generationData.clearanceSize = generationData.MaximumJumpDistance * clearanceMultiplier < generationData.clearanceSize ? generationData.clearanceSize : generationData.MaximumJumpDistance * clearanceMultiplier;
         
@@ -450,10 +450,10 @@ public class ProcedualLevelGenerator : MonoBehaviour
         {
             for(int z = 0; minPos.z + z <= Mathf.FloorToInt(maxPos.z) && IsEmpty; z++)
             {
-                Vector3 RayPosition = new Vector3(minPos.x + x, maxPos.y, minPos.z + z);
-                float RayLength = maxPos.y - minPos.y;
+                Vector3 RayPosition = new Vector3(minPos.x + x, minPos.y, minPos.z + z);
+                float RayLength = Mathf.Abs(maxPos.y - minPos.y) * clearanceVec.y;
                 
-                if(Physics.Raycast(RayPosition, Vector3.down, RayLength))
+                if(Physics.Raycast(RayPosition, Vector3.up, RayLength))
                 {
                     IsEmpty = false;
                     //Debug.Log("Hit");
