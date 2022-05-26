@@ -20,6 +20,12 @@ public class ProcedualLevelGenerator : MonoBehaviour
         [Range(5, 250)]
         public int PlatformAmount;
         public int GenerationSeed;
+        
+        private int _clearanceMultiplier = 5;
+        public int clearanceMultiplier()
+        {
+            return _clearanceMultiplier;
+        }
         public List<GameObject> GetGenerationPlatforms()
         {
             return generationPlatforms;
@@ -34,45 +40,103 @@ public class ProcedualLevelGenerator : MonoBehaviour
             dataClone.MinimumJumpDistance = this.MinimumJumpDistance;
             dataClone.MaximumJumpDistance = this.MaximumJumpDistance;
             dataClone.clearanceSize = this.clearanceSize;
+            dataClone._clearanceMultiplier = this._clearanceMultiplier;
             dataClone.PlatformAmount = this.PlatformAmount;
             dataClone.GenerationSeed = this.GenerationSeed;
             return dataClone;
         }
-        public bool hasNullRef()
-    {
-        bool hasNull = false;
-        if(this.StartingPlatform == null)
+        public bool HasNullRef()
         {
-            hasNull = true;
-        }
-        if(this.EndingPlatform == null)
-        {
-            hasNull = true;
-        }
-        if(this.GetGenerationPlatforms() == null)
-        {
-            hasNull = true;
-        } else
-        {
-            bool IsFilled = true;
-            if(this.GetGenerationPlatforms().Count > 0)
-            {
-                IsFilled = false;
-                for(int i = 0; i < this.GetGenerationPlatforms().Count; i++)
-                {
-                    if (this.GetGenerationPlatforms()[i]== null)
-                    {
-                        IsFilled = false;
-                    }
-                }
-            }
-            if(IsFilled)
+            bool hasNull = false;
+            if(this.StartingPlatform == null)
             {
                 hasNull = true;
             }
+            if(this.EndingPlatform == null)
+            {
+                hasNull = true;
+            }
+            if(this.GetGenerationPlatforms() == null)
+            {
+                hasNull = true;
+            } else
+            {
+                bool IsFilled = true;
+                if(this.GetGenerationPlatforms().Count > 0)
+                {
+                    IsFilled = false;
+                    for(int i = 0; i < this.GetGenerationPlatforms().Count; i++)
+                    {
+                        if (this.GetGenerationPlatforms()[i]== null)
+                        {
+                            IsFilled = false;
+                        }
+                    }
+                }
+                if(IsFilled)
+                {
+                    hasNull = true;
+                }
+            }
+            return hasNull;
         }
-        return hasNull;
-    }
+        public bool IsEqualTo(GenerationData other)
+        {
+            bool isEqual = true;
+            if(this.StartingPlatform != other.StartingPlatform)
+            {
+                isEqual = false;
+            }
+            if(this.EndingPlatform != other.EndingPlatform)
+            {
+                isEqual = false;
+            }
+            if(this.GetGenerationPlatforms().Count != other.GetGenerationPlatforms().Count)
+            {
+                isEqual = false;
+            }
+            if(this.GetGenerationPlatforms().Count == other.GetGenerationPlatforms().Count)
+            {
+                List<GameObject> currentGeneration = this.GetGenerationPlatforms();
+                List<GameObject> lastGeneration = other.GetGenerationPlatforms();
+                for(int i = 0; i <currentGeneration.Count; i++)
+                {
+                    if(currentGeneration[i] != lastGeneration[i])
+                    {
+                        isEqual = false;
+                    }
+                }
+            }
+            if(this.MinimumJumpDistance != other.MinimumJumpDistance)
+            {
+                isEqual = false;
+            }
+            if(this.MaximumJumpDistance != other.MaximumJumpDistance)
+            {
+                if(this.MaximumJumpDistance != other.MinimumJumpDistance)
+                {
+                    isEqual = false;
+                }
+            }
+            if(this.clearanceSize != other.clearanceSize)
+            {
+                if(this.clearanceSize != other.MaximumJumpDistance * _clearanceMultiplier)
+                {
+                    isEqual = false;
+                }
+            }
+            
+            if(this.PlatformAmount != other.PlatformAmount)
+            {
+                isEqual = false;
+            }
+            if (this.GenerationSeed != other.GenerationSeed)
+            {
+                isEqual = false;
+            }
+            
+            return isEqual;
+        }
     }
     public bool KillSwitch;
     [SerializeField]
@@ -88,7 +152,6 @@ public class ProcedualLevelGenerator : MonoBehaviour
     private System.Random RandomGenerator;
 
     private GenerationData GenerationData1 { get => generationData; set => generationData = value; }
-    private int clearanceMultiplier = 5;
 
     void Start()
     {
@@ -102,9 +165,9 @@ public class ProcedualLevelGenerator : MonoBehaviour
         {
             if(!KillSwitch)
             {
-                if (!generationData.hasNullRef())
+                if (!generationData.HasNullRef())
                 {
-                    if(!IsAlreadyGenerated())
+                    if(!generationData.IsEqualTo(lastGenerationData))
                     {
                         CleanUpResetAndSetup();
                         GenerateStartPlatform();
@@ -327,7 +390,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
         RandomGenerator = new System.Random(generationData.GenerationSeed);
         // Giving MaximumJumpDistance, clearanceSize correct values
         generationData.MaximumJumpDistance = generationData.MaximumJumpDistance > generationData.MinimumJumpDistance ? generationData.MaximumJumpDistance : generationData.MinimumJumpDistance;
-        generationData.clearanceSize = generationData.MaximumJumpDistance * clearanceMultiplier < generationData.clearanceSize ? generationData.clearanceSize : generationData.MaximumJumpDistance * clearanceMultiplier;
+        generationData.clearanceSize = generationData.MaximumJumpDistance * generationData.clearanceMultiplier() < generationData.clearanceSize ? generationData.clearanceSize : generationData.MaximumJumpDistance * generationData.clearanceMultiplier();
         
         
 
@@ -432,71 +495,5 @@ public class ProcedualLevelGenerator : MonoBehaviour
         }
         return IsEmpty;
     }
-    // Prevent it from Generating everything again although nothing has changed
-    bool IsAlreadyGenerated()
-    {
-        bool IsGenerated = true;
-        if(generationData.StartingPlatform != lastGenerationData.StartingPlatform)
-        {
-            IsGenerated = false;
-            Debug.Log("Different Starting Platform");
-        }
-        if(generationData.EndingPlatform != lastGenerationData.EndingPlatform)
-        {
-            IsGenerated = false;
-            Debug.Log("Different Ending Platform");
-        }
-        if(generationData.GetGenerationPlatforms().Count != lastGenerationData.GetGenerationPlatforms().Count)
-        {
-            IsGenerated = false;
-            Debug.Log("Different Generation Platforms, Determined by Length");
-        }
-        if(generationData.GetGenerationPlatforms().Count == lastGenerationData.GetGenerationPlatforms().Count)
-        {
-            List<GameObject> currentGeneration = generationData.GetGenerationPlatforms();
-            List<GameObject> lastGeneration = lastGenerationData.GetGenerationPlatforms();
-            for(int i = 0; i <currentGeneration.Count; i++)
-            {
-                if(currentGeneration[i] != lastGeneration[i])
-                {
-                    IsGenerated = false;
-                    Debug.Log("Different Generation Platforms, Determined by Object Number: " + i);
-                }
-            }
-        }
-        if(generationData.MinimumJumpDistance != lastGenerationData.MinimumJumpDistance)
-        {
-            IsGenerated = false;
-            Debug.Log("Different Minimum Jump Distance");
-        }
-        if(generationData.MaximumJumpDistance != lastGenerationData.MaximumJumpDistance)
-        {
-            if(generationData.MaximumJumpDistance != lastGenerationData.MinimumJumpDistance)
-            {
-                IsGenerated = false;
-                Debug.Log("Different Maximum Jump Distance");
-            }
-        }
-        if(generationData.clearanceSize != lastGenerationData.clearanceSize)
-        {
-            if(generationData.clearanceSize != lastGenerationData.MaximumJumpDistance * clearanceMultiplier)
-            {
-                IsGenerated = false;
-                Debug.Log("Different clearanceSize");
-            }
-        }
-        
-        if(generationData.PlatformAmount != lastGenerationData.PlatformAmount)
-        {
-            IsGenerated = false;
-            Debug.Log("Different Platform Amount");
-        }
-        if (generationData.GenerationSeed != lastGenerationData.GenerationSeed)
-        {
-            IsGenerated = false;
-            Debug.Log("Different Seed");
-        }
-        
-        return IsGenerated;
-    }
+  
 }
