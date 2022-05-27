@@ -52,7 +52,7 @@ public class NodeContainer : MonoBehaviour
         }
         return EntryNodes;
     }
-     //TODO ALL ENTRIES Direction Testing
+
     public List<Node> GetAllEntries(Direction Direction){
         List<Node> EntryNodes = new List<Node>();
         foreach(Node node in nodeGroup)
@@ -81,7 +81,7 @@ public class NodeContainer : MonoBehaviour
         }
         return EntryNodesWithoutID;
     }
-    //TODO ALL ENTRIES Direction + ID Testing
+   
     public List<Node> GetAllEntriesExceptID(int GroupID, Direction Direction){
         List<Node> EntryNodesWithoutID = new List<Node>();
         foreach(Node node in nodeGroup)
@@ -110,7 +110,7 @@ public class NodeContainer : MonoBehaviour
         }
         return ExitNodes;
     }
-    //TODO All Exits Direction Testing
+    
     public List<Node> GetAllExists(Direction Direction){
         List<Node> ExitNodes = new List<Node>();
         foreach(Node node in nodeGroup)
@@ -139,7 +139,7 @@ public class NodeContainer : MonoBehaviour
         }
         return ExitNodesWithoutID;
     }
-    //TODO All Exits Direction + ID Testing
+   
     public List<Node> GetAllExitsExceptID(int GroupID, Direction Direction){
         List<Node> ExitNodesWithoutID = new List<Node>();
         foreach(Node node in nodeGroup)
@@ -160,6 +160,13 @@ public class NodeContainer : MonoBehaviour
     public void SetNodes(List<Node> NewNodes)
     {
         nodeGroup = NewNodes;
+    }
+    public void SetNodes(List<Node> EntrieNodes, List<Node> ExitsNodes)
+    {
+        List<Node> AllNodes = new List<Node>();
+        AllNodes.InsertRange(AllNodes.Count, EntrieNodes);
+        AllNodes.InsertRange(AllNodes.Count, ExitsNodes);
+        this.SetNodes(AllNodes);
     }
 }
 [Serializable]

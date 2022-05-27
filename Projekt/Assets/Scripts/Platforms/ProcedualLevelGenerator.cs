@@ -206,7 +206,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
         
         UpdateNodes(GeneratedPlatforms[GeneratedPlatforms.Count-1], ChoosenEntry, ExitsOfCurrentPlatform, true);
         Entries = currentStartingPlatformContainer.GetAllEntries();
-        EntryAndExitCombineToNodeContainer(ChoosenEntry, ExitsOfCurrentPlatform, MyNodeContainer);
+        MyNodeContainer.SetNodes(ChoosenEntry, ExitsOfCurrentPlatform);
     }
 
     void GeneratePathPlatforms()
@@ -415,18 +415,10 @@ public class ProcedualLevelGenerator : MonoBehaviour
         // Nodes for CurrentPlatform
         
         NodeContainer CurrentPlatformNodeContainer = CurrentPlatform.GetComponent<NodeContainer>();
-        // Node Container Update for current Platform
-        EntryAndExitCombineToNodeContainer(ChoosenEntry, Exits, CurrentPlatformNodeContainer);
-        // Node Container Update for this GameObject
-        EntryAndExitCombineToNodeContainer(Entries, Exits, MyNodeContainer);
+        CurrentPlatformNodeContainer.SetNodes(ChoosenEntry, Exits);
+        MyNodeContainer.SetNodes(Entries, Exits);
     }
-    void EntryAndExitCombineToNodeContainer(List<Node> EntrieNodes, List<Node> ExitsNodes, NodeContainer nodeContainer)
-    {
-        List<Node> AllNodes = new List<Node>();
-        AllNodes.InsertRange(AllNodes.Count, EntrieNodes);
-        AllNodes.InsertRange(AllNodes.Count, ExitsNodes);
-        nodeContainer.SetNodes(AllNodes);
-    }
+
     Vector3 getJumpDistanceVector3(Direction direction)
     {
         Vector3 jumpDistance = Vector3.zero;
@@ -452,7 +444,6 @@ public class ProcedualLevelGenerator : MonoBehaviour
                 jumpDistance = jumpDistance * jumpDistanceFactor;
         return jumpDistance;
     }
-    // Prevent from trying to Generate something, while there are Null references
     
     bool IsEnoughSpaceAtExit(TileSize generatedTileSize, Vector3 PotentialPlatformPosition, Direction exitDirection)
     {
