@@ -39,6 +39,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
                         CleanUpResetAndSetup();
                         GenerateStartPlatform();
                         GeneratePathPlatforms();
+                        GenerateDeathzone();
                     }
                     lastGenerationData = generationData.Clone();
                 }
@@ -203,6 +204,17 @@ public class ProcedualLevelGenerator : MonoBehaviour
             }
             
         }
+    }
+    void GenerateDeathzone()
+    {
+        GameObject DeathzoneData = new GameObject("Deathzone");
+        GameObject Deathzone = Instantiate(DeathzoneData, transform);
+        Deathzone.AddComponent<BoxCollider>();
+        Deathzone.tag = "Respawn";
+        TileSize myTileSize = this.GetComponent<TileSize>();
+        Deathzone.transform.position = new Vector3(0, myTileSize.min.y - generationData.clearanceSize, 0);
+        BoxCollider DeathzoneCollider = Deathzone.GetComponent<BoxCollider>();
+        DeathzoneCollider.size = new Vector3(myTileSize.size.x*generationData.clearanceSize, 0.001f, myTileSize.size.z*generationData.clearanceSize);
     }
     Node chooseRandomNodeFromList(List<Node> nodeList)
     {
