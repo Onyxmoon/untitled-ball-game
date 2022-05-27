@@ -5,6 +5,8 @@ TagManager:
   serializedVersion: 2
   tags:
   - Allow Walljump
+  - Autopilot_Jump
+  - Autopilot_Enter
   layers:
   - Default
   - TransparentFX

@@ -1,0 +1,37 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/RootStyle.uss?fileID=7433441132597879392&amp;guid=6ef72ba4c0b6af34385eb3209b020b9b&amp;type=3#RootStyle" />
+    <Style src="project://database/Assets/UI%20Toolkit/Menu/MenuStyle.uss?fileID=7433441132597879392&amp;guid=2dd086fdae910f74494cc0c70e59e6c3&amp;type=3#MenuStyle" />
+    <ui:VisualElement class="dim" />
+    <ui:VisualElement style="width: 100%; height: 100%; padding-left: 80px; padding-right: 80px; padding-top: 80px; padding-bottom: 40px;">
+        <ui:VisualElement style="background-image: url(&apos;project://database/Assets/UI%20Toolkit/Textures/Popup/Background.png?fileID=2800000&amp;guid=0be4e7c5f9ff0684b97e495024b6fbea&amp;type=3#Background&apos;); width: 100%; height: 100%; -unity-slice-left: 150; -unity-slice-top: 150; -unity-slice-right: 150; -unity-slice-bottom: 150; -unity-background-scale-mode: stretch-to-fill; padding-left: 80px; padding-top: 40px; padding-right: 120px; padding-bottom: 120px;">
+            <ui:VisualElement name="Header" style="flex-direction: row; justify-content: space-between;">
+                <ui:Label text="Settings" display-tooltip-when-elided="true" class="textHeadline" />
+                <ui:Button display-tooltip-when-elided="true" name="Button_Close" class="close-button" />
+            </ui:VisualElement>
+            <ui:VisualElement name="Line" style="height: 1.5px; background-color: rgb(1, 102, 157); margin-top: 10px; margin-bottom: 10px; margin-left: 0; margin-right: 0;" />
+            <ui:VisualElement name="Grid" style="flex-direction: column; height: 100%; width: 100%; flex-grow: 1;">
+                <ui:VisualElement name="Tabs" style="width: 100%; min-width: auto; min-height: auto; max-width: initial; max-height: none; justify-content: flex-start; flex-basis: auto; flex-shrink: 1; flex-grow: 0; flex-direction: row; margin-bottom: 10px;">
+                    <ui:Button text="Graphics" display-tooltip-when-elided="true" class="button" />
+                    <ui:Button text="Audio" display-tooltip-when-elided="true" class="button" />
+                    <ui:Button text="Game" display-tooltip-when-elided="true" class="button" />
+                </ui:VisualElement>
+                <ui:VisualElement name="TabContents" style="min-width: auto; min-height: auto; max-width: none; max-height: none; flex-direction: row; height: 100%; border-left-color: rgb(1, 102, 157); border-right-color: rgb(1, 102, 157); border-top-color: rgb(1, 102, 157); border-bottom-color: rgb(1, 102, 157); border-left-width: 1.5px; border-right-width: 1.5px; border-top-width: 1.5px; border-bottom-width: 1.5px; padding-left: 40px; padding-right: 30px; padding-top: 20px; padding-bottom: 30px; margin-left: 9px;">
+                    <ui:VisualElement name="TabGraphics" style="width: 100%; height: 100%; min-width: 100%; min-height: 100%;">
+                        <ui:Label text="General" display-tooltip-when-elided="true" class="textSubhead" style="border-bottom-width: 2px; border-left-color: rgb(1, 102, 157); border-right-color: rgb(1, 102, 157); border-top-color: rgb(1, 102, 157); border-bottom-color: rgb(1, 102, 157);" />
+                        <ui:VisualElement name="Row_1" class="row">
+                            <ui:DropdownField label="Resolution" index="-1" choices="System.Collections.Generic.List`1[System.String]" name="Setting_Resolution" class="dropdown" style="flex-grow: 1; background-image: none;" />
+                            <ui:VisualElement style="flex-grow: 0; flex-basis: 50px;" />
+                            <ui:DropdownField label="Window" index="-1" choices="System.Collections.Generic.List`1[System.String]" name="Setting_Resolution" class="dropdown" style="flex-grow: 1; background-image: none;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="Row_2" class="row">
+                            <ui:DropdownField label="Frame limit" index="-1" choices="System.Collections.Generic.List`1[System.String]" class="dropdown" style="flex-grow: 1;" />
+                            <ui:VisualElement style="flex-grow: 0; flex-basis: 50px;" />
+                            <ui:DropdownField label="VSync" index="-1" choices="System.Collections.Generic.List`1[System.String]" class="dropdown" style="flex-grow: 1;" />
+                        </ui:VisualElement>
+                        <ui:Label text="Quality" display-tooltip-when-elided="true" class="textSubhead" style="border-bottom-width: 2px; border-left-color: rgb(1, 102, 157); border-right-color: rgb(1, 102, 157); border-top-color: rgb(1, 102, 157); border-bottom-color: rgb(1, 102, 157); margin-top: 16px;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
