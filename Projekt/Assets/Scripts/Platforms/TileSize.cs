@@ -45,7 +45,9 @@ public class TileSize : MonoBehaviour
                     max.z = Mathf.Max(max.z, childrenTileSize[i].max.z);
                 }
             }
-
+            size.x = Mathf.Abs(max.x - min.x);
+            size.y = Mathf.Abs(max.y - min.y);
+            size.z = Mathf.Abs(max.z - min.z);
 
 
         }
