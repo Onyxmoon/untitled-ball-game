@@ -108,35 +108,44 @@ public class ProcedualLevelGenerator : MonoBehaviour
                     currentPlatformList = instantiatePlatform(currentPlatformList);
                     EntryDirection = Node.getOppositeDirection(ChoosenExit.Direction);
                     allEntriesWithDirection = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<NodeContainer>().GetAllEntries(EntryDirection);
-                    ChoosenEntry.Add(chooseRandomNodeFromList(allEntriesWithDirection));
+                    if(allEntriesWithDirection.Count > 0)
+                    {
+                        ChoosenEntry.Add(chooseRandomNodeFromList(allEntriesWithDirection));
+                    }
                 }
                 while((!isPlaced) && Exits.Count > 0)
                 {
                     
                     // Platform Positioning Calculation
                     Vector3 jumpDistance = getJumpDistanceVector3(ChoosenExit.Direction);
-                    PotentialPlatformPosition = -ChoosenEntry[0].Position + ChoosenExit.Position + jumpDistance;
-                    generatedPlatformTileSize = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<TileSize>();
-                    
-                    isPlaced = IsEnoughSpaceAtExit(generatedPlatformTileSize, PotentialPlatformPosition, ChoosenExit.Direction);
+                    if(allEntriesWithDirection.Count > 0)
+                    {
+                        PotentialPlatformPosition = -ChoosenEntry[0].Position + ChoosenExit.Position + jumpDistance;
+                        generatedPlatformTileSize = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<TileSize>();
+                        isPlaced = IsEnoughSpaceAtExit(generatedPlatformTileSize, PotentialPlatformPosition, ChoosenExit.Direction);
+                    }
+                    else
+                    {
+                        isPlaced = false;
+                    }
                     GeneratedPlatforms[GeneratedPlatforms.Count-1].SetActive(true);
                     if(!isPlaced)
                     {
                         // Remove Entry cause it cannot be placed there
-                        allEntriesWithDirection.Remove(ChoosenEntry[0]);
                         if (allEntriesWithDirection.Count > 0)
                         {
+                            allEntriesWithDirection.Remove(ChoosenEntry[0]);
                         }
-                        else if(allEntriesWithDirection.Count <= 0)
+                        if(allEntriesWithDirection.Count <= 0)
                         {
-                            // Delete choosenPlatform
                             GameObject choosenInstantiatedPlatform = GeneratedPlatforms[GeneratedPlatforms.Count-1];
+                            // Delete choosenPlatform
                             GeneratedPlatforms.Remove(choosenInstantiatedPlatform);
                             DestroyImmediate(choosenInstantiatedPlatform);
                             if(currentPlatformList.Count > 0)
                             {
                             }
-                            else if(currentPlatformList.Count <= 0)
+                            if(currentPlatformList.Count <= 0)
                             {
                                 // Remove Exit cause no Platform fits
                                 Exits.Remove(ChoosenExit);
@@ -158,8 +167,10 @@ public class ProcedualLevelGenerator : MonoBehaviour
                         if(Exits.Count > 0)
                         {
                             ChoosenEntry = new List<Node>();
-                            ChoosenEntry.Add(chooseRandomNodeFromList(allEntriesWithDirection));
-
+                            if(allEntriesWithDirection.Count > 0)
+                            {
+                                ChoosenEntry.Add(chooseRandomNodeFromList(allEntriesWithDirection));
+                            }
                         }
                         
                     }
