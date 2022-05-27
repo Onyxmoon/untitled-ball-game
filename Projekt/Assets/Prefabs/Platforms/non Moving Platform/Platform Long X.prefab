@@ -151,17 +151,17 @@ MonoBehaviour:
     IsEntry: 1
     Direction: 0
   - Position: {x: 10.000003, y: 0, z: 0}
-    GroupID: 1
+    GroupID: 0
     IsExit: 1
     IsEntry: 1
     Direction: 1
   - Position: {x: -8, y: 0, z: -2.0000005}
-    GroupID: 2
+    GroupID: 1
     IsExit: 1
     IsEntry: 1
     Direction: 2
   - Position: {x: -10.000003, y: 0, z: 0}
-    GroupID: 3
+    GroupID: 1
     IsExit: 1
     IsEntry: 1
     Direction: 3
