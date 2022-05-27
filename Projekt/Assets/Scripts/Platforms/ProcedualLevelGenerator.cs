@@ -40,6 +40,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
                         GenerateStartPlatform();
                         GeneratePathPlatforms();
                         GenerateDeathzone();
+                        InstantiatePlayer();
                     }
                     lastGenerationData = generationData.Clone();
                 }
@@ -216,6 +217,11 @@ public class ProcedualLevelGenerator : MonoBehaviour
         BoxCollider DeathzoneCollider = Deathzone.GetComponent<BoxCollider>();
         DeathzoneCollider.size = new Vector3(myTileSize.size.x*generationData.clearanceSize, 0.001f, myTileSize.size.z*generationData.clearanceSize);
     }
+    void InstantiatePlayer()
+    {
+        GameObject InstantiatedPlayer = Instantiate(generationData.Player);
+        InstantiatedPlayer.transform.position = this.transform.position + GeneratedPlatforms[0].transform.position + (3.0f * Vector3.up);
+    }
     Node chooseRandomNodeFromList(List<Node> nodeList)
     {
         int randomNumber = RandomGenerator.Next(0 , nodeList.Count);
@@ -277,11 +283,20 @@ public class ProcedualLevelGenerator : MonoBehaviour
         {
             DestroyImmediate(currentGeneratedEndingPlatform);
         }
+        GameObject[] InstantiatedPlayers = GameObject.FindGameObjectsWithTag("Player"); 
+        if(InstantiatedPlayers.Length != 0)
+        {
+            foreach(GameObject Player in InstantiatedPlayers)
+            {
+                DestroyImmediate(Player);
+            }
+        }
         RandomGenerator = new System.Random(generationData.GenerationSeed);
         // Giving MaximumJumpDistance, clearanceSize correct values
         generationData.MaximumJumpDistance = generationData.MaximumJumpDistance > generationData.MinimumJumpDistance ? generationData.MaximumJumpDistance : generationData.MinimumJumpDistance;
         generationData.clearanceSize = generationData.MaximumJumpDistance * generationData.clearanceMultiplier() < generationData.clearanceSize ? generationData.clearanceSize : generationData.MaximumJumpDistance * generationData.clearanceMultiplier();
-        
+        ;
+
         
 
     }

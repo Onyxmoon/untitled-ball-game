@@ -6,6 +6,7 @@ using UnityEngine;
 [Serializable]
 public class GenerationData
     {
+        public GameObject Player;
         public GameObject StartingPlatform;
         public GameObject EndingPlatform;
         [SerializeField]
@@ -31,6 +32,7 @@ public class GenerationData
         public GenerationData Clone()
         {
             GenerationData dataClone = new GenerationData();
+            dataClone.Player = this.Player;
             dataClone.StartingPlatform = this.StartingPlatform;
             dataClone.EndingPlatform = this.EndingPlatform;
             dataClone.generationPlatforms = new List<GameObject>();
@@ -46,6 +48,10 @@ public class GenerationData
         public bool HasNullRef()
         {
             bool hasNull = false;
+            if(this.Player == null)
+            {
+                hasNull = true;
+            }
             if(this.StartingPlatform == null)
             {
                 hasNull = true;
@@ -81,6 +87,10 @@ public class GenerationData
         public bool IsEqualTo(GenerationData other)
         {
             bool isEqual = true;
+            if(this.Player != other.Player)
+            {
+                isEqual = false;
+            }
             if(this.StartingPlatform != other.StartingPlatform)
             {
                 isEqual = false;
