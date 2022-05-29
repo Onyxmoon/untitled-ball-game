@@ -9,6 +9,7 @@ public class MainMenuController : MonoBehaviour
 
     private UIDocument _uiDocument;
     private Button _buttonStartGame, _buttonSelectLevel, _buttonSettings, _buttonCredits, _buttonQuit;
+    private SceneController _sceneController;
 
     public AudioSource soundAudioSource;
     public AudioClip audioClipButtonHoverSound;
@@ -21,6 +22,9 @@ public class MainMenuController : MonoBehaviour
 
     private void OnEnable()
     {
+        // Get scene controller
+        _sceneController = SceneController.Instance;
+        
         // Get ui document
         _uiDocument = GetComponent<UIDocument>();
 
@@ -99,7 +103,7 @@ public class MainMenuController : MonoBehaviour
     private IEnumerator LoadScene(int sceneId, LoadSceneMode mode)
     {
         yield return new WaitWhile(() => soundAudioSource.isPlaying);
-        SceneManager.LoadScene(0, LoadSceneMode.Single);
+        _sceneController.NextScene();
     }
 
     #endregion
