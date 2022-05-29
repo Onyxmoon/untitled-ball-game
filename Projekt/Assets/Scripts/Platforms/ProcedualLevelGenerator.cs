@@ -183,7 +183,6 @@ public class ProcedualLevelGenerator : MonoBehaviour
                 }
                 if(Exits.Count <= 0)
                 {
-                    Debug.Log("Out of Exits");
                     GameObject choosenInstantiatedPlatform = GeneratedPlatforms[GeneratedPlatforms.Count-1];
                     GeneratedPlatforms.Remove(choosenInstantiatedPlatform);
                     DestroyImmediate(choosenInstantiatedPlatform);
@@ -214,16 +213,12 @@ public class ProcedualLevelGenerator : MonoBehaviour
         Deathzone.AddComponent<BoxCollider>();
         Deathzone.tag = "Respawn";
         TileSize myTileSize = this.GetComponent<TileSize>();
-        Debug.Log("alte TileSize" + myTileSize.size);
-        Debug.Log("alte TileSize Min" + myTileSize.min);
         TileSize[] childrenTileSizes = GetComponentsInChildren<TileSize>();
         foreach(TileSize childrenTileSize in childrenTileSizes)
         {
             childrenTileSize.RecalculateTileSize();
         }
         myTileSize.RecalculateTileSize();
-        Debug.Log("neue TileSize" + myTileSize.size);
-        Debug.Log("neue TileSize Min" + myTileSize.min);
         Deathzone.transform.position = new Vector3(this.transform.position.x, myTileSize.min.y - generationData.clearanceSize, this.transform.position.z);
         BoxCollider DeathzoneCollider = Deathzone.GetComponent<BoxCollider>();
         DeathzoneCollider.size = new Vector3(myTileSize.size.x*generationData.clearanceSize, 0.001f, myTileSize.size.z*generationData.clearanceSize);
