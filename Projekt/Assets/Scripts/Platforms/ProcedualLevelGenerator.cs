@@ -33,6 +33,10 @@ public class ProcedualLevelGenerator : MonoBehaviour
         {
             if(!KillSwitch)
             {
+                if(lastGenerationData.HasNullRef())
+                {
+                    lastGenerationData = generationData.Clone();
+                }
                 if (!generationData.HasNullRef())
                 {
                     if(!generationData.IsEqualTo(lastGenerationData))
