@@ -17,6 +17,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
     private List<Node> Exits = new List<Node>();
     private List<Node> CurrentPathExits = new List<Node>();
     private System.Random RandomGenerator;
+    private bool _DeathZoneGenerated = false;
 
     private GenerationData GenerationData1 { get => generationData; set => generationData = value; }
 
@@ -39,8 +40,9 @@ public class ProcedualLevelGenerator : MonoBehaviour
                         CleanUpResetAndSetup();
                         GenerateStartPlatform();
                         GeneratePathPlatforms();
-                        GenerateDeathzone();
                         InstantiatePlayer();
+                        GenerateDeathzone();
+                        _DeathZoneGenerated = false;
                     }
                     lastGenerationData = generationData.Clone();
                 }
@@ -208,12 +210,21 @@ public class ProcedualLevelGenerator : MonoBehaviour
     }
     void GenerateDeathzone()
     {
-        GameObject DeathzoneData = new GameObject("Deathzone");
-        GameObject Deathzone = Instantiate(DeathzoneData, transform);
+        GameObject Deathzone = new GameObject("Deathzone");
         Deathzone.AddComponent<BoxCollider>();
         Deathzone.tag = "Respawn";
         TileSize myTileSize = this.GetComponent<TileSize>();
-        Deathzone.transform.position = new Vector3(0, myTileSize.min.y - generationData.clearanceSize, 0);
+        Debug.Log("alte TileSize" + myTileSize.size);
+        Debug.Log("alte TileSize Min" + myTileSize.min);
+        TileSize[] childrenTileSizes = GetComponentsInChildren<TileSize>();
+        foreach(TileSize childrenTileSize in childrenTileSizes)
+        {
+            childrenTileSize.RecalculateTileSize();
+        }
+        myTileSize.RecalculateTileSize();
+        Debug.Log("neue TileSize" + myTileSize.size);
+        Debug.Log("neue TileSize Min" + myTileSize.min);
+        Deathzone.transform.position = new Vector3(this.transform.position.x, myTileSize.min.y - generationData.clearanceSize, this.transform.position.z);
         BoxCollider DeathzoneCollider = Deathzone.GetComponent<BoxCollider>();
         DeathzoneCollider.size = new Vector3(myTileSize.size.x*generationData.clearanceSize, 0.001f, myTileSize.size.z*generationData.clearanceSize);
     }
@@ -264,7 +275,6 @@ public class ProcedualLevelGenerator : MonoBehaviour
         {
             DestroyImmediate(currentGeneratedStartingPlatform);
         }
-        // Remove Middle Platforms
         for(int i = 0; i < transform.childCount; i++)
         {
             GeneratedPlatforms.Add(transform.GetChild(i).gameObject);
@@ -289,6 +299,14 @@ public class ProcedualLevelGenerator : MonoBehaviour
             foreach(GameObject Player in InstantiatedPlayers)
             {
                 DestroyImmediate(Player);
+            }
+        }
+        GameObject[] InstantiatedDeathZones = GameObject.FindGameObjectsWithTag("Respawn"); 
+        if(InstantiatedDeathZones.Length != 0)
+        {
+            foreach(GameObject Deathzone in InstantiatedDeathZones)
+            {
+                DestroyImmediate(Deathzone);
             }
         }
         RandomGenerator = new System.Random(generationData.GenerationSeed);

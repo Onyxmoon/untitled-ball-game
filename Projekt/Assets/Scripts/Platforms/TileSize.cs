@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
 [ExecuteAlways, RequireComponent(typeof(Collider))]
@@ -22,34 +23,36 @@ public class TileSize : MonoBehaviour
     {
         if (!Application.IsPlaying(gameObject))
         {
-            TileSize[] childrenTileSize = GetComponentsInChildren<TileSize>();
-            center = myCollider.bounds.center;
-            size = myCollider.bounds.size;
-            min = myCollider.bounds.min;
-            max = myCollider.bounds.max;
-            movingPlatform = GetComponent<MovingPlatform>();
-            if (movingPlatform != null)
-            {
-                min = min + movingPlatform.getLowPos();
-                max = max + movingPlatform.getHighPos();
-            }
-            if (childrenTileSize.Length > 0)
-            {
-                for (int i = 0; i < childrenTileSize.Length; i++)
-                {
-                    min.x = Mathf.Min(min.x, childrenTileSize[i].min.x);
-                    min.y = Mathf.Min(min.y, childrenTileSize[i].min.y);
-                    min.z = Mathf.Min(min.z, childrenTileSize[i].min.z );
-                    max.x = Mathf.Max(max.x, childrenTileSize[i].max.x);
-                    max.y = Mathf.Max(max.y, childrenTileSize[i].max.y);
-                    max.z = Mathf.Max(max.z, childrenTileSize[i].max.z);
-                }
-            }
-            size.x = Mathf.Abs(max.x - min.x);
-            size.y = Mathf.Abs(max.y - min.y);
-            size.z = Mathf.Abs(max.z - min.z);
-
-
+            RecalculateTileSize();
         }
+    }
+    public void RecalculateTileSize()
+    {
+        TileSize[] childrenTileSize = GetComponentsInChildren<TileSize>();
+        if(myCollider != null)
+        {
+        center = myCollider.bounds.center;
+        size = myCollider.bounds.size;
+        min = myCollider.bounds.min;
+        max = myCollider.bounds.max;
+        }
+        if (childrenTileSize.Length > 0)
+        {
+            min.x = Mathf.Min(childrenTileSize.Min(c => c.min.x), min.x);
+            min.y = Mathf.Min(childrenTileSize.Min(c => c.min.y), min.y);
+            min.z = Mathf.Min(childrenTileSize.Min(c => c.min.z), min.z);
+            max.x = Mathf.Max(childrenTileSize.Max(c => c.max.x), max.x);
+            max.y = Mathf.Max(childrenTileSize.Max(c => c.max.y), max.y);
+            max.z = Mathf.Max(childrenTileSize.Max(c => c.max.z), max.z);
+        }
+        movingPlatform = GetComponent<MovingPlatform>();
+        if (movingPlatform != null)
+        {
+            min = min + movingPlatform.getLowPos();
+            max = max + movingPlatform.getHighPos();
+        }
+        size.x = Mathf.Abs(max.x - min.x);
+        size.y = Mathf.Abs(max.y - min.y);
+        size.z = Mathf.Abs(max.z - min.z);
     }
 }
