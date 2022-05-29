@@ -10,7 +10,6 @@ public class Player : MonoBehaviour
     private void Start()
     {
         _gameManager = GameManager.Instance;
-        _gameManager.onLevelFailed.AddListener(OnLevelFailed);
     }
 
     private void OnCollisionEnter(Collision collision)
