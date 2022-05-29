@@ -1,19 +1,23 @@
+using System;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
 public class Player : MonoBehaviour
 {
 
-    public UnityEvent OnFinished = new UnityEvent();
+    private GameManager _gameManager;
+
+    private void Start()
+    {
+        _gameManager = GameManager.Instance;
+        _gameManager.onLevelFailed.AddListener(OnLevelFailed);
+    }
 
     private void OnCollisionEnter(Collision collision)
     {
-        Debug.Log("Collided");
         if (collision.collider.CompareTag("Finish"))
         {
-            Debug.Log("Triggered");
-            OnFinished.Invoke();
+            GameManager.Instance.OnLevelFinish();
         }
         
     }
@@ -22,9 +26,13 @@ public class Player : MonoBehaviour
     {
         if (other.CompareTag("Respawn"))
         {
-            Debug.Log("Leider VERLOREN");
-            SceneManager.LoadScene(0);
+            _gameManager.OnHealthDeltaChanged(-1.0f);
         }
+    }
+
+    public void OnLevelFailed(PlayerData playerData)
+    {
+        Debug.Log("DEATH");
     }
 
 
