@@ -17,7 +17,6 @@ public class ProcedualLevelGenerator : MonoBehaviour
     private List<Node> Exits = new List<Node>();
     private List<Node> CurrentPathExits = new List<Node>();
     private System.Random RandomGenerator;
-    private bool _DeathZoneGenerated = false;
 
     private GenerationData GenerationData1 { get => generationData; set => generationData = value; }
 
@@ -46,7 +45,6 @@ public class ProcedualLevelGenerator : MonoBehaviour
                         GeneratePathPlatforms();
                         InstantiatePlayer();
                         GenerateDeathzone();
-                        _DeathZoneGenerated = false;
                     }
                     lastGenerationData = generationData.Clone();
                 }
