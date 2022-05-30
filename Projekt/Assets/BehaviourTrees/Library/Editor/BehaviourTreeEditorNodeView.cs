@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using UnityEditor.Experimental.GraphView;
@@ -43,10 +42,10 @@ public class BehaviourTreeEditorNodeView : UnityEditor.Experimental.GraphView.No
         inputPorts = node switch
         {
             RootNode => null,
-            ActionNode => InstantiatePort(Orientation.Vertical, Direction.Input, Port.Capacity.Single, typeof(bool)),
-            CompositeNode => InstantiatePort(Orientation.Vertical, Direction.Input, Port.Capacity.Single,
+            ActionNode => InstantiatePort(Orientation.Vertical, UnityEditor.Experimental.GraphView.Direction.Input, Port.Capacity.Single, typeof(bool)),
+            CompositeNode => InstantiatePort(Orientation.Vertical, UnityEditor.Experimental.GraphView.Direction.Input, Port.Capacity.Single,
                 typeof(bool)),
-            DecoratorNode => InstantiatePort(Orientation.Vertical, Direction.Input, Port.Capacity.Single,
+            DecoratorNode => InstantiatePort(Orientation.Vertical, UnityEditor.Experimental.GraphView.Direction.Input, Port.Capacity.Single,
                 typeof(bool)),
             _ => inputPorts
         };
@@ -63,12 +62,12 @@ public class BehaviourTreeEditorNodeView : UnityEditor.Experimental.GraphView.No
     {
         outputPorts = node switch
         {
-            RootNode => InstantiatePort(Orientation.Vertical, Direction.Output, Port.Capacity.Single,
+            RootNode => InstantiatePort(Orientation.Vertical, UnityEditor.Experimental.GraphView.Direction.Output, Port.Capacity.Single,
                 typeof(bool)),
             ActionNode => outputPorts,
-            CompositeNode => InstantiatePort(Orientation.Vertical, Direction.Output, Port.Capacity.Multi,
+            CompositeNode => InstantiatePort(Orientation.Vertical, UnityEditor.Experimental.GraphView.Direction.Output, Port.Capacity.Multi,
                 typeof(bool)),
-            DecoratorNode => InstantiatePort(Orientation.Vertical, Direction.Output, Port.Capacity.Single,
+            DecoratorNode => InstantiatePort(Orientation.Vertical, UnityEditor.Experimental.GraphView.Direction.Output, Port.Capacity.Single,
                 typeof(bool)),
             _ => outputPorts
         };

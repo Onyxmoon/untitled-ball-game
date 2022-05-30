@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [Serializable]
-public class Node
+public class LevelNode
 {
     public Vector3 Position = Vector3.zero;
     public int GroupID = 0;
