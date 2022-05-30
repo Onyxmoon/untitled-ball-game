@@ -2,10 +2,12 @@ using UnityEngine;
 
 public abstract class Node : ScriptableObject
 {
-    public State state = State.Active;
-    public bool executed = false;
-    public string guid;
-    public Vector2 viewPosition;
+    [HideInInspector] public State state = State.Active;
+    [HideInInspector] public bool executed = false;
+    [HideInInspector] public string guid;
+    [HideInInspector] public Vector2 viewPosition;
+    public GameObject gameObject;
+    [TextArea] public string description;
     
     public State Update()
     {
@@ -26,6 +28,11 @@ public abstract class Node : ScriptableObject
         return state;
     }
 
+    public virtual Node Clone()
+    {
+        return Instantiate(this);
+    }
+    
     protected abstract void OnExecute();
 
     protected abstract void OnStop();

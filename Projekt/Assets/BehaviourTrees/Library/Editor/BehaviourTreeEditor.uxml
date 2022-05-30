@@ -1,12 +1,11 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
-    <Style src="project://database/Assets/BehaviorTrees/Library/Editor/BehaviourTreeEditor.uss?fileID=7433441132597879392&amp;guid=aeceabc5f02a3b5438183915ac0eca50&amp;type=3#BehaviourTreeEditor" />
     <uie:Toolbar>
         <uie:ToolbarMenu display-tooltip-when-elided="true" text="Assets" />
     </uie:Toolbar>
     <BehaviourTreeEditorSplitView fixed-pane-initial-dimension="250">
-        <ui:VisualElement name="InspectorPanel">
-            <BehaviourTreeInspectorView />
+        <ui:VisualElement name="InspectorPanel" style="flex-direction: column;">
             <ui:Label text="Node Inspector" display-tooltip-when-elided="true" />
+            <BehaviourTreeInspectorView />
         </ui:VisualElement>
         <ui:VisualElement name="EditorPanel">
             <ui:Label text="Tree Graph" display-tooltip-when-elided="true" />
