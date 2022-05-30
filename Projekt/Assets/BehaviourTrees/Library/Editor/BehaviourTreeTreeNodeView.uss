@@ -1,0 +1,139 @@
+#node-border {
+    background-color: rgb(56, 56, 56);
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+#input {
+    align-items: center;
+    flex-direction: column;
+}
+
+#output {
+    align-items: center;
+}
+
+#selection-border {
+    border-left-color: rgb(13, 130, 248);
+    border-right-color: rgb(13, 130, 248);
+    border-top-color: rgb(13, 130, 248);
+    border-bottom-color: rgb(13, 130, 248);
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+
+:hover > #selection-border {
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+}
+
+:selected > #selection-border {
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+}
+
+:hover:selected > #selection-border {
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+}
+
+.node {
+    min-width: 170px;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+#title {
+    -unity-font-style: bold;
+    font-size: 13px;
+    margin-left: 3px;
+    margin-top: 3px;
+}
+
+#description {
+    font-size: 10px;
+    margin-left: 3px;
+    margin-top: 1px;
+    margin-bottom: 3px;
+    max-width: 130px;
+}
+
+#divider {
+    background-color: rgb(73, 72, 73);
+    min-height: 1px;
+}
+
+.rootNode #input {
+    background-color: rgb(86, 227, 159);
+    color: rgb(46, 46, 46);
+    min-height: 20px;
+}
+
+.actionNode #input {
+    background-color: rgb(238, 66, 102);
+    color: rgb(46, 46, 46);
+    min-height: 20px;
+}
+
+.compositeNode #input {
+    background-color: rgb(70, 87, 117);
+    color: rgb(46, 46, 46);
+    min-height: 20px;
+}
+
+.decoratorNode #input {
+    background-color: rgb(255, 170, 90);
+    color: rgb(46, 46, 46);
+    min-height: 20px;
+}
+
+#node-state-background {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+}
+
+.activeNode #node-state-background {
+    border-left-color: rgb(246, 255, 0);
+    border-right-color: rgb(246, 255, 0);
+    border-top-color: rgb(246, 255, 0);
+    border-bottom-color: rgb(246, 255, 0);
+}
+
+.failedNode #node-state-background {
+    border-left-color: rgb(255, 0, 0);
+    border-right-color: rgb(255, 0, 0);
+    border-top-color: rgb(255, 0, 0);
+    border-bottom-color: rgb(255, 0, 0);
+}
+
+.succeededNode #node-state-background {
+    border-left-color: rgb(0, 255, 144);
+    border-right-color: rgb(0, 255, 144);
+    border-top-color: rgb(0, 255, 144);
+    border-bottom-color: rgb(0, 255, 144);
+}

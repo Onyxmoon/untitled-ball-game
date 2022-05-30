@@ -13,9 +13,9 @@ public class ProcedualLevelGenerator : MonoBehaviour
     private GameObject currentGeneratedStartingPlatform;
     private GameObject currentGeneratedEndingPlatform;
     private List<GameObject> GeneratedPlatforms = new List<GameObject>();
-    private List<Node> Entries = new List<Node>();
-    private List<Node> Exits = new List<Node>();
-    private List<Node> CurrentPathExits = new List<Node>();
+    private List<LevelNode> Entries = new List<LevelNode>();
+    private List<LevelNode> Exits = new List<LevelNode>();
+    private List<LevelNode> CurrentPathExits = new List<LevelNode>();
     private System.Random RandomGenerator;
 
     private GenerationData GenerationData1 { get => generationData; set => generationData = value; }
@@ -72,10 +72,10 @@ public class ProcedualLevelGenerator : MonoBehaviour
             throw new InvalidOperationException("Starting Platform must have an North Exit");
         }
         // Exits
-        List<Node> ExitsOfCurrentPlatform = new List<Node>();
+        List<LevelNode> ExitsOfCurrentPlatform = new List<LevelNode>();
         ExitsOfCurrentPlatform.Add(chooseRandomNodeFromList(Exits));
         // Entries
-        List<Node> ChoosenEntry = currentStartingPlatformContainer.GetAllEntriesExceptID(ExitsOfCurrentPlatform[0].GroupID);
+        List<LevelNode> ChoosenEntry = currentStartingPlatformContainer.GetAllEntriesExceptID(ExitsOfCurrentPlatform[0].GroupID);
         
         UpdateNodes(GeneratedPlatforms[GeneratedPlatforms.Count-1], ChoosenEntry, ExitsOfCurrentPlatform, true);
         Entries = currentStartingPlatformContainer.GetAllEntries();
@@ -103,16 +103,16 @@ public class ProcedualLevelGenerator : MonoBehaviour
                 bool isPlaced = false;
 
                 // Setting to values, which always will be overwritten by runtime
-                List<Node> ChoosenEntry = new List<Node>();
-                Node ChoosenExit = new Node();
+                List<LevelNode> ChoosenEntry = new List<LevelNode>();
+                LevelNode ChoosenExit = new LevelNode();
                 Direction EntryDirection = Direction.North;
-                List<Node> allEntriesWithDirection = new List<Node>();
+                List<LevelNode> allEntriesWithDirection = new List<LevelNode>();
 
                 if(Exits.Count > 0)
                 {
                     ChoosenExit = chooseRandomNodeFromList(Exits);
                     currentPlatformList = instantiatePlatform(currentPlatformList);
-                    EntryDirection = Node.getOppositeDirection(ChoosenExit.Direction);
+                    EntryDirection = LevelNode.getOppositeDirection(ChoosenExit.Direction);
                     allEntriesWithDirection = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<NodeContainer>().GetAllEntries(EntryDirection);
                     if(allEntriesWithDirection.Count > 0)
                     {
@@ -159,7 +159,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
                                 {
                                     // new Exit
                                     ChoosenExit = chooseRandomNodeFromList(Exits);
-                                    EntryDirection = Node.getOppositeDirection(ChoosenExit.Direction);
+                                    EntryDirection = LevelNode.getOppositeDirection(ChoosenExit.Direction);
                                     currentPlatformList.InsertRange(0, generationData.GetGenerationPlatforms());
                                 }
                             }
@@ -172,7 +172,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
                         }
                         if(Exits.Count > 0)
                         {
-                            ChoosenEntry = new List<Node>();
+                            ChoosenEntry = new List<LevelNode>();
                             if(allEntriesWithDirection.Count > 0)
                             {
                                 ChoosenEntry.Add(chooseRandomNodeFromList(allEntriesWithDirection));
@@ -188,11 +188,11 @@ public class ProcedualLevelGenerator : MonoBehaviour
                     GameObject choosenInstantiatedPlatform = GeneratedPlatforms[GeneratedPlatforms.Count-1];
                     GeneratedPlatforms.Remove(choosenInstantiatedPlatform);
                     DestroyImmediate(choosenInstantiatedPlatform);
-                    Node problemExit = CurrentPathExits[CurrentPathExits.Count-1];
+                    LevelNode problemExit = CurrentPathExits[CurrentPathExits.Count-1];
                     Exits = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<NodeContainer>().GetAllExists();
                     Exits.Remove(problemExit);
                     CurrentPathExits.Remove(problemExit);
-                    List<Node> oldEntry = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<NodeContainer>().GetAllEntries();
+                    List<LevelNode> oldEntry = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<NodeContainer>().GetAllEntries();
                     UpdateNodes(GeneratedPlatforms[GeneratedPlatforms.Count-1], oldEntry, Exits, false);
                 }
                 if(isPlaced)
@@ -200,7 +200,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
                     GeneratedPlatforms[GeneratedPlatforms.Count-1].transform.position = PotentialPlatformPosition;
                 
                     // Node Updating
-                    List<Node> NewExits = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<NodeContainer>().GetAllExitsExceptID(ChoosenEntry[0].GroupID);
+                    List<LevelNode> NewExits = GeneratedPlatforms[GeneratedPlatforms.Count-1].GetComponent<NodeContainer>().GetAllExitsExceptID(ChoosenEntry[0].GroupID);
                     UpdateNodes(GeneratedPlatforms[GeneratedPlatforms.Count-1], ChoosenEntry, NewExits, true);
                     CurrentPathExits.Add(ChoosenExit);
                 }
@@ -231,10 +231,10 @@ public class ProcedualLevelGenerator : MonoBehaviour
         GameObject InstantiatedPlayer = Instantiate(generationData.Player);
         InstantiatedPlayer.transform.position = this.transform.position + GeneratedPlatforms[0].transform.position + (3.0f * Vector3.up);
     }
-    Node chooseRandomNodeFromList(List<Node> nodeList)
+    LevelNode chooseRandomNodeFromList(List<LevelNode> nodeList)
     {
         int randomNumber = RandomGenerator.Next(0 , nodeList.Count);
-        Node choosenNode = nodeList[randomNumber];
+        LevelNode choosenNode = nodeList[randomNumber];
         return choosenNode;
     }
     List<GameObject> instantiatePlatform(List<GameObject> currentPlatformList)
@@ -317,16 +317,16 @@ public class ProcedualLevelGenerator : MonoBehaviour
 
     }
     // Updates the Node Setup for all Node Objects
-    void UpdateNodes(GameObject CurrentPlatform, List<Node> ChoosenEntry, List<Node> ExitsOfCurrentPlatform, bool isNewPlatform)
+    void UpdateNodes(GameObject CurrentPlatform, List<LevelNode> ChoosenEntry, List<LevelNode> ExitsOfCurrentPlatform, bool isNewPlatform)
     {
         if(isNewPlatform)
         {
-            foreach(Node entryNodeOfPlatformOnly in ChoosenEntry)
+            foreach(LevelNode entryNodeOfPlatformOnly in ChoosenEntry)
             {
                 entryNodeOfPlatformOnly.IsExit = false;
                 entryNodeOfPlatformOnly.Position = entryNodeOfPlatformOnly.Position + CurrentPlatform.transform.position;
             }
-            foreach(Node exitNode in ExitsOfCurrentPlatform)
+            foreach(LevelNode exitNode in ExitsOfCurrentPlatform)
             {
                 exitNode.IsEntry = false;
                 exitNode.Position = exitNode.Position + CurrentPlatform.transform.position;

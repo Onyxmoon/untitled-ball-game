@@ -7,7 +7,7 @@ public class NodeContainer : MonoBehaviour
 {
     private TileSize MyTileSize;
     
-    [SerializeField]private List<Node> nodeGroup;
+    [SerializeField]private List<LevelNode> nodeGroup;
     void Start()
     {
         MyTileSize = GetComponent<TileSize>();
@@ -21,10 +21,10 @@ public class NodeContainer : MonoBehaviour
         
     }
     void AssumeNodes(){
-        nodeGroup = new List<Node>();
+        nodeGroup = new List<LevelNode>();
         for(int i = 0; i < 4; i++)
         {
-                nodeGroup.Add(new Node());
+                nodeGroup.Add(new LevelNode());
                 nodeGroup[i].GroupID = i;
         }
         // North
@@ -41,9 +41,9 @@ public class NodeContainer : MonoBehaviour
         nodeGroup[3].Direction = Direction.West;
     }
     
-    public List<Node> GetAllEntries(){
-        List<Node> EntryNodes = new List<Node>();
-        foreach(Node node in nodeGroup)
+    public List<LevelNode> GetAllEntries(){
+        List<LevelNode> EntryNodes = new List<LevelNode>();
+        foreach(LevelNode node in nodeGroup)
         {
             if(node.IsEntry == true)
             {
@@ -53,9 +53,9 @@ public class NodeContainer : MonoBehaviour
         return EntryNodes;
     }
 
-    public List<Node> GetAllEntries(Direction Direction){
-        List<Node> EntryNodes = new List<Node>();
-        foreach(Node node in nodeGroup)
+    public List<LevelNode> GetAllEntries(Direction Direction){
+        List<LevelNode> EntryNodes = new List<LevelNode>();
+        foreach(LevelNode node in nodeGroup)
         {
             if(node.IsEntry == true)
             {
@@ -67,9 +67,9 @@ public class NodeContainer : MonoBehaviour
         }
         return EntryNodes;
     }
-    public List<Node> GetAllEntriesExceptID(int GroupID){
-        List<Node> EntryNodesWithoutID = new List<Node>();
-        foreach(Node node in nodeGroup)
+    public List<LevelNode> GetAllEntriesExceptID(int GroupID){
+        List<LevelNode> EntryNodesWithoutID = new List<LevelNode>();
+        foreach(LevelNode node in nodeGroup)
         {
             if(node.GroupID != GroupID)
             {
@@ -82,9 +82,9 @@ public class NodeContainer : MonoBehaviour
         return EntryNodesWithoutID;
     }
    
-    public List<Node> GetAllEntriesExceptID(int GroupID, Direction Direction){
-        List<Node> EntryNodesWithoutID = new List<Node>();
-        foreach(Node node in nodeGroup)
+    public List<LevelNode> GetAllEntriesExceptID(int GroupID, Direction Direction){
+        List<LevelNode> EntryNodesWithoutID = new List<LevelNode>();
+        foreach(LevelNode node in nodeGroup)
         {
             if(node.GroupID != GroupID)
             {
@@ -99,9 +99,9 @@ public class NodeContainer : MonoBehaviour
         }
         return EntryNodesWithoutID;
     }
-    public List<Node> GetAllExists(){
-        List<Node> ExitNodes = new List<Node>();
-        foreach(Node node in nodeGroup)
+    public List<LevelNode> GetAllExists(){
+        List<LevelNode> ExitNodes = new List<LevelNode>();
+        foreach(LevelNode node in nodeGroup)
         {
             if(node.IsExit == true)
             {
@@ -111,9 +111,9 @@ public class NodeContainer : MonoBehaviour
         return ExitNodes;
     }
     
-    public List<Node> GetAllExists(Direction Direction){
-        List<Node> ExitNodes = new List<Node>();
-        foreach(Node node in nodeGroup)
+    public List<LevelNode> GetAllExists(Direction Direction){
+        List<LevelNode> ExitNodes = new List<LevelNode>();
+        foreach(LevelNode node in nodeGroup)
         {
             if(node.IsExit == true)
             {
@@ -125,9 +125,9 @@ public class NodeContainer : MonoBehaviour
         }
         return ExitNodes;
     }
-    public List<Node> GetAllExitsExceptID(int GroupID){
-        List<Node> ExitNodesWithoutID = new List<Node>();
-        foreach(Node node in nodeGroup)
+    public List<LevelNode> GetAllExitsExceptID(int GroupID){
+        List<LevelNode> ExitNodesWithoutID = new List<LevelNode>();
+        foreach(LevelNode node in nodeGroup)
         {
             if(node.GroupID != GroupID)
             {
@@ -140,9 +140,9 @@ public class NodeContainer : MonoBehaviour
         return ExitNodesWithoutID;
     }
    
-    public List<Node> GetAllExitsExceptID(int GroupID, Direction Direction){
-        List<Node> ExitNodesWithoutID = new List<Node>();
-        foreach(Node node in nodeGroup)
+    public List<LevelNode> GetAllExitsExceptID(int GroupID, Direction Direction){
+        List<LevelNode> ExitNodesWithoutID = new List<LevelNode>();
+        foreach(LevelNode node in nodeGroup)
         {
             if(node.GroupID != GroupID)
             {
@@ -157,13 +157,13 @@ public class NodeContainer : MonoBehaviour
         }
         return ExitNodesWithoutID;
     }
-    public void SetNodes(List<Node> NewNodes)
+    public void SetNodes(List<LevelNode> NewNodes)
     {
         nodeGroup = NewNodes;
     }
-    public void SetNodes(List<Node> EntrieNodes, List<Node> ExitsNodes)
+    public void SetNodes(List<LevelNode> EntrieNodes, List<LevelNode> ExitsNodes)
     {
-        List<Node> AllNodes = new List<Node>();
+        List<LevelNode> AllNodes = new List<LevelNode>();
         AllNodes.InsertRange(AllNodes.Count, EntrieNodes);
         AllNodes.InsertRange(AllNodes.Count, ExitsNodes);
         this.SetNodes(AllNodes);

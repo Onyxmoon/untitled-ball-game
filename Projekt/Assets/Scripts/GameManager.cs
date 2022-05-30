@@ -69,7 +69,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void OnHealthDeltaChanged(float delta)
+    public void HealthDeltaChanged(float delta)
     {
         _playerData.Health = Mathf.Clamp01(_playerData.Health + delta);
         onHealthDeltaChanged.Invoke(_playerData.Health);
@@ -80,24 +80,24 @@ public class GameManager : MonoBehaviour
         }
     }
     
-    public void OnEnergyDeltaChanged(float delta)
+    public void EnergyDeltaChanged(float delta)
     {
         _playerData.Energy = Mathf.Clamp01(_playerData.Energy + delta);
         onEnergyDeltaChanged.Invoke(_playerData.Energy);
     }
     
-    public void OnBitsDeltaChanged(int delta)
+    public void BitsDeltaChanged(int delta)
     {
         _playerData.Bits = _playerData.Bits + delta >= 0 ? _playerData.Bits + delta : 0;
         onBitsDeltaChanged.Invoke(_playerData.Bits);
     }
 
-    public void OnLevelFailed()
+    public void LevelFailed()
     {
         onLevelFailed.Invoke(_playerData);
     }
 
-    public void OnLevelFinish()
+    public void LevelFinish()
     {
         onLevelFinished.Invoke(_playerData);
         _highscoreDatabase.SaveHighscoreForLevel(_sceneController.GetSceneInformation().buildIndex, 

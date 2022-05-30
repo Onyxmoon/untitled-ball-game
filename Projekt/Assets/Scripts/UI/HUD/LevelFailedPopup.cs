@@ -1,26 +1,37 @@
 using System;
 using TMPro;
+using UnityEditor.Events;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class LevelFailedPopup : MonoBehaviour
 {
-    private CanvasGroup _canvasGroup;
-    private float desiredAlpha = 0.0f;
     public Button buttonRestart, buttonClose;
     public TextMeshProUGUI textTime;
+    
+    private GameManager _gameManager;
+    private CanvasGroup _canvasGroup;
+    private float desiredAlpha = 0.0f;
+    
     
 
     // Start is called before the first frame update
     void Start()
     {
+        // Register listeners in game manager
+        _gameManager = GameManager.Instance;
+        UnityEventTools.AddPersistentListener(_gameManager.onLevelFailed, OnLevelFailed);
+        
+        // Wire and setup ui
         buttonClose.onClick.AddListener(OnButtonClose);
         buttonRestart.onClick.AddListener(OnButtonRestart);
         _canvasGroup = GetComponent<Canvas>().GetComponent<CanvasGroup>();
         _canvasGroup.alpha = 0.0f;
-        hidePopup();
+        HidePopup();
     }
-    
+
+    #region Event listeners
+
     private void OnButtonClose()
     {
         GameManager.Instance.ReturnToMenu();
@@ -31,10 +42,12 @@ public class LevelFailedPopup : MonoBehaviour
         GameManager.Instance.ReloadLevel();
     }
 
-    public void OnLevelFailed()
+    public void OnLevelFailed(PlayerData playerData)
     {
-        showPopup();
+        ShowPopup();
     }
+
+    #endregion
 
 
     // Update is called once per frame
@@ -43,7 +56,9 @@ public class LevelFailedPopup : MonoBehaviour
         _canvasGroup.alpha = Mathf.MoveTowards( _canvasGroup.alpha, desiredAlpha, 2.0f * Time.deltaTime);
     }
 
-    private void showPopup()
+    #region UI methods
+
+    private void ShowPopup()
     {
         desiredAlpha = 1.0f;
         _canvasGroup.interactable = true;
@@ -54,10 +69,12 @@ public class LevelFailedPopup : MonoBehaviour
         textTime.text = timeHuman;
     }
     
-    private void hidePopup()
+    private void HidePopup()
     {
         desiredAlpha = 0.0f;
         _canvasGroup.interactable = false;
         _canvasGroup.blocksRaycasts = false;
     }
+
+    #endregion
 }

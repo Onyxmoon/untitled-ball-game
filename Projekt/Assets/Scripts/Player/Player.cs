@@ -1,22 +1,33 @@
 using System;
+using UnityEditor.Events;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
 
     private GameManager _gameManager;
+    private PlayerInput _playerInput;
 
     private void Start()
     {
         _gameManager = GameManager.Instance;
+        _playerInput = GetComponent<PlayerInput>();
+        
+        RegisterListenersOnGameManager();
+    }
+
+    private void RegisterListenersOnGameManager()
+    {
+        UnityEventTools.AddPersistentListener(_gameManager.onLevelFailed, OnLevelFailed);
+        UnityEventTools.AddPersistentListener(_gameManager.onLevelFinished, OnLevelFinished);
     }
 
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.collider.CompareTag("Finish"))
         {
-            GameManager.Instance.OnLevelFinish();
+            GameManager.Instance.LevelFinish();
         }
         
     }
@@ -25,13 +36,18 @@ public class Player : MonoBehaviour
     {
         if (other.CompareTag("Respawn"))
         {
-            _gameManager.OnHealthDeltaChanged(-1.0f);
+            _gameManager.HealthDeltaChanged(-1.0f);
         }
     }
 
     public void OnLevelFailed(PlayerData playerData)
     {
-        Debug.Log("DEATH");
+        _playerInput.DeactivateInput();
+    }
+
+    public void OnLevelFinished(PlayerData playerData)
+    {
+        _playerInput.DeactivateInput();
     }
 
 

@@ -1,25 +1,36 @@
 using System;
 using TMPro;
+using UnityEditor.Events;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class LevelFinishedPopup : MonoBehaviour
 {
-    private CanvasGroup _canvasGroup;
-    private float desiredAlpha = 0.0f;
     public Button buttonNextLevel, buttonClose;
     public TextMeshProUGUI textTime;
 
+    private GameManager _gameManager;
+    private CanvasGroup _canvasGroup;
+    private float desiredAlpha = 0.0f;
+
+
     // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
+        // Register listeners in game manager
+        _gameManager = GameManager.Instance;
+        UnityEventTools.AddPersistentListener(_gameManager.onLevelFinished, OnLevelFinished);
+
+        // Wire and setup ui
         buttonClose.onClick.AddListener(OnButtonClose);
         buttonNextLevel.onClick.AddListener(OnButtonNextLevel);
         _canvasGroup = GetComponent<Canvas>().GetComponent<CanvasGroup>();
         _canvasGroup.alpha = 0.0f;
-        hidePopup();
+        HidePopup();
     }
-    
+
+    #region Event listeners
+
     private void OnButtonClose()
     {
         GameManager.Instance.ReturnToMenu();
@@ -30,19 +41,24 @@ public class LevelFinishedPopup : MonoBehaviour
         GameManager.Instance.NextLevel();
     }
 
-    public void OnLevelFinished()
+    public void OnLevelFinished(PlayerData playerData)
     {
-        showPopup();
+        ShowPopup();
     }
+
+    #endregion
 
 
     // Update is called once per frame
     void Update()
     {
-        _canvasGroup.alpha = Mathf.MoveTowards( _canvasGroup.alpha, desiredAlpha, 2.0f * Time.deltaTime);
+        _canvasGroup.alpha = Mathf.MoveTowards( _canvasGroup.alpha, desiredAlpha, 
+            2.0f * Time.deltaTime);
     }
 
-    private void showPopup()
+    #region UI methods
+
+    private void ShowPopup()
     {
         desiredAlpha = 1.0f;
         _canvasGroup.interactable = true;
@@ -52,10 +68,12 @@ public class LevelFinishedPopup : MonoBehaviour
         textTime.text = timeHuman;
     }
     
-    private void hidePopup()
+    private void HidePopup()
     {
         desiredAlpha = 0.0f;
         _canvasGroup.interactable = false;
         _canvasGroup.blocksRaycasts = false;
     }
+
+    #endregion
 }
