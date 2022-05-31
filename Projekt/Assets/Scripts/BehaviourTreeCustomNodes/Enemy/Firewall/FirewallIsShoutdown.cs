@@ -21,7 +21,6 @@ public class FirewallIsShoutdown : ActionNode
 
     protected override State OnUpdate()
     {
-        Debug.Log(_firewallController.State);
         return _firewallController.State == FirewallController.FirewallState.Shutdown ? State.Succeeded : State.Failed;
     }
 }
