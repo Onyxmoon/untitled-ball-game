@@ -27,5 +27,17 @@ MonoBehaviour:
     battleMusic: []
   - sceneBuildIndex: 3
     backgroundMusic:
-    - {fileID: 8300000, guid: d9f8ea1eb0af6432492702cf3e9a853a, type: 3}
+    - {fileID: 8300000, guid: bdd454eb280bc6341b3688ceeabbf2b9, type: 3}
+    battleMusic: []
+  - sceneBuildIndex: 4
+    backgroundMusic:
+    - {fileID: 8300000, guid: bdd454eb280bc6341b3688ceeabbf2b9, type: 3}
+    battleMusic: []
+  - sceneBuildIndex: 5
+    backgroundMusic:
+    - {fileID: 8300000, guid: bdd454eb280bc6341b3688ceeabbf2b9, type: 3}
+    battleMusic: []
+  - sceneBuildIndex: 6
+    backgroundMusic:
+    - {fileID: 8300000, guid: adc8fa2e526971f4fa343f781beac082, type: 3}
     battleMusic: []
