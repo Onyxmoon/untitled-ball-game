@@ -12,7 +12,6 @@ public class SpeedPadController : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Triggered");
         if (other.CompareTag("Player"))
         {
             _control = other.GetComponent<PlayerControl>();
