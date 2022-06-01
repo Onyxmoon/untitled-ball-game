@@ -1,44 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-4850196661992181894
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d9c8dd66da83364bbdf210f495c3a26, type: 3}
-  m_Name: RepeatUntilFailure
-  m_EditorClassIdentifier: 
-  state: 0
-  executed: 0
-  guid: f91e3c0006ba6f54c94db4922a688e14
-  viewPosition: {x: 348.00006, y: 586.4}
-  gameObject: {fileID: 0}
-  description: 
-  child: {fileID: -4037426099053124011}
---- !u!114 &-4241927350051062506
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 34957ccda0ecece4e9d27dcd624a9080, type: 3}
-  m_Name: DebugActionNode
-  m_EditorClassIdentifier: 
-  state: 0
-  executed: 0
-  guid: e9168ee56e7111248840789de4e5424c
-  viewPosition: {x: 576.7999, y: 598.2}
-  gameObject: {fileID: 0}
-  description: Reset
-  message: Testus
---- !u!114 &-4037426099053124011
+--- !u!114 &-3710429400479827265
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -52,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   state: 0
   executed: 0
-  guid: c1b75e39ba4ae1e4ab5a9812b52d0be8
-  viewPosition: {x: 348.00003, y: 705.60004}
+  guid: 58e0f932c2142be4e83a60cde6c365d9
+  viewPosition: {x: -693.631, y: 602}
   gameObject: {fileID: 0}
-  description: Check for player
+  description: Firewall is shutdown, hold tree
   children:
-  - {fileID: 7136028828688597115}
-  - {fileID: 5566578139791715347}
---- !u!114 &-2930488924900115116
+  - {fileID: -3669515275893063882}
+  isFailingWhenChildFails: 1
+--- !u!114 &-3669515275893063882
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -68,17 +30,123 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5d82bb75ecc15f34487b6ae364562aec, type: 3}
-  m_Name: RootNode
+  m_Script: {fileID: 11500000, guid: 8c1f275bbbbfc0e4cb546b296bfacb3b, type: 3}
+  m_Name: FirewallIsShoutdown
   m_EditorClassIdentifier: 
   state: 0
   executed: 0
-  guid: cc1e096a67888164aa87cf070e570691
-  viewPosition: {x: 348.00003, y: 136.79999}
+  guid: ec72964db35eca94e8f926b51df6229c
+  viewPosition: {x: -693.9998, y: 754}
   gameObject: {fileID: 0}
   description: 
-  child: {fileID: -1719307076571193310}
---- !u!114 &-1719307076571193310
+--- !u!114 &-3609449138059354226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36e9386eb2b354440bf6e4805d624101, type: 3}
+  m_Name: SequenceNode
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 1930f661a5d3c5048be8288d6ba936eb
+  viewPosition: {x: 636.8002, y: 601.6}
+  gameObject: {fileID: 0}
+  description: Firewall detecs player in perimeter
+  children:
+  - {fileID: 3491515067795923036}
+  - {fileID: 2571634214804350801}
+  isFailingWhenChildFails: 1
+--- !u!114 &-2353141356445580457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e8dd94aee5f31540b7f34db2bd92b3d, type: 3}
+  m_Name: FirewallTagIsColliding
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 61cf55eb1b104884cae2e1ee7263a6ec
+  viewPosition: {x: -438.5225, y: 753.60004}
+  gameObject: {fileID: 0}
+  description: with Player
+  scanTag: Player
+--- !u!114 &-1230658646646574277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fba453111988124e94a8e760047290f, type: 3}
+  m_Name: FirewallDisarm
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 736782d53dc2ed044bb4e18af573aac0
+  viewPosition: {x: 956.8, y: 601.60004}
+  gameObject: {fileID: 0}
+  description: 
+--- !u!114 &-144380986708239181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0678697db70c40b4ab393b6a5b41b410, type: 3}
+  m_Name: FirewallArm
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 31dd29950bab3ac46a54f20414aeddaf
+  viewPosition: {x: -223.3225, y: 754.4}
+  gameObject: {fileID: 0}
+  description: 
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7665a1b5a2389fc46bdc598f19ab9921, type: 3}
+  m_Name: FirewallBehaviour
+  m_EditorClassIdentifier: 
+  rootNode: {fileID: 8043285353748242880}
+  treeState: 0
+  nodes:
+  - {fileID: 8043285353748242880}
+  - {fileID: 2140003216623462207}
+  - {fileID: 7998593719220526742}
+  - {fileID: 9212183142424281252}
+  - {fileID: -2353141356445580457}
+  - {fileID: -144380986708239181}
+  - {fileID: -3609449138059354226}
+  - {fileID: 3491515067795923036}
+  - {fileID: 2571634214804350801}
+  - {fileID: -1230658646646574277}
+  - {fileID: 8951894630868240485}
+  - {fileID: -3710429400479827265}
+  - {fileID: -3669515275893063882}
+  - {fileID: 6361724136475235180}
+  gameObject: {fileID: 0}
+--- !u!114 &2140003216623462207
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -92,12 +160,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   state: 0
   executed: 0
-  guid: 09b0d1f62a6995141b48215614ff6ba5
-  viewPosition: {x: 348.00003, y: 292}
+  guid: ee2be124698e9ea4fb214cd59a865347
+  viewPosition: {x: 186.40002, y: 282.99603}
   gameObject: {fileID: 0}
   description: 
-  child: {fileID: -511813949563778190}
---- !u!114 &-511813949563778190
+  child: {fileID: 7998593719220526742}
+--- !u!114 &2571634214804350801
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -106,62 +174,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 36e9386eb2b354440bf6e4805d624101, type: 3}
-  m_Name: SequenceNode
+  m_Script: {fileID: 11500000, guid: 0678697db70c40b4ab393b6a5b41b410, type: 3}
+  m_Name: FirewallArm
   m_EditorClassIdentifier: 
   state: 0
   executed: 0
-  guid: 9cc117458eadc3d42b9bcc915dd9c3dc
-  viewPosition: {x: 348.00003, y: 453.82397}
+  guid: f38972c699acea547a2e2037f3092a4f
+  viewPosition: {x: 692.6064, y: 753.6}
   gameObject: {fileID: 0}
   description: 
-  children:
-  - {fileID: -4850196661992181894}
-  - {fileID: -4241927350051062506}
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7665a1b5a2389fc46bdc598f19ab9921, type: 3}
-  m_Name: FirewallBehaviour
-  m_EditorClassIdentifier: 
-  rootNode: {fileID: -2930488924900115116}
-  treeState: 0
-  nodes:
-  - {fileID: -2930488924900115116}
-  - {fileID: -1719307076571193310}
-  - {fileID: -4037426099053124011}
-  - {fileID: 7136028828688597115}
-  - {fileID: 5566578139791715347}
-  - {fileID: -511813949563778190}
-  - {fileID: -4241927350051062506}
-  - {fileID: -4850196661992181894}
-  gameObject: {fileID: 0}
---- !u!114 &5566578139791715347
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 34957ccda0ecece4e9d27dcd624a9080, type: 3}
-  m_Name: DebugActionNode
-  m_EditorClassIdentifier: 
-  state: 0
-  executed: 0
-  guid: cf21165f2467ebd419849ef501fdf5aa
-  viewPosition: {x: 432.8, y: 847.80005}
-  gameObject: {fileID: 0}
-  description: Enable firewall
-  message: Enable firewall
---- !u!114 &7136028828688597115
+--- !u!114 &3491515067795923036
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -175,9 +197,113 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   state: 0
   executed: 0
-  guid: d5beccb191f9e294e868f129e22fb1b3
-  viewPosition: {x: 230.39993, y: 847.80005}
+  guid: 615c028db40bf794a9dd7580e4933471
+  viewPosition: {x: 489.72174, y: 753.5999}
   gameObject: {fileID: 0}
-  description: Scans for player within perimeter
-  perimeterRadius: 2
+  description: Scan for player in 8 perimeter
+  perimeterRadius: 8
   scanTag: Player
+--- !u!114 &6361724136475235180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7272c45a0517f9349887f0e55b474c02, type: 3}
+  m_Name: PlayerHealthNode
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 442c688ffc404ae44b7e465c575494d7
+  viewPosition: {x: -18.999966, y: 754.0001}
+  gameObject: {fileID: 0}
+  description: 
+  healthDelta: -0.15
+--- !u!114 &7998593719220526742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2eeac947389ed8408531084ce16fd51, type: 3}
+  m_Name: FallbackNode
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 61542282054e6bb4e93bdf4daadbdfb1
+  viewPosition: {x: 186.40002, y: 464.13312}
+  gameObject: {fileID: 0}
+  description: 
+  children:
+  - {fileID: -3710429400479827265}
+  - {fileID: 9212183142424281252}
+  - {fileID: -3609449138059354226}
+  - {fileID: -1230658646646574277}
+--- !u!114 &8043285353748242880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d82bb75ecc15f34487b6ae364562aec, type: 3}
+  m_Name: RootNode
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 5fba308b44c20f642831e0d6afb8347e
+  viewPosition: {x: 186.40002, y: 101.65496}
+  gameObject: {fileID: 0}
+  description: 
+  child: {fileID: 2140003216623462207}
+--- !u!114 &8951894630868240485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 093fe3398fccd2747a1d4ffc1d3c8aed, type: 3}
+  m_Name: FirewallRepelObject
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 7d048a3de63fd2741aa8375492302b7a
+  viewPosition: {x: 186.4725, y: 754.4}
+  gameObject: {fileID: 0}
+  description: 
+  repelForce: 15
+--- !u!114 &9212183142424281252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36e9386eb2b354440bf6e4805d624101, type: 3}
+  m_Name: SequenceNode
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: a18fa0ea5697a0c48abfb0e41b9921f1
+  viewPosition: {x: -438.99997, y: 601.99994}
+  gameObject: {fileID: 0}
+  description: Firewall collides with player
+  children:
+  - {fileID: -2353141356445580457}
+  - {fileID: -144380986708239181}
+  - {fileID: 6361724136475235180}
+  - {fileID: 8951894630868240485}
+  isFailingWhenChildFails: 1

@@ -5,8 +5,9 @@ using UnityEngine;
 
 public class SequenceNode : CompositeNode
 {
+    public bool isFailingWhenChildFails = true;
     private int _currentChild;
-    
+
     protected override void OnExecute()
     {
         _currentChild = 0;
@@ -26,7 +27,7 @@ public class SequenceNode : CompositeNode
             case State.Active:
                 return State.Active;
             case State.Failed:
-                return State.Failed;
+                return isFailingWhenChildFails ? State.Failed : State.Succeeded;
             case State.Succeeded:
                 _currentChild++; break;
             default:

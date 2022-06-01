@@ -34,7 +34,9 @@ public class GameManager : MonoBehaviour
     private SceneController _sceneController;
     private HighscoreDatabase _highscoreDatabase;
     private AudioSource _audioSource;
-    
+
+    #region Control flow
+
     private void Awake()
     {
         if (_instance)
@@ -69,6 +71,10 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    #endregion
+
+    #region Player attribute change
+
     public void HealthDeltaChanged(float delta)
     {
         _playerData.Health = Mathf.Clamp01(_playerData.Health + delta);
@@ -91,6 +97,26 @@ public class GameManager : MonoBehaviour
         _playerData.Bits = _playerData.Bits + delta >= 0 ? _playerData.Bits + delta : 0;
         onBitsDeltaChanged.Invoke(_playerData.Bits);
     }
+
+    #endregion
+    
+    #region Collectible control
+
+    public bool CollectObject(CollectibleType type)
+    {
+        switch (type)
+        {
+            case CollectibleType.Bit:
+                BitsDeltaChanged(1);
+                return true;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(type), type, null);
+        }
+    }
+    
+    #endregion
+
+    #region Scene and level control
 
     public void LevelFailed()
     {
@@ -119,6 +145,8 @@ public class GameManager : MonoBehaviour
         _sceneController.NextScene();
     }
 
+    #endregion
+
     private void PlayRandomMusic()
     {
         List<AudioClip> clips;
@@ -139,8 +167,13 @@ public class GameManager : MonoBehaviour
     
 }
 
-enum MusicMode
+internal enum MusicMode
 {
     Background,
     Battle
+}
+
+public enum CollectibleType
+{
+    Bit
 }
