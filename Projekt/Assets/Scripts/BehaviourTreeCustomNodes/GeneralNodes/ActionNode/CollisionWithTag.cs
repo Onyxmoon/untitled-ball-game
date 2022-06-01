@@ -1,0 +1,37 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+public class CollisionWithTag : ActionNode
+
+{
+    public string scanTag;
+    private BehaviourCollisionController _behaviourCollisionController;
+    
+    protected override void OnExecute()
+    {
+        if (!_behaviourCollisionController)
+        {
+            _behaviourCollisionController = gameObject.GetComponent<BehaviourCollisionController>();
+        }
+    }
+
+    protected override void OnStop()
+    {
+        
+    }
+
+    // ReSharper disable Unity.PerformanceAnalysis
+    protected override State OnUpdate()
+    {
+        var currentCollision = _behaviourCollisionController.GetCurrentCollision();
+        if (currentCollision != null && currentCollision.gameObject.CompareTag(scanTag))
+        {
+            return State.Succeeded;
+        }
+
+        return State.Failed;
+    }
+
+}

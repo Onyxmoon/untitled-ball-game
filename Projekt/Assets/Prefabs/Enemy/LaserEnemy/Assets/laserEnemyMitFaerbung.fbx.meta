@@ -1,9 +1,24 @@
 fileFormatVersion: 2
-guid: e822ed30e43a5fe4d946d94e986cf9ca
+guid: 21a15d407a4374696869a699ccb7efe2
 ModelImporter:
   serializedVersion: 21202
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Beam.001
+    second: {fileID: 2100000, guid: 2012680c67e8149c2b3ee8178b63eaef, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BeamBlau
+    second: {fileID: 2100000, guid: 2696a2e177c1d4bdb94a57a9c15f5815, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Protectoren
+    second: {fileID: 2100000, guid: 5c3dd00c69bd54ce8ba12f88e5cd228b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
