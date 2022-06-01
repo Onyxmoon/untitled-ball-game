@@ -9,13 +9,13 @@
 
 > This repository contains the data of the laboratory tasks/assignment to be processed in the game development module of Prof. Dr.-Ing. Knut Hartmann and Thorben Haase.
 
-Current version: **MS2.0.1**
+Current version: **MS3.0.0**
 
 
 ## Contact
 
-- **Philipp Borucki (philipp.borucki@stud.hs-flensburg.de)**
-- **Markus Huth (markus.huth@stud.hs-flensburg.de)**
+- **Philipp Borucki – 690114 (philipp.borucki@stud.hs-flensburg.de)**
+- **Markus Huth – 690696 (markus.huth@stud.hs-flensburg.de)**
 
 
 
