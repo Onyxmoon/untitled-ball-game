@@ -118,7 +118,6 @@ public class FirewallController : MonoBehaviour
 
     public void OnCollisionEnter(Collision collision)
     {
-        Debug.Log("Collided");
         objectCollision = collision;
     }
 

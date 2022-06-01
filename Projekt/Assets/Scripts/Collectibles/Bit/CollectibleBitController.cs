@@ -49,7 +49,6 @@ public class CollectibleBitController : MonoBehaviour
         {
             if (!_collected && GameManager.Instance.CollectObject(CollectibleType.Bit))
             {
-                GameManager.Instance.CollectObject(CollectibleType.Bit);
                 dissolveHeight = 0.5f;
                 _collected = true;
             }
