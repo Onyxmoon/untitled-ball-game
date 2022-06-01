@@ -59,7 +59,6 @@ public class FirewallSwitchController : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Triggered");
         isActive = true;
         firewallController.ShutdownFirewall();
         _transitionTimeLeft = transitionTime;
