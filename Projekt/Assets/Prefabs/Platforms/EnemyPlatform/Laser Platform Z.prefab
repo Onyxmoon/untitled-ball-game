@@ -64,23 +64,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   nodeGroup:
-  - Position: {x: 0, y: 0, z: 0}
+  - Position: {x: 0, y: 0, z: 10.000004}
     GroupID: 0
     IsExit: 1
     IsEntry: 1
     Direction: 0
-  - Position: {x: 0, y: 0, z: 0}
-    GroupID: 1
+  - Position: {x: 2.000002, y: 0, z: 8}
+    GroupID: 0
     IsExit: 1
     IsEntry: 1
     Direction: 1
-  - Position: {x: 0, y: 0, z: -8.999701}
-    GroupID: 2
+  - Position: {x: 0, y: 0, z: -10.000004}
+    GroupID: 1
     IsExit: 1
     IsEntry: 1
     Direction: 2
-  - Position: {x: 0, y: 0, z: 0}
-    GroupID: 3
+  - Position: {x: -2.000002, y: 0, z: -8}
+    GroupID: 1
     IsExit: 1
     IsEntry: 1
     Direction: 3
