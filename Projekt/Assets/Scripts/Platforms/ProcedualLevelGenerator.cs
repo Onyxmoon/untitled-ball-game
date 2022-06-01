@@ -229,7 +229,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
     void InstantiatePlayer()
     {
         GameObject InstantiatedPlayer = Instantiate(generationData.Player);
-        InstantiatedPlayer.transform.position = this.transform.position + GeneratedPlatforms[0].transform.position + (3.0f * Vector3.up);
+        InstantiatedPlayer.transform.position = GeneratedPlatforms[0].transform.position + (3.0f * Vector3.up);
     }
     LevelNode chooseRandomNodeFromList(List<LevelNode> nodeList)
     {
