@@ -124,6 +124,7 @@ MonoBehaviour:
   - {fileID: 100611697143469390}
   - {fileID: 3505994530064847050}
   - {fileID: 3083643913550196044}
+  isFailingWhenChildFails: 1
 --- !u!114 &2318102337616275569
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202,6 +203,7 @@ MonoBehaviour:
   children:
   - {fileID: 2318102337616275569}
   - {fileID: -6750114622033580409}
+  isFailingWhenChildFails: 1
 --- !u!114 &6139132756508875432
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242,3 +244,4 @@ MonoBehaviour:
   children:
   - {fileID: 1839061513494092592}
   - {fileID: 3615859620141248510}
+  isFailingWhenChildFails: 1

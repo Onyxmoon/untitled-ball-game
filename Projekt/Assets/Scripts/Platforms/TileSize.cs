@@ -2,7 +2,7 @@ using System.Collections;
 using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
-[ExecuteAlways, RequireComponent(typeof(Collider))]
+[ExecuteAlways]
 public class TileSize : MonoBehaviour
 {
     Collider myCollider;
@@ -28,6 +28,11 @@ public class TileSize : MonoBehaviour
     }
     public void RecalculateTileSize()
     {
+        center = Vector3.zero;
+        size = Vector3.zero;
+        min = Vector3.zero;
+        max = Vector3.zero;
+
         TileSize[] childrenTileSize = GetComponentsInChildren<TileSize>();
         if(myCollider != null)
         {
@@ -38,12 +43,12 @@ public class TileSize : MonoBehaviour
         }
         if (childrenTileSize.Length > 0)
         {
-            min.x = Mathf.Min(childrenTileSize.Min(c => c.min.x), min.x);
-            min.y = Mathf.Min(childrenTileSize.Min(c => c.min.y), min.y);
-            min.z = Mathf.Min(childrenTileSize.Min(c => c.min.z), min.z);
-            max.x = Mathf.Max(childrenTileSize.Max(c => c.max.x), max.x);
-            max.y = Mathf.Max(childrenTileSize.Max(c => c.max.y), max.y);
-            max.z = Mathf.Max(childrenTileSize.Max(c => c.max.z), max.z);
+            min.x = Mathf.Min(childrenTileSize.Min(c => c.min.x + c.gameObject.transform.position.x - transform.position.x), min.x);
+            min.y = Mathf.Min(childrenTileSize.Min(c => c.min.y + c.gameObject.transform.position.y - transform.position.y), min.y);
+            min.z = Mathf.Min(childrenTileSize.Min(c => c.min.z) - transform.position.z, min.z);
+            max.x = Mathf.Max(childrenTileSize.Max(c => c.max.x + c.gameObject.transform.position.x - transform.position.x), max.x);
+            max.y = Mathf.Max(childrenTileSize.Max(c => c.max.y + c.gameObject.transform.position.y - transform.position.y), max.y);
+            max.z = Mathf.Max(childrenTileSize.Max(c => c.max.z + c.gameObject.transform.position.z - transform.position.z), max.z);
         }
         movingPlatform = GetComponent<MovingPlatform>();
         if (movingPlatform != null)
