@@ -7,14 +7,16 @@ using Random = UnityEngine.Random;
 public class CollectibleBitController : MonoBehaviour
 {
     public Vector3 angularVelocity;
-    [Range(0,1)] public float dissolveHeight = 0.75f;
+    [Range(0,1)] public float dissolveHeight = 0.8f;
 
+    private float _noiseStrength = 0.27f;
     
     private Material _material;
     private bool _collected = false;
     
     // Constants & statics
     private static readonly int MaterialPropertyCutOffHeight = UnityEngine.Shader.PropertyToID("_CutoffHeight");
+    private static readonly int MaterialPropertyNoiseStrength = UnityEngine.Shader.PropertyToID("_NoiseStrength");
 
     #region Control flow
 
@@ -28,7 +30,7 @@ public class CollectibleBitController : MonoBehaviour
     void Start()
     {
         // Random rotation
-        angularVelocity = Random.insideUnitSphere * 2;
+        angularVelocity = Random.insideUnitSphere;
         GetComponent<Rigidbody>().angularVelocity = angularVelocity;
     }
 
@@ -36,7 +38,17 @@ public class CollectibleBitController : MonoBehaviour
     {
         _material.SetFloat(MaterialPropertyCutOffHeight,
             Mathf.MoveTowards(_material.GetFloat(MaterialPropertyCutOffHeight),
-                Mathf.Lerp(0.1f,1.5f,dissolveHeight), 0.004f));
+                Mathf.Lerp(-0.7f,
+                    0.75f,dissolveHeight), 0.004f));
+        
+        _material.SetFloat(MaterialPropertyNoiseStrength,
+            Mathf.MoveTowards(_material.GetFloat(MaterialPropertyNoiseStrength),
+                _noiseStrength, 0.0004f));
+
+        if (Math.Abs(_material.GetFloat(MaterialPropertyNoiseStrength) - _noiseStrength) < 0.001f)
+        {
+            _noiseStrength = Random.Range(0.27f, 0.5f);
+        }
     }
 
     #endregion

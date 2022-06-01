@@ -37,6 +37,5 @@ public class SpeedPadController : MonoBehaviour
         }
 
         control.speedFactor = oldSpeed;
-        Debug.Log("Finished");
     }
 }
