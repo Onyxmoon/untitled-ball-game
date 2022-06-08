@@ -14,6 +14,9 @@ public class PlayerControl : MonoBehaviour
     // Player properties
     [Range(0.0f, 1.0f)] public float colliderContactOffset = 0.01f;
 
+    // Camera metrics
+    private PlayerCameraControl _playerCameraControl;
+
     // Movement metrics
     private bool _isMoving = false;
     private float _movementX, _movementY;
@@ -41,6 +44,11 @@ public class PlayerControl : MonoBehaviour
         _rigidbody = GetComponent<Rigidbody>();
         _collider = GetComponent<Collider>();
         _collider.contactOffset = colliderContactOffset;
+        
+        if (TryGetComponent(out PlayerCameraControl cameraControl))
+        {
+            _playerCameraControl = cameraControl;
+        }
     }
 
     /// <summary>
@@ -148,7 +156,19 @@ public class PlayerControl : MonoBehaviour
         if (IsGrounded())
         {
             // Direction
-            var movement = new Vector3(_movementX, 0.0f, _movementY);
+            var movement = _playerCameraControl.cameraMode switch
+            {
+                PlayerCameraControl.Mode.Static => 
+                    new Vector3(_movementX, 0.0f, _movementY),
+                PlayerCameraControl.Mode.FixedCameraDirection => 
+                    Quaternion.Euler(0, _playerCameraControl.cameraOrbit.x, 0) 
+                    * new Vector3(_movementX, 0.0f, _movementY),
+                PlayerCameraControl.Mode.DynamicCameraDirection => 
+                    new Vector3(_movementX, 0.0f, _movementY),
+                _ => 
+                    new Vector3(_movementX, 0.0f, _movementY)
+            };
+
             // If direction delta >= 25 degrees, else normal force
             if (Mathf.Abs(Vector3.Angle(movement, _rigidbody.velocity)) > 25)
             { 

@@ -1,6 +1,4 @@
-using System;
 using System.Diagnostics.CodeAnalysis;
-using System.Numerics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Quaternion = UnityEngine.Quaternion;
@@ -14,16 +12,20 @@ public class PlayerCameraControl : MonoBehaviour
     // Instantiated player camera 
     private Camera playerCamera;
     
+    // Mode
+    public Mode cameraMode = Mode.Static;
+    
+    [Header("Static camera settings")]
     // Orbit
     public Vector2 cameraOrbit = new Vector2(45, 45);
     private bool _canOrbit = false;
     
+    [Header("Camera zoom")]
     // Radius
     public float cameraRadius = 7.5f;
     private float _cameraRadiusInitial;
     
     // Zoom
-    private Collider _playerCollider;
     private float _cameraZoomCurrent;
     private float _cameraZoomMax;
     public float cameraZoomSpeed = 2.0f;
@@ -41,10 +43,7 @@ public class PlayerCameraControl : MonoBehaviour
         playerCamera = Instantiate(playerCameraPrefab,
             transform.position,
             Quaternion.identity);
-        
-        // Get collider
-        _playerCollider = GetComponent<Collider>();
-        
+
         // Set current zoom to camera start radius
         _cameraRadiusInitial = cameraRadius;
         _cameraZoomCurrent = _cameraRadiusInitial;
@@ -129,5 +128,12 @@ public class PlayerCameraControl : MonoBehaviour
         {
             _canOrbit = false;
         }
+    }
+    
+    public enum Mode
+    {
+        Static,
+        FixedCameraDirection,
+        DynamicCameraDirection
     }
 }
