@@ -14,6 +14,9 @@ public class PlayerControl : MonoBehaviour
     // Player properties
     [Range(0.0f, 1.0f)] public float colliderContactOffset = 0.01f;
 
+    // Camera metrics
+    private PlayerCameraControl _playerCameraControl;
+
     // Movement metrics
     private bool _isMoving = false;
     private float _movementX, _movementY;
@@ -21,6 +24,7 @@ public class PlayerControl : MonoBehaviour
     // Movement parameter properties
     [Range(0.0f, 15.0f)] public float speedFactor = 5;
     [Range(0.0f, 1.0f)] public float breakFactor = 0.25f;
+    [Range(0.0f, 2.0f)] public float dynamicCameraRotationSpeed = 2f;
 
     // Jumping metrics
     private bool _isJumping = false;
@@ -41,6 +45,11 @@ public class PlayerControl : MonoBehaviour
         _rigidbody = GetComponent<Rigidbody>();
         _collider = GetComponent<Collider>();
         _collider.contactOffset = colliderContactOffset;
+        
+        if (TryGetComponent(out PlayerCameraControl cameraControl))
+        {
+            _playerCameraControl = cameraControl;
+        }
     }
 
     /// <summary>
@@ -148,7 +157,28 @@ public class PlayerControl : MonoBehaviour
         if (IsGrounded())
         {
             // Direction
-            var movement = new Vector3(_movementX, 0.0f, _movementY);
+            Vector3 movement;
+            switch (_playerCameraControl.cameraMode)
+            {
+                case PlayerCameraControl.Mode.Static:
+                    movement = new Vector3(_movementX, 0.0f, _movementY);
+                    break;
+                case PlayerCameraControl.Mode.FixedCameraDirection:
+                    movement = Quaternion.Euler(0, _playerCameraControl.cameraOrbit.x, 0) *
+                               new Vector3(_movementX, 0.0f, _movementY);
+                    break;
+                case PlayerCameraControl.Mode.DynamicCameraDirection:
+                    _playerCameraControl.cameraOrbit.x += _movementX * dynamicCameraRotationSpeed;
+                    _rigidbody.velocity = Quaternion.Euler(0, _movementX * dynamicCameraRotationSpeed, 0) * 
+                                          _rigidbody.velocity;
+                    movement = Quaternion.Euler(0, _playerCameraControl.cameraOrbit.x, 0) *
+                               new Vector3(0.0f, 0.0f, _movementY);
+                    break;
+                default:
+                    movement = new Vector3(_movementX, 0.0f, _movementY);
+                    break;
+            }
+
             // If direction delta >= 25 degrees, else normal force
             if (Mathf.Abs(Vector3.Angle(movement, _rigidbody.velocity)) > 25)
             { 

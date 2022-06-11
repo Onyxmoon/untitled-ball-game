@@ -1,10 +1,10 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
-using UnityEditor.Events;
 using UnityEngine;
 using UnityEngine.UI;
+#if UNITY_EDITOR
+using UnityEditor.Events;
+#endif
 
 public class HUDController : MonoBehaviour
 {
@@ -26,12 +26,18 @@ public class HUDController : MonoBehaviour
         _gameManager = GameManager.Instance;
         RegisterListenersOnGameManager();
     }
-    
+
     private void RegisterListenersOnGameManager()
     {
-        UnityEventTools.AddPersistentListener(_gameManager.onHealthDeltaChanged, OnHealthChanged);
-        UnityEventTools.AddPersistentListener(_gameManager.onEnergyDeltaChanged, OnEnergyChanged);
-        UnityEventTools.AddPersistentListener(_gameManager.onBitsDeltaChanged, OnBitsChanged);
+        #if UNITY_EDITOR
+            UnityEventTools.AddPersistentListener(_gameManager.onHealthDeltaChanged, OnHealthChanged);
+            UnityEventTools.AddPersistentListener(_gameManager.onEnergyDeltaChanged, OnEnergyChanged);
+            UnityEventTools.AddPersistentListener(_gameManager.onBitsDeltaChanged, OnBitsChanged);
+        #else
+            _gameManager.onHealthDeltaChanged.AddListener(OnHealthChanged);
+            _gameManager.onEnergyDeltaChanged.AddListener(OnEnergyChanged);
+            _gameManager.onBitsDeltaChanged.AddListener(OnBitsChanged);
+        #endif
     }
 
     private void LateUpdate()
@@ -47,21 +53,19 @@ public class HUDController : MonoBehaviour
             _energyBar.fillAmount = _currentEnergy;
         }
     }
-    
+
     public void OnHealthChanged(float healthInPercentile)
     {
         _health = healthInPercentile;
     }
-    
+
     public void OnEnergyChanged(float energyInPercentile)
     {
         _energy = energyInPercentile;
     }
-    
+
     public void OnBitsChanged(int currentBits)
     {
         _bitCounter.text = currentBits.ToString();
     }
-    
-    
 }

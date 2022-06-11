@@ -5190,8 +5190,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   center: {x: 5.3201118, y: 0, z: 42.75878}
-  size: {x: 4, y: 0.5, z: 4}
-  min: {x: 3.3201118, y: -0.25, z: 40.75878}
+  size: {x: 4, y: 0.5, z: 46.75878}
+  min: {x: 3.3201118, y: -0.25, z: -2}
   max: {x: 7.3201118, y: 0.25, z: 44.75878}
 --- !u!54 &290276900
 Rigidbody:
@@ -5350,8 +5350,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   center: {x: 0, y: 0, z: 34.75878}
-  size: {x: 4.000004, y: 0.5000001, z: 20.000008}
-  min: {x: -2.000002, y: -0.25000006, z: 24.758778}
+  size: {x: 4.000004, y: 0.5000001, z: 54.75879}
+  min: {x: -2.000002, y: -0.25000006, z: -10.000004}
   max: {x: 2.000002, y: 0.25000006, z: 44.758785}
 --- !u!54 &748641108
 Rigidbody:
@@ -5667,8 +5667,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   center: {x: 5.3201118, y: 0, z: 48.46303}
-  size: {x: 4, y: 0.5, z: 4}
-  min: {x: 3.3201118, y: -0.25, z: 46.46303}
+  size: {x: 4, y: 0.5, z: 52.46303}
+  min: {x: 3.3201118, y: -0.25, z: -2}
   max: {x: 7.3201118, y: 0.25, z: 50.46303}
 --- !u!54 &1164387831
 Rigidbody:
@@ -5917,6 +5917,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerCameraPrefab: {fileID: 5703949344302513374, guid: ee3dffbba767641139bdda61498a7c01,
     type: 3}
+  cameraMode: 0
   cameraOrbit: {x: 45, y: 45}
   cameraRadius: 7.5
   cameraZoomSpeed: 2
@@ -5938,6 +5939,7 @@ MonoBehaviour:
   colliderContactOffset: 0.25
   speedFactor: 5
   breakFactor: 0.25
+  dynamicCameraRotationSpeed: 1.7
   maxJumpingForce: 12
   maxJumpingTime: 0.2
 --- !u!114 &1286486061
@@ -6090,6 +6092,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: dea4923c-eae8-4bb6-bbf5-fc3a35b55efe
     m_ActionName: Player/RightMouseClicked[/Mouse/rightButton]
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1286486059}
+        m_TargetAssemblyTypeName: PlayerCameraControl, Assembly-CSharp
+        m_MethodName: OnSwitchCameraMode
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 7786c825-c1e9-4992-891a-657c03982389
+    m_ActionName: Player/CameraMode[/Keyboard/c]
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -6786,8 +6804,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   center: {x: 0, y: 0, z: 13.657513}
-  size: {x: 4.000004, y: 0.5000001, z: 20.000008}
-  min: {x: -2.000002, y: -0.25000006, z: 3.6575089}
+  size: {x: 4.000004, y: 0.5000001, z: 33.65752}
+  min: {x: -2.000002, y: -0.25000006, z: -10.000005}
   max: {x: 2.000002, y: 0.25000006, z: 23.657516}
 --- !u!54 &2035038625
 Rigidbody:

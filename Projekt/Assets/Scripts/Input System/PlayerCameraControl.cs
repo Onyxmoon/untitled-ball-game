@@ -1,6 +1,5 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
-using System.Numerics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Quaternion = UnityEngine.Quaternion;
@@ -14,16 +13,20 @@ public class PlayerCameraControl : MonoBehaviour
     // Instantiated player camera 
     private Camera playerCamera;
     
+    // Mode
+    public Mode cameraMode = Mode.Static;
+    
+    [Header("Static camera settings")]
     // Orbit
     public Vector2 cameraOrbit = new Vector2(45, 45);
     private bool _canOrbit = false;
     
+    [Header("Camera zoom")]
     // Radius
     public float cameraRadius = 7.5f;
     private float _cameraRadiusInitial;
     
     // Zoom
-    private Collider _playerCollider;
     private float _cameraZoomCurrent;
     private float _cameraZoomMax;
     public float cameraZoomSpeed = 2.0f;
@@ -41,14 +44,18 @@ public class PlayerCameraControl : MonoBehaviour
         playerCamera = Instantiate(playerCameraPrefab,
             transform.position,
             Quaternion.identity);
-        
-        // Get collider
-        _playerCollider = GetComponent<Collider>();
-        
+
         // Set current zoom to camera start radius
         _cameraRadiusInitial = cameraRadius;
         _cameraZoomCurrent = _cameraRadiusInitial;
         _cameraZoomMax = _cameraRadiusInitial + cameraZoomMaxMagnification;
+        
+        // Recover camera mode from player prefs
+        if (PlayerPrefs.HasKey("setting_cameraMode"))
+        {
+            cameraMode = Enum.Parse<Mode>(PlayerPrefs.GetString("setting_cameraMode"));
+        }
+        
     }
 
     [SuppressMessage("ReSharper", "Unity.InefficientPropertyAccess")]
@@ -129,5 +136,22 @@ public class PlayerCameraControl : MonoBehaviour
         {
             _canOrbit = false;
         }
+    }
+
+    public void OnSwitchCameraMode(InputAction.CallbackContext context)
+    {
+        if (context.started)
+        {
+            cameraMode = cameraMode.Next();
+            PlayerPrefs.SetString("setting_cameraMode", cameraMode.ToString());
+            PlayerPrefs.Save();
+        }
+    }
+    
+    public enum Mode
+    {
+        Static,
+        FixedCameraDirection,
+        DynamicCameraDirection
     }
 }

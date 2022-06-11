@@ -58,7 +58,6 @@ public class GameManager : MonoBehaviour
     {
         _sceneController = SceneController.Instance;
         _highscoreDatabase = Resources.Load<HighscoreDatabase>("HighscoreDatabase");
-        Debug.Log(_highscoreDatabase);
         _audioSource = GetComponent<AudioSource>();
         _audioSource.volume = 0.2f;
     }

@@ -1,5 +1,7 @@
 using System;
+#if UNITY_EDITOR
 using UnityEditor.Events;
+#endif
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -19,8 +21,13 @@ public class Player : MonoBehaviour
 
     private void RegisterListenersOnGameManager()
     {
+        #if UNITY_EDITOR
         UnityEventTools.AddPersistentListener(_gameManager.onLevelFailed, OnLevelFailed);
         UnityEventTools.AddPersistentListener(_gameManager.onLevelFinished, OnLevelFinished);
+        #else
+        _gameManager.onLevelFailed.AddListener(OnLevelFailed);
+        _gameManager.onLevelFinished.AddListener(OnLevelFinished);
+        #endif
     }
 
     private void OnCollisionEnter(Collision collision)
