@@ -1,9 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Shader
 {
+#if UNITY_EDITOR
     public class HologramShaderEditor : ShaderGUI
     {
         private List<MaterialProperty> propertiesList = new List<MaterialProperty>();
@@ -610,7 +613,7 @@ namespace Shader
                     }
                 }
             }
-            catch (System.Exception ex)
+            catch (Exception ex)
             {
                 base.OnGUI(materialEditor, properties);
                 throw ex;
@@ -741,7 +744,7 @@ namespace Shader
                     break;
                 case MaterialProperty.PropType.Texture:
                     materialEditor.TexturePropertySingleLine(new GUIContent(propName), property);
-                    if (!property.flags.HasFlag((System.Enum) MaterialProperty.PropFlags.NoScaleOffset))
+                    if (!property.flags.HasFlag((Enum) MaterialProperty.PropFlags.NoScaleOffset))
                         materialEditor.TextureScaleOffsetProperty(property);
                     break;
                 case MaterialProperty.PropType.Vector:
@@ -750,4 +753,5 @@ namespace Shader
             }
         }
     }
+#endif
 }

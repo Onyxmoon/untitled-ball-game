@@ -1,3 +1,4 @@
+using System;
 using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -48,6 +49,13 @@ public class PlayerCameraControl : MonoBehaviour
         _cameraRadiusInitial = cameraRadius;
         _cameraZoomCurrent = _cameraRadiusInitial;
         _cameraZoomMax = _cameraRadiusInitial + cameraZoomMaxMagnification;
+        
+        // Recover camera mode from player prefs
+        if (PlayerPrefs.HasKey("setting_cameraMode"))
+        {
+            cameraMode = Enum.Parse<Mode>(PlayerPrefs.GetString("setting_cameraMode"));
+        }
+        
     }
 
     [SuppressMessage("ReSharper", "Unity.InefficientPropertyAccess")]
@@ -127,6 +135,16 @@ public class PlayerCameraControl : MonoBehaviour
         else if (context.canceled)
         {
             _canOrbit = false;
+        }
+    }
+
+    public void OnSwitchCameraMode(InputAction.CallbackContext context)
+    {
+        if (context.started)
+        {
+            cameraMode = cameraMode.Next();
+            PlayerPrefs.SetString("setting_cameraMode", cameraMode.ToString());
+            PlayerPrefs.Save();
         }
     }
     

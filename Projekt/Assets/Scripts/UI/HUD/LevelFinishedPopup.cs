@@ -1,8 +1,10 @@
 using System;
 using TMPro;
-using UnityEditor.Events;
 using UnityEngine;
 using UnityEngine.UI;
+#if UNITY_EDITOR
+using UnityEditor.Events;
+#endif
 
 public class LevelFinishedPopup : MonoBehaviour
 {
@@ -19,7 +21,11 @@ public class LevelFinishedPopup : MonoBehaviour
     {
         // Register listeners in game manager
         _gameManager = GameManager.Instance;
-        UnityEventTools.AddPersistentListener(_gameManager.onLevelFinished, OnLevelFinished);
+        #if UNITY_EDITOR
+            UnityEventTools.AddPersistentListener(_gameManager.onLevelFinished, OnLevelFinished);
+        #else
+            _gameManager.onLevelFinished.AddListener(OnLevelFinished);    
+        #endif
 
         // Wire and setup ui
         buttonClose.onClick.AddListener(OnButtonClose);
