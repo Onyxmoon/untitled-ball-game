@@ -34,17 +34,13 @@ public class Player : MonoBehaviour
     {
         if (collision.collider.CompareTag("Finish"))
         {
-            GameManager.Instance.LevelFinish();
+            _gameManager.LevelFinish();
         }
-        
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Respawn"))
+        if (collision.collider.CompareTag("Respawn"))
         {
             _gameManager.HealthDeltaChanged(-1.0f);
         }
+        
     }
 
     public void OnLevelFailed(PlayerData playerData)
