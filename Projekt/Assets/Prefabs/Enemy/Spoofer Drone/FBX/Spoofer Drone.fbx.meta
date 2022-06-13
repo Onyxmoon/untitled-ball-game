@@ -3,7 +3,12 @@ guid: 46e148d28ac14534a81c26d2b66081a0
 ModelImporter:
   serializedVersion: 21202
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Spoofer Baked
+    second: {fileID: 2100000, guid: a0cdaa5e771111649892d4999e707c76, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
