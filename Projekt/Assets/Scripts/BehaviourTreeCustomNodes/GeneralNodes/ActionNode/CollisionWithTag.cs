@@ -7,6 +7,7 @@ public class CollisionWithTag : ActionNode
 
 {
     public string scanTag;
+    public CollisionMode collisionMode;
     private BehaviourCollisionController _behaviourCollisionController;
     
     protected override void OnExecute()
@@ -14,6 +15,7 @@ public class CollisionWithTag : ActionNode
         if (!_behaviourCollisionController)
         {
             _behaviourCollisionController = gameObject.GetComponent<BehaviourCollisionController>();
+            _behaviourCollisionController.SetCollisionMode(collisionMode);
         }
     }
 
@@ -25,8 +27,8 @@ public class CollisionWithTag : ActionNode
     // ReSharper disable Unity.PerformanceAnalysis
     protected override State OnUpdate()
     {
-        var currentCollision = _behaviourCollisionController.GetCurrentCollision();
-        if (currentCollision != null && currentCollision.gameObject.CompareTag(scanTag))
+        var currentCollidingObject = _behaviourCollisionController.GetCurrentCollidingObject();
+        if (currentCollidingObject != null && currentCollidingObject.CompareTag(scanTag))
         {
             return State.Succeeded;
         }

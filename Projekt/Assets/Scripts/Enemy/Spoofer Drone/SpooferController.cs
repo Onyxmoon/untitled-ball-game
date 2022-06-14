@@ -68,10 +68,8 @@ public class SpooferController : MonoBehaviour
         }
         else
         {
-            _rigidbody.AddForce(movement * speed);
+            _rigidbody.AddForce(movement * speed, ForceMode.Force);
         }
-
-        _rigidbody.AddForce(speed * movement, ForceMode.Force);
         speed = 0;
     }
     public void SetSpeed(float speedValue)

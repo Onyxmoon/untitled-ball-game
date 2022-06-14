@@ -65,7 +65,10 @@ public class SpooferHiveController : MonoBehaviour
     {
         foreach(GameObject projectile in _projectiles)
         {
-            projectile.SetActive(false);
+            if(projectile != null)
+            {
+                projectile.SetActive(false);
+            }
         }
     }
     public void SetMaxProjectiles(int count)
