@@ -6,6 +6,8 @@ public class RotateToGoal : ActionNode
 {
     [Range(0.0f, 360.0f)]
     public float maxRotationDelta = 1f;
+    [Range(0.0f, 1.0f)]
+    public float weight = 1f;
     public string scanTag;
     private GameObject target;
     private SpooferController _spooferController;
@@ -31,7 +33,8 @@ public class RotateToGoal : ActionNode
         Vector3 targetDirection = target.transform.position-_spooferController.gameObject.transform.position;
         Quaternion targetRotation = new Quaternion();
         targetRotation.SetFromToRotation(spooferDirection, targetDirection);
-        Quaternion trueRotation = Quaternion.RotateTowards(_spooferController.gameObject.transform.rotation, targetRotation*_spooferController.gameObject.transform.rotation, maxRotationDelta);
+        Quaternion diffRotation = Quaternion.RotateTowards(_spooferController.gameObject.transform.rotation, targetRotation*_spooferController.gameObject.transform.rotation, maxRotationDelta);
+        Quaternion trueRotation = Quaternion.Slerp(new Quaternion(), diffRotation, weight);
         _spooferController.SetRotation(trueRotation);
         return State.Succeeded;
     }
