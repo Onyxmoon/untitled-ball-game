@@ -1,0 +1,168 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-7562206495420511965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15708372bc288624383bd1dfd27c412a, type: 3}
+  m_Name: LoopNode
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 1
+  guid: b0f2b9e2e83be5f4f84c6ace89a31f87
+  viewPosition: {x: 13.99206, y: -1.776825}
+  gameObject: {fileID: 0}
+  description: 
+  child: {fileID: -1515445425207447067}
+--- !u!114 &-5417130211007071961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d82bb75ecc15f34487b6ae364562aec, type: 3}
+  m_Name: RootNode
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 1
+  guid: 335c732ccf15c724686720089f5e030a
+  viewPosition: {x: 0.00003886223, y: -252.3046}
+  gameObject: {fileID: 0}
+  description: 
+  child: {fileID: -7562206495420511965}
+--- !u!114 &-1780664464825535024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 243e0ab8273e4a843ac95a1034529874, type: 3}
+  m_Name: DisableNode
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 6624e421de749fa48b65fe6ad7b2fd87
+  viewPosition: {x: 708.9999, y: 369}
+  gameObject: {fileID: 0}
+  description: 
+--- !u!114 &-1515445425207447067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36e9386eb2b354440bf6e4805d624101, type: 3}
+  m_Name: SequenceNode
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: b5ab9a9cdf6c6f941a2151380769ce8a
+  viewPosition: {x: 145.75664, y: 216.00005}
+  gameObject: {fileID: 0}
+  description: 
+  children:
+  - {fileID: 2379979422213602795}
+  - {fileID: 5066595278914333531}
+  - {fileID: 6226440948382060293}
+  - {fileID: -1780664464825535024}
+  isFailingWhenChildFails: 1
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7665a1b5a2389fc46bdc598f19ab9921, type: 3}
+  m_Name: SpooferHive
+  m_EditorClassIdentifier: 
+  rootNode: {fileID: -5417130211007071961}
+  treeState: 0
+  nodes:
+  - {fileID: -5417130211007071961}
+  - {fileID: -7562206495420511965}
+  - {fileID: -1515445425207447067}
+  - {fileID: 2379979422213602795}
+  - {fileID: 6226440948382060293}
+  - {fileID: -1780664464825535024}
+  - {fileID: 5066595278914333531}
+  gameObject: {fileID: 0}
+--- !u!114 &2379979422213602795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c481c309fbef7747b15834a5826e80b, type: 3}
+  m_Name: PerimeterScanNode
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 93802d56c7b8dce49ae41e3fffb93e9e
+  viewPosition: {x: 32.99971, y: 369.40085}
+  gameObject: {fileID: 0}
+  description: 
+  perimeterRadius: 50
+  scanTag: Player
+--- !u!114 &5066595278914333531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffba73248800a5e43ad210596f139e34, type: 3}
+  m_Name: FireProjectile
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: a1d128c1f68e811489a72965f7b1f85d
+  viewPosition: {x: 289, y: 353.8}
+  gameObject: {fileID: 0}
+  description: 
+  projectile: {fileID: 5187516870819815901, guid: 26ab0f2d8eddd204b9795b76bb9fd02c,
+    type: 3}
+  projectileSpawnPosition: {x: 0, y: 0, z: 2}
+  maxProjectiles: 10
+  firingDelay: 0.2
+--- !u!114 &6226440948382060293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdd3deb9d5db44137b1697b69504ca6c, type: 3}
+  m_Name: CollisionWithTag
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 4cacea5c388bdc44594ce6a185d92348
+  viewPosition: {x: 492, y: 369}
+  gameObject: {fileID: 0}
+  description: 
+  scanTag: Respawn
+  collisionMode: 2
