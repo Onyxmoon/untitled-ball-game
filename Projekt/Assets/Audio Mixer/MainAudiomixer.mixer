@@ -53,7 +53,13 @@ AudioMixerController:
   m_SuspendThreshold: -80
   m_EnableSuspend: 1
   m_UpdateMode: 0
-  m_ExposedParameters: []
+  m_ExposedParameters:
+  - guid: 8d0e57673f2441d4fadb1c6c950bba4a
+    name: VolumeEffects
+  - guid: bb05dab7ddf06224797e42c79787d079
+    name: VolumeMaster
+  - guid: 3c80fdf490a28014cb452fd7b446889c
+    name: VolumeMusic
   m_AudioMixerGroupViews:
   - guids:
     - 6b9c62e0d78419943b8d6bc87887735f
@@ -108,7 +114,10 @@ AudioMixerSnapshotController:
   m_SnapshotID: 5e09e743ab43b5548b903864271d0cd2
   m_FloatValues:
     3c80fdf490a28014cb452fd7b446889c: -10.345207
-  m_TransitionOverrides: {}
+  m_TransitionOverrides:
+    3c80fdf490a28014cb452fd7b446889c: 1
+    8d0e57673f2441d4fadb1c6c950bba4a: 1
+    bb05dab7ddf06224797e42c79787d079: 1
 --- !u!244 &642033542155784781
 AudioMixerEffectController:
   m_ObjectHideFlags: 3

@@ -63,6 +63,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a82e7b2c3fee9fc4fb6583b8f558b464, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  audioMixer: {fileID: 24100000, guid: ee9f23aec2b044a4a8df8178ab7e8ba9, type: 2}
   soundAudioSource: {fileID: 4939342808966084864}
   audioClipButtonHoverSound: {fileID: 8300000, guid: 23c5033e778b94aa0b223272690d5844,
     type: 3}

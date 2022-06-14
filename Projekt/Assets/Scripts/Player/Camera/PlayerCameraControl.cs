@@ -51,9 +51,9 @@ public class PlayerCameraControl : MonoBehaviour
         _cameraZoomMax = _cameraRadiusInitial + cameraZoomMaxMagnification;
         
         // Recover camera mode from player prefs
-        if (PlayerPrefs.HasKey("setting_cameraMode"))
+        if (PlayerPrefs.HasKey("Settings_Game_CameraMode"))
         {
-            cameraMode = Enum.Parse<Mode>(PlayerPrefs.GetString("setting_cameraMode"));
+            cameraMode = Enum.Parse<Mode>(PlayerPrefs.GetString("Settings_Game_CameraMode"));
         }
         
     }
@@ -143,7 +143,7 @@ public class PlayerCameraControl : MonoBehaviour
         if (context.started)
         {
             cameraMode = cameraMode.Next();
-            PlayerPrefs.SetString("setting_cameraMode", cameraMode.ToString());
+            PlayerPrefs.SetString("Settings_Game_CameraMode", cameraMode.ToString());
             PlayerPrefs.Save();
         }
     }
