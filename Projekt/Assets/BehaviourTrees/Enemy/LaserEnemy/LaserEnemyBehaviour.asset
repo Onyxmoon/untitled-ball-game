@@ -121,6 +121,7 @@ MonoBehaviour:
   gameObject: {fileID: 0}
   description: 
   scanTag: Player
+  collisionMode: 0
 --- !u!114 &7265603500439158526
 MonoBehaviour:
   m_ObjectHideFlags: 0
