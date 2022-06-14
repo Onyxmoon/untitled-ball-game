@@ -224,7 +224,7 @@ public class ProcedualLevelGenerator : MonoBehaviour
         Deathzone.transform.position = new Vector3(this.transform.position.x, myTileSize.min.y - generationData.clearanceSize, this.transform.position.z);
         BoxCollider DeathzoneCollider = Deathzone.GetComponent<BoxCollider>();
         DeathzoneCollider.size = new Vector3(myTileSize.size.x*generationData.clearanceSize, 0.001f, myTileSize.size.z*generationData.clearanceSize);
-        
+        DeathzoneCollider.isTrigger = true;
     }
     void InstantiatePlayer()
     {
