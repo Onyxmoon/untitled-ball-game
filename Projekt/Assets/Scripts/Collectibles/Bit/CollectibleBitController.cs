@@ -27,7 +27,7 @@ public class CollectibleBitController : MonoBehaviour
     }
 
 
-    void Start()
+    private void Start()
     {
         // Random rotation
         angularVelocity = Random.insideUnitSphere;
@@ -39,7 +39,7 @@ public class CollectibleBitController : MonoBehaviour
         _material.SetFloat(MaterialPropertyCutOffHeight,
             Mathf.MoveTowards(_material.GetFloat(MaterialPropertyCutOffHeight),
                 Mathf.Lerp(-0.7f,
-                    0.75f,dissolveHeight), 0.01f));
+                    0.75f,dissolveHeight), 0.02f));
         
         _material.SetFloat(MaterialPropertyNoiseStrength,
             Mathf.MoveTowards(_material.GetFloat(MaterialPropertyNoiseStrength),
