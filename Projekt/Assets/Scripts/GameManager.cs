@@ -1,5 +1,5 @@
 using System;
-using System.Collections;
+using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -23,17 +23,20 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public UnityEvent<float> onHealthDeltaChanged = new UnityEvent<float>();
-    public UnityEvent<float> onEnergyDeltaChanged = new UnityEvent<float>();
-    public UnityEvent<int> onBitsDeltaChanged = new UnityEvent<int>();
-    public UnityEvent<PlayerData> onLevelFailed = new UnityEvent<PlayerData>();
-    public UnityEvent<PlayerData> onLevelFinished = new UnityEvent<PlayerData>();
+    public UnityEvent<float> onHealthDeltaChanged = new();
+    public UnityEvent<float> onEnergyDeltaChanged = new();
+    public UnityEvent<int> onBitsDeltaChanged = new();
+    public UnityEvent<PlayerData> onLevelFailed = new();
+    public UnityEvent<PlayerData> onLevelFinished = new();
+    public UnityEvent<float[]> onMusicSpectrumChanged = new();
 
     private PlayerData _playerData = new PlayerData();
     private MusicMode _musicMode = MusicMode.Background;
+    private AudioAnalyzer _analyzer;
     private SceneController _sceneController;
     private HighscoreDatabase _highscoreDatabase;
     private AudioSource _audioSource;
+    private Camera _camera;
 
     #region Control flow
 
@@ -59,6 +62,8 @@ public class GameManager : MonoBehaviour
         _sceneController = SceneController.Instance;
         _highscoreDatabase = Resources.Load<HighscoreDatabase>("HighscoreDatabase");
         _audioSource = GetComponent<AudioSource>();
+        _analyzer = GetComponent<AudioAnalyzer>();
+        _analyzer.onSpectrumChanged.AddListener(spectrum => onMusicSpectrumChanged.Invoke(spectrum));
         _audioSource.volume = 0.2f;
     }
 
@@ -120,6 +125,7 @@ public class GameManager : MonoBehaviour
     public void LevelFailed()
     {
         onLevelFailed.Invoke(_playerData);
+        Time.timeScale = 0;
     }
 
     public void LevelFinish()
@@ -127,16 +133,19 @@ public class GameManager : MonoBehaviour
         onLevelFinished.Invoke(_playerData);
         _highscoreDatabase.SaveHighscoreForLevel(_sceneController.GetSceneInformation().buildIndex, 
             TimeSpan.FromSeconds(Time.timeSinceLevelLoad));
+        Time.timeScale = 0;
     }
 
     public void ReturnToMenu()
     {
         _sceneController.LoadScene(0, LoadSceneMode.Single);
+        Time.timeScale = 1;
     }
 
     public void ReloadLevel()
     {
         _sceneController.ReloadScene();
+        Time.timeScale = 1;
     }
     
     public void NextLevel()
