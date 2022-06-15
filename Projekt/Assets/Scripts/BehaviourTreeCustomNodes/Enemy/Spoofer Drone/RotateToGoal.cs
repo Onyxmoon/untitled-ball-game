@@ -28,14 +28,8 @@ public class RotateToGoal : ActionNode
 
     protected override State OnUpdate()
     {
-        Quaternion spooferRotation = _spooferController.transform.rotation;
-        Vector3 spooferDirection = spooferRotation * Vector3.forward;
-        Vector3 targetDirection = target.transform.position-_spooferController.gameObject.transform.position;
-        Quaternion targetRotation = new Quaternion();
-        targetRotation.SetFromToRotation(spooferDirection, targetDirection);
-        Quaternion diffRotation = Quaternion.RotateTowards(_spooferController.gameObject.transform.rotation, targetRotation*_spooferController.gameObject.transform.rotation, maxRotationDelta);
-        Quaternion trueRotation = Quaternion.Slerp(new Quaternion(), diffRotation, weight);
-        _spooferController.SetRotation(trueRotation);
+        Quaternion trueRotation = RotateToTarget.RotateThisToTarget(gameObject.transform, target.transform.position, maxRotationDelta, weight);
+        _spooferController.SetPrimaryRotation(trueRotation);
         return State.Succeeded;
     }
 }

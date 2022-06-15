@@ -1,15 +1,25 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
+[RequireComponent(typeof(Rigidbody), typeof(Collider))]
 public class SpooferHiveController : MonoBehaviour
 {
     private Vector3 _projectileSpawnPosition;
     private List<GameObject> _projectiles;
     private GameObject _projectile;
+    private Vector3 _pathPredictionAverage;
+    private float _pathLength = 100f;
+    private Collider _collider;
     private int _maxProjectileCount;
     private float _firingDelay;
     private float _firingCooldowntime;
+    private UnityEvent<bool> _isPlayerInRange = new UnityEvent<bool>();
+    void Start()
+    {
+        _collider = gameObject.GetComponent<Collider>();
+    }
     void OnDisable()
     {
         DeactivateAllProjectiles();
@@ -17,6 +27,10 @@ public class SpooferHiveController : MonoBehaviour
     void Update()
     {
         _firingCooldowntime += Time.deltaTime;
+    }
+    void FixedUpdate()
+    {
+        CalculatePredictionPathAverage();
     }
     public void InstantiateProjectiles()
     {
@@ -53,15 +67,20 @@ public class SpooferHiveController : MonoBehaviour
     private void InstantiateProjectile()
     {
         _projectiles.Add(Instantiate(_projectile));
+        Collider projectileCollider = _projectiles[_projectiles.Count-1].GetComponent<Collider>();
+        SpooferController spooferController = _projectiles[_projectiles.Count-1].GetComponent<SpooferController>();
+        spooferController.SetHiveReference(gameObject);
+        spooferController.SetIsPlayerInRangeListener(_isPlayerInRange);
         _projectiles[_projectiles.Count-1].SetActive(false);
         MoveProjectileToStartPosition(_projectiles[_projectiles.Count-1]);
+        Physics.IgnoreCollision(_collider, projectileCollider);
     }
     private void MoveProjectileToStartPosition(GameObject projectile)
     {
         projectile.transform.position = transform.position + transform.rotation*_projectileSpawnPosition;
         projectile.transform.rotation = transform.rotation;
     }
-    private void DeactivateAllProjectiles()
+    public void DeactivateAllProjectiles()
     {
         foreach(GameObject projectile in _projectiles)
         {
@@ -70,6 +89,38 @@ public class SpooferHiveController : MonoBehaviour
                 projectile.SetActive(false);
             }
         }
+    }
+    private void CalculatePredictionPathAverage()
+    {
+        _pathPredictionAverage = Vector3.zero;
+        List<Vector3> allPathPredictions = new List<Vector3>();
+        if(_projectiles != null)
+        {
+            foreach(GameObject projectile in _projectiles)
+            {
+                if(projectile != null)
+                {
+                    allPathPredictions.Add(projectile.transform.rotation * (_pathLength * Vector3.forward) + projectile.transform.position);
+                }
+            }
+            foreach(Vector3 path in allPathPredictions)
+            {
+                _pathPredictionAverage +=  path/allPathPredictions.Count;
+            }
+        }
+    }
+    public Vector3 GetPredictionPathAverage()
+    {
+        //Debug.Log(_pathPredictionAverage);
+        return _pathPredictionAverage;
+    }
+    public void SetPredictionPathLength(float length)
+    {
+        _pathLength = length;
+    }
+    public void SetIsPlayerInRange(bool isInRange)
+    {
+        _isPlayerInRange.Invoke(isInRange);
     }
     public void SetMaxProjectiles(int count)
     {

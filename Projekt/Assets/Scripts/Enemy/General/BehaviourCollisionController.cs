@@ -77,8 +77,12 @@ public class BehaviourCollisionController : MonoBehaviour
     {
         if (_collision != null)
         {
-            _collision.rigidbody
-                .AddForce(-_collision.GetContact(0).normal * localRepelForce, ForceMode.Impulse);
+            bool correctCollision = _collision.rigidbody != null && _collision.contactCount > 0;
+            if(correctCollision)
+            {
+                _collision.rigidbody
+                    .AddForce(-_collision.GetContact(0).normal * localRepelForce, ForceMode.Impulse);
+            }
             _collision = null;
             _collidingObject = null;
         }
