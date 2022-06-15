@@ -74,12 +74,12 @@ MonoBehaviour:
     IsEntry: 1
     Direction: 0
   - Position: {x: 10.000002, y: 0, z: 8}
-    GroupID: 1
+    GroupID: 0
     IsExit: 1
     IsEntry: 1
     Direction: 1
   - Position: {x: -8, y: 0, z: -10}
-    GroupID: 2
+    GroupID: 1
     IsExit: 1
     IsEntry: 1
     Direction: 2
@@ -95,6 +95,11 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 9165849065363071141}
     m_Modifications:
+    - target: {fileID: 1533214281961882694, guid: 55676881df2ca524aa4daa251fa6c61a,
+        type: 3}
+      propertyPath: nodeGroup.Array.data[3].GroupID
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7421158655437308857, guid: 55676881df2ca524aa4daa251fa6c61a,
         type: 3}
       propertyPath: m_RootOrder
