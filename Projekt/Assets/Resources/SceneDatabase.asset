@@ -39,5 +39,13 @@ MonoBehaviour:
     battleMusic: []
   - sceneBuildIndex: 6
     backgroundMusic:
+    - {fileID: 8300000, guid: 86456ff3a7c05dc4ca10015043e6013b, type: 3}
+    battleMusic: []
+  - sceneBuildIndex: 7
+    backgroundMusic:
+    - {fileID: 8300000, guid: dc065de0bbe1f8049a5b06298206987e, type: 3}
+    battleMusic: []
+  - sceneBuildIndex: 8
+    backgroundMusic:
     - {fileID: 8300000, guid: adc8fa2e526971f4fa343f781beac082, type: 3}
     battleMusic: []
