@@ -59,7 +59,7 @@ public class LevelFailedPopup : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        _canvasGroup.alpha = Mathf.MoveTowards( _canvasGroup.alpha, desiredAlpha, 2.0f * Time.deltaTime);
+        _canvasGroup.alpha = Mathf.MoveTowards( _canvasGroup.alpha, desiredAlpha, 2.0f * Time.unscaledDeltaTime);
     }
 
     #region UI methods
@@ -73,6 +73,7 @@ public class LevelFailedPopup : MonoBehaviour
         var t = TimeSpan.FromSeconds(Time.timeSinceLevelLoad);
         var timeHuman = $"{t.Hours:D2}h:{t.Minutes:D2}m:{t.Seconds:D2}s:{t.Milliseconds:D3}ms";
         textTime.text = timeHuman;
+        Time.timeScale = 0;
     }
     
     private void HidePopup()

@@ -125,6 +125,7 @@ public class GameManager : MonoBehaviour
     public void LevelFailed()
     {
         onLevelFailed.Invoke(_playerData);
+        Time.timeScale = 0;
     }
 
     public void LevelFinish()
@@ -132,16 +133,19 @@ public class GameManager : MonoBehaviour
         onLevelFinished.Invoke(_playerData);
         _highscoreDatabase.SaveHighscoreForLevel(_sceneController.GetSceneInformation().buildIndex, 
             TimeSpan.FromSeconds(Time.timeSinceLevelLoad));
+        Time.timeScale = 0;
     }
 
     public void ReturnToMenu()
     {
         _sceneController.LoadScene(0, LoadSceneMode.Single);
+        Time.timeScale = 1;
     }
 
     public void ReloadLevel()
     {
         _sceneController.ReloadScene();
+        Time.timeScale = 1;
     }
     
     public void NextLevel()
