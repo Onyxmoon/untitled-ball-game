@@ -15,7 +15,7 @@ MonoBehaviour:
   state: 0
   executed: 0
   guid: 3d3c41123e5814f48b5c12d4f59d5fb3
-  viewPosition: {x: 287, y: 490.99997}
+  viewPosition: {x: -519.00006, y: 692.9998}
   gameObject: {fileID: 0}
   description: 
   maxRotationDelta: 60
@@ -36,10 +36,30 @@ MonoBehaviour:
   state: 0
   executed: 0
   guid: 411da0b97bce9da4494ae8c179962288
-  viewPosition: {x: 517.99994, y: 490.99988}
+  viewPosition: {x: -291.91833, y: 692.9999}
   gameObject: {fileID: 0}
   description: 
-  speedForce: 5
+  speedForce: 6
+--- !u!114 &-7097235011192972523
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6938db637dee84e5682d75cf773449c4, type: 3}
+  m_Name: SpooferRotateToAverageSwarm
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: a9808d07c1c77410db794d7263ada17a
+  viewPosition: {x: 240.64503, y: 397.5}
+  gameObject: {fileID: 0}
+  description: 
+  maxRotationDelta: 1
+  weight: 1
 --- !u!114 &-6505138770447116248
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55,10 +75,31 @@ MonoBehaviour:
   state: 0
   executed: 0
   guid: 21df61ca10dec864ca3dcba06c60ed64
-  viewPosition: {x: -0.0000023841858, y: 120.70471}
+  viewPosition: {x: 0, y: -137.5}
   gameObject: {fileID: 0}
   description: 
   child: {fileID: 5487368760634439930}
+--- !u!114 &-5286267728992398566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2eeac947389ed8408531084ce16fd51, type: 3}
+  m_Name: FallbackNode
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 7956e1d4d75af47a88d24299258d3887
+  viewPosition: {x: -2.5, y: 397.5}
+  gameObject: {fileID: 0}
+  description: 
+  children:
+  - {fileID: 5353066408995721463}
+  - {fileID: 2120805298114770842}
 --- !u!114 &-4305181126422486493
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -74,7 +115,7 @@ MonoBehaviour:
   state: 0
   executed: 0
   guid: c7fadee173fa4a643afcadcfa866ca12
-  viewPosition: {x: 0, y: 0}
+  viewPosition: {x: 0, y: -283.36005}
   gameObject: {fileID: 0}
   description: 
   child: {fileID: -6505138770447116248}
@@ -93,7 +134,7 @@ MonoBehaviour:
   state: 0
   executed: 0
   guid: 9da2da10c8cde7e4a819fd1e4f67e3b6
-  viewPosition: {x: 773, y: 467}
+  viewPosition: {x: 773, y: 397.5}
   gameObject: {fileID: 0}
   description: 
   children:
@@ -117,15 +158,33 @@ MonoBehaviour:
   state: 0
   executed: 0
   guid: e3ab64f7d4009c34184822fc7e3b5251
-  viewPosition: {x: 255.00003, y: 373.40927}
+  viewPosition: {x: -0.0000047683716, y: 196}
   gameObject: {fileID: 0}
   description: 
   children:
   - {fileID: 4479645440700441339}
-  - {fileID: -8652570058903520140}
-  - {fileID: -8194174055831754522}
+  - {fileID: -5286267728992398566}
+  - {fileID: -7097235011192972523}
   - {fileID: -3781274251414252326}
   isFailingWhenChildFails: 1
+--- !u!114 &-488710696004604172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18b26ada2739f43309622e762c01aad8, type: 3}
+  m_Name: DroneIsPlayerInHiveRange
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 0da60824fd75b456d8d67588d76c27e5
+  viewPosition: {x: -749.6019, y: 692.9999}
+  gameObject: {fileID: 0}
+  description: 
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -154,7 +213,35 @@ MonoBehaviour:
   - {fileID: 5487368760634439930}
   - {fileID: 6933213849332220801}
   - {fileID: 4327215512237761778}
+  - {fileID: -5286267728992398566}
+  - {fileID: 5353066408995721463}
+  - {fileID: -488710696004604172}
+  - {fileID: 26047245587356917}
+  - {fileID: 2959159706077206462}
+  - {fileID: 2120805298114770842}
+  - {fileID: 7534756643809613032}
+  - {fileID: -7097235011192972523}
   gameObject: {fileID: 0}
+--- !u!114 &26047245587356917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0b7c3ccf8f514044bd86c25937e79d7, type: 3}
+  m_Name: SpooferRotateToHive
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 9038f40c3bde94cc2b7395ed8e48cb8d
+  viewPosition: {x: 161.70976, y: 693}
+  gameObject: {fileID: 0}
+  description: 
+  maxRotationDelta: 30
+  weight: 0.5
 --- !u!114 &785705394711108724
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -170,7 +257,7 @@ MonoBehaviour:
   state: 0
   executed: 0
   guid: 6effcb3c99a222a4494fc8f26afbf89c
-  viewPosition: {x: 603, y: 603}
+  viewPosition: {x: 975, y: 603}
   gameObject: {fileID: 0}
   description: 
   healthDelta: -0.01
@@ -189,9 +276,52 @@ MonoBehaviour:
   state: 0
   executed: 0
   guid: ba9aedbebb25d8345af4c8de2482a219
-  viewPosition: {x: 1006.50024, y: 603}
+  viewPosition: {x: 1396.5, y: 603}
   gameObject: {fileID: 0}
   description: 
+--- !u!114 &2120805298114770842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36e9386eb2b354440bf6e4805d624101, type: 3}
+  m_Name: SequenceNode
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 59b86bab9bba04f12bc06ee877419f6a
+  viewPosition: {x: 201.99998, y: 532.5}
+  gameObject: {fileID: 0}
+  description: 
+  children:
+  - {fileID: 26047245587356917}
+  - {fileID: 2959159706077206462}
+  - {fileID: 7534756643809613032}
+  isFailingWhenChildFails: 1
+--- !u!114 &2959159706077206462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c4a2ad38c238b84e8272b4211bdc03c, type: 3}
+  m_Name: AvoidTriggerCollsion
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 936490f5731de4b63b1cbd840a92446b
+  viewPosition: {x: 371.75156, y: 693}
+  gameObject: {fileID: 0}
+  description: 
+  repelForce: 5
+  ExceptionTag: Player
 --- !u!114 &4327215512237761778
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207,7 +337,7 @@ MonoBehaviour:
   state: 0
   executed: 0
   guid: 942510f806643024d829328b8275bce4
-  viewPosition: {x: 401, y: 603}
+  viewPosition: {x: 773, y: 603}
   gameObject: {fileID: 0}
   description: 
   scanTag: Player
@@ -227,11 +357,34 @@ MonoBehaviour:
   state: 0
   executed: 0
   guid: 72b3bef1363adb949bbbb86298e7f7c2
-  viewPosition: {x: 84.99997, y: 491.23898}
+  viewPosition: {x: -267, y: 397.5}
   gameObject: {fileID: 0}
   description: 
   repelForce: 1.5
   ExceptionTag: Player
+--- !u!114 &5353066408995721463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36e9386eb2b354440bf6e4805d624101, type: 3}
+  m_Name: SequenceNode
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 46f29bc7082e1419eb9d6fec584bd0ba
+  viewPosition: {x: -519.11224, y: 532.5}
+  gameObject: {fileID: 0}
+  description: 
+  children:
+  - {fileID: -488710696004604172}
+  - {fileID: -8652570058903520140}
+  - {fileID: -8194174055831754522}
+  isFailingWhenChildFails: 1
 --- !u!114 &5487368760634439930
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -247,7 +400,7 @@ MonoBehaviour:
   state: 0
   executed: 0
   guid: 8b50b77b2f4b08b438b33d378eb99bca
-  viewPosition: {x: -0.0000019073486, y: 247.63649}
+  viewPosition: {x: 0, y: 3.5}
   gameObject: {fileID: 0}
   description: 
   children:
@@ -267,10 +420,10 @@ MonoBehaviour:
   state: 0
   executed: 0
   guid: 07bff34e1365e3845803b859e620c023
-  viewPosition: {x: 810, y: 603.00006}
+  viewPosition: {x: 1180, y: 603}
   gameObject: {fileID: 0}
   description: 
-  repelForce: 1
+  repelForce: 0.5
 --- !u!114 &6933213849332220801
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -290,3 +443,22 @@ MonoBehaviour:
   gameObject: {fileID: 0}
   description: 
   message: Drone Death
+--- !u!114 &7534756643809613032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39be9bd4a08c444d095d5a8fa9af72ae, type: 3}
+  m_Name: MoveForward
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 3ea65f1c2eff749f183f3bd42a3fa396
+  viewPosition: {x: 562.11365, y: 692.9999}
+  gameObject: {fileID: 0}
+  description: 
+  speedForce: 7.5
