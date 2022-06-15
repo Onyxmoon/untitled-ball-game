@@ -2,7 +2,7 @@ using System.Collections;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-[ExecuteAlways, RequireComponent(typeof(Collider)), RequireComponent(typeof(TileSize)), RequireComponent(typeof(NodeContainer))]
+[ExecuteAlways, RequireComponent(typeof(TileSize)), RequireComponent(typeof(NodeContainer))]
 public class ProcedualLevelGenerator : MonoBehaviour
 {
     public bool KillSwitch;

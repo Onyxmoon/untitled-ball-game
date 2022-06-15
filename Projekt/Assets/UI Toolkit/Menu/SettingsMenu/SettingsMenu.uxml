@@ -37,7 +37,7 @@
                                 <ui:Slider picking-mode="Ignore" label="General vol." value="-20" high-value="0" name="S_Sound_General" low-value="-40" style="flex-shrink: 0; flex-grow: 1;" />
                             </ui:VisualElement>
                             <ui:VisualElement name="Row_5" class="row" style="padding-left: 153px;">
-                                <ui:Slider picking-mode="Ignore" label="Music" value="-20" high-value="0" name="S_Sound_Music" low-value="-40" style="flex-grow: 1; justify-content: space-around;" />
+                                <ui:Slider picking-mode="Ignore" label="Music" value="-20" high-value="0" name="S_Sound_Music" low-value="-80" style="flex-grow: 1; justify-content: space-around;" />
                                 <ui:VisualElement style="flex-grow: 0; flex-basis: 50px; flex-shrink: 1;" />
                                 <ui:Slider picking-mode="Ignore" label="Effects" value="-20" high-value="0" name="S_Sound_Effects" low-value="-40" style="flex-grow: 1; justify-content: space-around;" />
                             </ui:VisualElement>

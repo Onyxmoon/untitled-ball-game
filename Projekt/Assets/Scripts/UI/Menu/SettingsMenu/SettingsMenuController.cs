@@ -176,7 +176,7 @@ public class SettingsMenuController : MonoBehaviour
     
     private float GetCurrentAudioVolumeGeneral()
     {
-        audioMixer.GetFloat("VolumeGeneral", out var volume);
+        audioMixer.GetFloat("VolumeMaster", out var volume);
         return volume;
     }
 

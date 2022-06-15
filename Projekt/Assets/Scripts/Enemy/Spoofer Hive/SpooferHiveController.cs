@@ -82,11 +82,14 @@ public class SpooferHiveController : MonoBehaviour
     }
     public void DeactivateAllProjectiles()
     {
-        foreach(GameObject projectile in _projectiles)
+        if(_projectiles != null)
         {
-            if(projectile != null)
+            foreach(GameObject projectile in _projectiles)
             {
-                projectile.SetActive(false);
+                if(projectile != null)
+                {
+                    projectile.SetActive(false);
+                }
             }
         }
     }

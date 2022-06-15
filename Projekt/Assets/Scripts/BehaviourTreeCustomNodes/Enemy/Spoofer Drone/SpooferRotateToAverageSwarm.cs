@@ -29,7 +29,6 @@ public class SpooferRotateToAverageSwarm : ActionNode
     {
         Quaternion trueRotation = RotateToTarget.RotateThisToTarget(gameObject.transform, _hiveController.GetPredictionPathAverage(), maxRotationDelta, weight);
         _spooferController.SetSecondaryRotation(trueRotation);
-        Debug.Log(trueRotation);
         return State.Succeeded;
     }
 }

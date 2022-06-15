@@ -116,8 +116,8 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!64 &6186481797597871838
-MeshCollider:
+--- !u!65 &2325879535004763129
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -126,10 +126,9 @@ MeshCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 861877300353208199, guid: 46e148d28ac14534a81c26d2b66081a0, type: 3}
+  serializedVersion: 2
+  m_Size: {x: 1.2328618, y: 1.2584952, z: 2.8536572}
+  m_Center: {x: 0.06476427, y: 0.12924723, z: 0.7134143}
 --- !u!135 &8851835020985901207
 SphereCollider:
   m_ObjectHideFlags: 0
