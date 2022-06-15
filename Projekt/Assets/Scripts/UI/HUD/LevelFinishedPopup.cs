@@ -59,7 +59,7 @@ public class LevelFinishedPopup : MonoBehaviour
     void Update()
     {
         _canvasGroup.alpha = Mathf.MoveTowards( _canvasGroup.alpha, desiredAlpha, 
-            2.0f * Time.deltaTime);
+            2.0f * Time.unscaledDeltaTime);
     }
 
     #region UI methods
