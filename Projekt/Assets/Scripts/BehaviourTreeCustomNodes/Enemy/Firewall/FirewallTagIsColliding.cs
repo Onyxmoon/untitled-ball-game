@@ -25,7 +25,7 @@ public class FirewallTagIsColliding : ActionNode
     protected override State OnUpdate()
     {
         var currentCollision = _firewallController.GetCurrentCollision();
-        if (currentCollision != null && currentCollision.gameObject.CompareTag("Player"))
+        if (currentCollision != null && currentCollision.collider.CompareTag(scanTag))
         {
             return State.Succeeded;
         }

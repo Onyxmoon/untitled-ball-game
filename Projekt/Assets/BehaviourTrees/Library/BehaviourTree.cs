@@ -1,7 +1,17 @@
+/*
+ * Inspiration from:
+ * Petter Ögren – What is a Behavior Tree and How do they work? (https://www.youtube.com/watch?v=DCZJUvTQV5Q&ab_channel=Petter%C3%96gren)
+ * GameDevChef – AI in Unity Turorial. Behavior Trees. (https://www.youtube.com/watch?v=F-3nxJ2ANXg&ab_channel=GameDevChef)
+ * Mina Pêcheux – Create an AI with behaviour trees(https://www.youtube.com/watch?v=aR6wt5BlE-E&t=596s&ab_channel=MinaP%C3%AAcheux)
+ * opsive – Behavior Tree Basics: What is a Behavior Tree? (https://www.youtube.com/watch?v=PuLuwzgYB4g&ab_channel=opsive)
+ */
+
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 
 [CreateAssetMenu]
 public class BehaviourTree : ScriptableObject
@@ -21,6 +31,7 @@ public class BehaviourTree : ScriptableObject
         return treeState;
     }
 
+    #if UNITY_EDITOR
     public Node CreateNode(System.Type type)
     {
         var node = CreateInstance(type) as Node;
@@ -40,7 +51,9 @@ public class BehaviourTree : ScriptableObject
         AssetDatabase.SaveAssets();
         return node!;
     }
-
+    #endif
+    
+    #if UNITY_EDITOR
     public void DeleteNode(Node node)
     {
         Undo.RecordObject(this, "Behaviour Tree – Deleted node");
@@ -49,10 +62,13 @@ public class BehaviourTree : ScriptableObject
         Undo.DestroyObjectImmediate(node);
         AssetDatabase.SaveAssets();
     }
+    #endif
 
     public void AddChild(Node parent, Node child)
     {
-        Undo.RecordObject(parent, "Behaviour Tree – Added child");
+        #if UNITY_EDITOR
+            Undo.RecordObject(parent, "Behaviour Tree – Added child");
+        #endif
         switch (parent)
         {
             case RootNode parentRootNode:
@@ -64,12 +80,17 @@ public class BehaviourTree : ScriptableObject
             default:
                 throw new ArgumentOutOfRangeException(nameof(parent));
         }
-        EditorUtility.SetDirty(parent);
+        #if UNITY_EDITOR
+            EditorUtility.SetDirty(parent);
+        #endif
     }
     
     public void RemoveChild(Node parent, Node child)
     {
-        Undo.RecordObject(parent, "Behaviour Tree – Removed child");
+        #if UNITY_EDITOR
+            Undo.RecordObject(parent, "Behaviour Tree – Removed child");
+        #endif
+        
         switch (parent)
         {
             case RootNode parentRootNode:
@@ -81,7 +102,9 @@ public class BehaviourTree : ScriptableObject
             default:
                 throw new ArgumentOutOfRangeException(nameof(parent));
         }
-        EditorUtility.SetDirty(parent);
+        #if UNITY_EDITOR
+                EditorUtility.SetDirty(parent);
+        #endif
     }
     
     public List<Node> GetChildren(Node parent)

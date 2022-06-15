@@ -15,7 +15,7 @@ MonoBehaviour:
   sceneDatas:
   - sceneBuildIndex: 0
     backgroundMusic:
-    - {fileID: 8300000, guid: adc8fa2e526971f4fa343f781beac082, type: 3}
+    - {fileID: 8300000, guid: b426a7ca39528d344b657361a4b02a78, type: 3}
     battleMusic: []
   - sceneBuildIndex: 1
     backgroundMusic:
@@ -23,21 +23,29 @@ MonoBehaviour:
     battleMusic: []
   - sceneBuildIndex: 2
     backgroundMusic:
-    - {fileID: 8300000, guid: bdd454eb280bc6341b3688ceeabbf2b9, type: 3}
+    - {fileID: 8300000, guid: 54a117dac39a441488dde056f44b3a90, type: 3}
     battleMusic: []
   - sceneBuildIndex: 3
     backgroundMusic:
-    - {fileID: 8300000, guid: bdd454eb280bc6341b3688ceeabbf2b9, type: 3}
+    - {fileID: 8300000, guid: 86456ff3a7c05dc4ca10015043e6013b, type: 3}
     battleMusic: []
   - sceneBuildIndex: 4
     backgroundMusic:
-    - {fileID: 8300000, guid: bdd454eb280bc6341b3688ceeabbf2b9, type: 3}
+    - {fileID: 8300000, guid: dc065de0bbe1f8049a5b06298206987e, type: 3}
     battleMusic: []
   - sceneBuildIndex: 5
     backgroundMusic:
-    - {fileID: 8300000, guid: bdd454eb280bc6341b3688ceeabbf2b9, type: 3}
+    - {fileID: 8300000, guid: e2f94e5a6a4ecba418265d095a8550e7, type: 3}
     battleMusic: []
   - sceneBuildIndex: 6
+    backgroundMusic:
+    - {fileID: 8300000, guid: 86456ff3a7c05dc4ca10015043e6013b, type: 3}
+    battleMusic: []
+  - sceneBuildIndex: 7
+    backgroundMusic:
+    - {fileID: 8300000, guid: dc065de0bbe1f8049a5b06298206987e, type: 3}
+    battleMusic: []
+  - sceneBuildIndex: 8
     backgroundMusic:
     - {fileID: 8300000, guid: adc8fa2e526971f4fa343f781beac082, type: 3}
     battleMusic: []

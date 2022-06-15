@@ -1,0 +1,35 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class SpooferRotateToHive : ActionNode
+{
+    [Range(0.0f, 360.0f)]
+    public float maxRotationDelta = 1f;
+    [Range(0.0f, 1.0f)]
+    public float weight = 1f;
+    private GameObject hive;
+    private SpooferController _spooferController;
+    
+    protected override void OnExecute()
+    {
+        if (!_spooferController)
+        {
+            _spooferController = gameObject.GetComponent<SpooferController>();
+        }
+        hive = _spooferController.GetHiveReference();
+    }
+
+    protected override void OnStop()
+    {
+
+    }
+
+    protected override State OnUpdate()
+    {
+        Quaternion trueRotation = RotateToTarget.RotateThisToTarget(gameObject.transform, hive.transform.position, maxRotationDelta, weight);
+        _spooferController.SetPrimaryRotation(trueRotation);
+        return State.Succeeded;
+    }
+}
+

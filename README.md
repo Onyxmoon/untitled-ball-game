@@ -2,14 +2,14 @@
 <p>
     <img alt="Module: Spieleprogrammierung" src="https://img.shields.io/badge/Module-Spieleprogrammierung-blueviolet?style=for-the-badge" />
     <img alt="Lecturer: Prof. Dr.-Ing. Knut Hartmann" src="https://img.shields.io/badge/Lecturer-Prof. Dr.--Ing. Knut Hartmann-blue?style=for-the-badge&link=http://gitlab.inf.fh-flensburg.de/hartmannk" /><br/>
-    <img alt="Made with Unity" src="https://img.shields.io/badge/Made%20with-Unity 2020.3 LTS-darkblue?style=for-the-badge&link=https://processing.org/" target="_blank" />
+    <img alt="Made with Unity" src="https://img.shields.io/badge/Made%20with-Unity 2021.3.2f1 LTS-darkblue?style=for-the-badge&link=https://unity3d.com/" target="_blank" />
     <img alt="Lactose Free" src="https://img.shields.io/badge/Lactose-Free-008080?style=for-the-badge"/>
 </p>
 
 
 > This repository contains the data of the laboratory tasks/assignment to be processed in the game development module of Prof. Dr.-Ing. Knut Hartmann and Thorben Haase.
 
-Current version: **MS3.0.0**
+Current version: **MS4.0.0**
 
 
 ## Contact

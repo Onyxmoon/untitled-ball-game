@@ -1,8 +1,10 @@
 using System;
 using TMPro;
-using UnityEditor.Events;
 using UnityEngine;
 using UnityEngine.UI;
+#if UNITY_EDITOR
+using UnityEditor.Events;
+#endif
 
 public class LevelFailedPopup : MonoBehaviour
 {
@@ -20,7 +22,11 @@ public class LevelFailedPopup : MonoBehaviour
     {
         // Register listeners in game manager
         _gameManager = GameManager.Instance;
-        UnityEventTools.AddPersistentListener(_gameManager.onLevelFailed, OnLevelFailed);
+        #if UNITY_EDITOR
+            UnityEventTools.AddPersistentListener(_gameManager.onLevelFailed, OnLevelFailed);
+        #else 
+            _gameManager.onLevelFailed.AddListener(OnLevelFailed);
+        #endif
         
         // Wire and setup ui
         buttonClose.onClick.AddListener(OnButtonClose);
@@ -53,7 +59,7 @@ public class LevelFailedPopup : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        _canvasGroup.alpha = Mathf.MoveTowards( _canvasGroup.alpha, desiredAlpha, 2.0f * Time.deltaTime);
+        _canvasGroup.alpha = Mathf.MoveTowards( _canvasGroup.alpha, desiredAlpha, 2.0f * Time.unscaledDeltaTime);
     }
 
     #region UI methods
@@ -67,6 +73,7 @@ public class LevelFailedPopup : MonoBehaviour
         var t = TimeSpan.FromSeconds(Time.timeSinceLevelLoad);
         var timeHuman = $"{t.Hours:D2}h:{t.Minutes:D2}m:{t.Seconds:D2}s:{t.Milliseconds:D3}ms";
         textTime.text = timeHuman;
+        Time.timeScale = 0;
     }
     
     private void HidePopup()

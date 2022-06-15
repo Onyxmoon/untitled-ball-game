@@ -27,27 +27,27 @@ public class CollectibleBitController : MonoBehaviour
     }
 
 
-    void Start()
+    private void Start()
     {
         // Random rotation
         angularVelocity = Random.insideUnitSphere;
         GetComponent<Rigidbody>().angularVelocity = angularVelocity;
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
         _material.SetFloat(MaterialPropertyCutOffHeight,
             Mathf.MoveTowards(_material.GetFloat(MaterialPropertyCutOffHeight),
                 Mathf.Lerp(-0.7f,
-                    0.75f,dissolveHeight), 0.004f));
+                    0.75f,dissolveHeight), 0.02f));
         
         _material.SetFloat(MaterialPropertyNoiseStrength,
             Mathf.MoveTowards(_material.GetFloat(MaterialPropertyNoiseStrength),
-                _noiseStrength, 0.0004f));
+                _noiseStrength, 0.01f));
 
         if (Math.Abs(_material.GetFloat(MaterialPropertyNoiseStrength) - _noiseStrength) < 0.001f)
         {
-            _noiseStrength = Random.Range(0.27f, 0.5f);
+            _noiseStrength = Random.Range(0.27f, 0.6f);
         }
     }
 

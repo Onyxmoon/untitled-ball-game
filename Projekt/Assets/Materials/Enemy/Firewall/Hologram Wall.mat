@@ -10,8 +10,7 @@ Material:
   m_Name: Hologram Wall
   m_Shader: {fileID: 4800000, guid: e99f8b80b1693284587af0c131f61f3d, type: 3}
   m_ValidKeywords:
-  - _COLORGLITCHFEATURE_ON
-  - _GRAINFEATURE_ON
+  - _FRESNELFEATURE_ON
   - _LINE1FEATURE_ON
   - _LINE2FEATURE_ON
   - _LINEBOTHFEATURE_ON
@@ -61,17 +60,17 @@ Material:
     - _AlphaMaskAffect: 0.5
     - _AlphaMaskFeature: 0
     - _ColorGlitchAffect: 0.196
-    - _ColorGlitchFeature: 1
+    - _ColorGlitchFeature: 0
     - _CullMode: 0
     - _DissolveFeature: 0
     - _DissolveHide: -1
     - _FresnelAlphaPower: 2
     - _FresnelAlphaScale: 1
-    - _FresnelFeature: 0
-    - _FresnelPower: 2
-    - _FresnelScale: 1
+    - _FresnelFeature: 1
+    - _FresnelPower: 0.75
+    - _FresnelScale: -0.65
     - _GrainAffect: 1
-    - _GrainFeature: 1
+    - _GrainFeature: 0
     - _Line1Alpha: 0.05
     - _Line1Feature: 1
     - _Line1Frequency: 50
