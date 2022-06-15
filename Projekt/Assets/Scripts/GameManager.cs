@@ -138,18 +138,19 @@ public class GameManager : MonoBehaviour
 
     public void ReturnToMenu()
     {
-        _sceneController.LoadScene(0, LoadSceneMode.Single);
         Time.timeScale = 1;
+        _sceneController.LoadScene(0, LoadSceneMode.Single);
     }
 
     public void ReloadLevel()
     {
-        _sceneController.ReloadScene();
         Time.timeScale = 1;
+        _sceneController.ReloadScene();
     }
     
     public void NextLevel()
     {
+        Time.timeScale = 1;
         _sceneController.NextScene();
     }
 
