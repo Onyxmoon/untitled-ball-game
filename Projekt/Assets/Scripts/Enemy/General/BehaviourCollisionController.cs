@@ -4,48 +4,41 @@ using UnityEngine;
 
 public class BehaviourCollisionController : MonoBehaviour
 {
-    private Collision _collision;
+    private Extensions.CollisionInformation _collision;
     private GameObject _collidingObject;
     private CollisionMode _collisionMode;
 
     public GameObject GetCurrentCollidingObject()
     {
-        GameObject cache = _collidingObject;
-        _collidingObject = null;
-        return cache;
+        return _collidingObject;
     }
+
+    public Extensions.CollisionInformation GetCollisionInformation()
+    {
+        return _collision;
+    }
+    
     public void OnCollisionEnter(Collision collision)
     {
         if(_collisionMode == CollisionMode.CollisionEnter)
         {
-            bool notSelf = !(collision.gameObject.Equals(gameObject));
-            if(notSelf)
-            {
-                _collision = collision;
-                _collidingObject = collision.gameObject;
-            }
+            _collision = collision.GetCollisionInformation();
         }
     }
     public void OnCollisionStay(Collision collision)
     {
         if(_collisionMode == CollisionMode.CollisionStay)
         {
-            bool notSelf = !(collision.gameObject.Equals(gameObject));
-            if(notSelf)
-            {
-                _collision = collision;
-                _collidingObject = collision.gameObject;
-            }
+            _collision = collision.GetCollisionInformation();
         }
     }
 
     public void OnCollisionExit(Collision collision)
     {
-        bool isNonTrigger = _collisionMode == CollisionMode.CollisionEnter || _collisionMode == CollisionMode.CollisionStay;
+        var isNonTrigger = _collisionMode == CollisionMode.CollisionEnter || _collisionMode == CollisionMode.CollisionStay;
         if(isNonTrigger)
         {
             _collision = null;
-            _collidingObject = null;
         }
     }
     
@@ -66,7 +59,7 @@ public class BehaviourCollisionController : MonoBehaviour
 
     public void OnTriggerExit(Collider collider)
     {
-        bool isTrigger = _collisionMode == CollisionMode.TriggerEnter || _collisionMode == CollisionMode.TriggerStay;
+        var isTrigger = _collisionMode == CollisionMode.TriggerEnter || _collisionMode == CollisionMode.TriggerStay;
         if(isTrigger)
         {
             _collidingObject = null;
@@ -77,11 +70,11 @@ public class BehaviourCollisionController : MonoBehaviour
     {
         if (_collision != null)
         {
-            bool correctCollision = _collision.rigidbody != null && _collision.contactCount > 0;
+            var correctCollision = _collision.rigidbody != null && _collision.contactPoint != null;
             if(correctCollision)
             {
                 _collision.rigidbody
-                    .AddForce(-_collision.GetContact(0).normal * localRepelForce, ForceMode.Impulse);
+                    .AddForce(-_collision.contactPoint.Value.normal * localRepelForce, ForceMode.Impulse);
             }
             _collision = null;
             _collidingObject = null;
