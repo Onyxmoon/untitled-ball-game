@@ -27,8 +27,8 @@ public class CollisionWithTag : ActionNode
     // ReSharper disable Unity.PerformanceAnalysis
     protected override State OnUpdate()
     {
-        var currentCollidingObject = _behaviourCollisionController.GetCurrentCollidingObject();
-        if (currentCollidingObject != null && currentCollidingObject.CompareTag(scanTag))
+        var currentCollidingObject = _behaviourCollisionController.GetCollisionInformation();
+        if (currentCollidingObject != null && currentCollidingObject.collider.CompareTag(scanTag))
         {
             return State.Succeeded;
         }
