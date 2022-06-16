@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 #if UNITY_EDITOR
@@ -18,6 +16,7 @@ public class SpooferController : MonoBehaviour
     private Collider objectCollision;
     private string avoidCollisionTag;
     private bool _isPlayerInRange;
+
     void Start()
     {
         _sphereCollider = GetComponent<SphereCollider>();
@@ -26,19 +25,19 @@ public class SpooferController : MonoBehaviour
 
     public void OnTriggerStay(Collider collisionCollider)
     {
-        if(avoidCollisionTag != null)
+        if (avoidCollisionTag != null)
         {
             if (!collisionCollider.CompareTag(avoidCollisionTag))
             {
-                objectCollision = collisionCollider;    
+                objectCollision = collisionCollider;
             }
-        } else
+        }
+        else
         {
             objectCollision = collisionCollider;
         }
-        
-        
     }
+
     public void RepelFromCollidingObject(float localRepelForce)
     {
         if (objectCollision != null)
@@ -51,16 +50,16 @@ public class SpooferController : MonoBehaviour
             objectCollision = null;
         }
     }
+
     public void FixedUpdate()
     {
-
-        transform.rotation = Quaternion.Slerp(primaryMovementRotationUpdate, secondaryMovementRotationUpdate, 0.5f);    
+        transform.rotation = Quaternion.Slerp(primaryMovementRotationUpdate, secondaryMovementRotationUpdate, 0.5f);
         //transform.rotation = secondaryMovementRotationUpdate*primaryMovementRotationUpdate;
 
-        Vector3 movement = transform.rotation*Vector3.forward;
+        Vector3 movement = transform.rotation * Vector3.forward;
         // If direction delta >= 25 degrees, else normal force
         if (Mathf.Abs(Vector3.Angle(movement, _rigidbody.velocity)) > 25)
-        { 
+        {
             // increase force for smooth & fast direction change depending on the angle 
             float turnSpeedFactor = Mathf.Lerp(0.1f, speed, Mathf.InverseLerp(0.0f, 180f,
                 Mathf.Abs(Vector3.Angle(movement, _rigidbody.velocity))));
@@ -70,44 +69,54 @@ public class SpooferController : MonoBehaviour
         {
             _rigidbody.AddForce(movement * speed, ForceMode.Force);
         }
+
         speed = 0;
     }
+
     public GameObject GetHiveReference()
     {
         return _hiveReference;
     }
+
     public bool GetIsPlayerInRange()
     {
         return _isPlayerInRange;
     }
+
     public void OnIsPlayerInRange(bool isInRange)
     {
         _isPlayerInRange = isInRange;
     }
+
     public void SetIsPlayerInRangeListener(UnityEvent<bool> eventForListening)
     {
-        #if UNITY_EDITOR
+    #if UNITY_EDITOR
         UnityEventTools.AddPersistentListener(eventForListening, OnIsPlayerInRange);
-        #else
-        event.AddListener(SetIsPlayerInRange);
-        #endif
+    #else
+        eventForListening.AddListener(OnIsPlayerInRange);
+    #endif
     }
+
     public void SetHiveReference(GameObject hive)
     {
         _hiveReference = hive;
     }
+
     public void SetSpeed(float speedValue)
     {
         speed = speedValue;
     }
+
     public void SetPrimaryRotation(Quaternion rotation)
     {
-        primaryMovementRotationUpdate =  rotation;
+        primaryMovementRotationUpdate = rotation;
     }
+
     public void SetSecondaryRotation(Quaternion rotation)
     {
-        secondaryMovementRotationUpdate =  rotation;
+        secondaryMovementRotationUpdate = rotation;
     }
+
     public void SetAvoidCollisionTag(string tag)
     {
         avoidCollisionTag = tag;
