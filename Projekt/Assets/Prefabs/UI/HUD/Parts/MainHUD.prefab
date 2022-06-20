@@ -356,7 +356,7 @@ GameObject:
   - component: {fileID: 114789696034520540}
   - component: {fileID: 114579860052010590}
   m_Layer: 5
-  m_Name: Energy
+  m_Name: Progress
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -450,7 +450,7 @@ GameObject:
   - component: {fileID: 222751859543917256}
   - component: {fileID: 114975354730300376}
   m_Layer: 5
-  m_Name: EnergyBarImage
+  m_Name: ProgressBarImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -509,7 +509,7 @@ MonoBehaviour:
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 0
-  m_FillAmount: 1
+  m_FillAmount: 0
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
@@ -886,7 +886,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3286163911610860551, guid: c44dfd55c0c359e42a252d5c64aaacc4,
+  m_Sprite: {fileID: 3286163911610860551, guid: 9f1055fc1fbff734e99950208437bd2b,
     type: 3}
   m_Type: 0
   m_PreserveAspect: 0
@@ -1710,7 +1710,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ENERGY
+  m_text: PROGRESS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 44a69909372480d4a83cc41531ea2588, type: 2}
   m_sharedMaterial: {fileID: 5091079401239051191, guid: 44a69909372480d4a83cc41531ea2588,
