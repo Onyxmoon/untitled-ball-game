@@ -12,7 +12,7 @@ public class CollectibleBitController : MonoBehaviour
     private float _noiseStrength = 0.27f;
     
     private Material _material;
-    private bool _collected = false;
+    private bool _collected;
     
     // Constants & statics
     private static readonly int MaterialPropertyCutOffHeight = UnityEngine.Shader.PropertyToID("_CutoffHeight");
@@ -32,6 +32,8 @@ public class CollectibleBitController : MonoBehaviour
         // Random rotation
         angularVelocity = Random.insideUnitSphere;
         GetComponent<Rigidbody>().angularVelocity = angularVelocity;
+        // Register as progress unit
+        GameManager.Instance.RegisterForLevelProgress(CollectibleType.Bit);
     }
 
     private void FixedUpdate()

@@ -10753,7 +10753,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 431933916}
         m_TargetAssemblyTypeName: HUDController, Assembly-CSharp
-        m_MethodName: OnEnergyChanged
+        m_MethodName: OnProgressChanged
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
