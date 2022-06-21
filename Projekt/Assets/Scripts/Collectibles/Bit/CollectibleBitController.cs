@@ -65,15 +65,8 @@ public class CollectibleBitController : MonoBehaviour
             {
                 dissolveHeight = 0.5f;
                 _collected = true;
+                StartCoroutine(DissolveBit());
             }
-        }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Player") && _collected)
-        {
-            StartCoroutine(DissolveBit());
         }
     }
 

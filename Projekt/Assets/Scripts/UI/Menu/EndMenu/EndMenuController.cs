@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -9,7 +10,7 @@ public class EndMenuController : MonoBehaviour
 
     private UIDocument _uiDocument;
     private Button _buttonMenu;
-    private TextElement _textTime;
+    private TextElement _textTime, _textProgress;
     private SceneController _sceneController;
     private HighscoreDatabase _highscoreDatabase;
 
@@ -33,6 +34,7 @@ public class EndMenuController : MonoBehaviour
         // Bind ui elements
         _buttonMenu = _uiDocument.rootVisualElement.Q<Button>("Button_Menu");
         _textTime = _uiDocument.rootVisualElement.Q<TextElement>("Time");
+        _textProgress = _uiDocument.rootVisualElement.Q<TextElement>("Progress");
 
         PrepareMenuItems();
         HookUpMenuEvents();
@@ -58,12 +60,18 @@ public class EndMenuController : MonoBehaviour
         });
 
 
+        // Database
+        var database = _highscoreDatabase.GetHighscoreDatabase();
         // Complete time
         var t = new TimeSpan();
-        _highscoreDatabase.GetHighscoreDatabase().ForEach(data => t = t.Add(data.neededTime));
+        database.ForEach(data => t = t.Add(TimeSpan.FromSeconds(data.neededTime)));
         var timeHuman = $"{t.Hours:D2}h:{t.Minutes:D2}m:{t.Seconds:D2}s:{t.Milliseconds:D3}ms";
         _textTime.text = timeHuman;
-
+        
+        // Complete progress
+        var p = database.Sum(data => data.levelProgress) / database.Count;
+        var progressHuman = $"({p*100:F1}%)";
+        _textProgress.text = progressHuman;
     }
 
     private void HookUpMenuEvents()
