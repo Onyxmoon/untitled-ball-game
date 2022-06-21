@@ -172,7 +172,9 @@ public class GameManager : MonoBehaviour
     {
         onLevelFinished.Invoke(_playerData);
         _highscoreDatabase.SaveHighscoreForLevel(_sceneController.GetSceneInformation().buildIndex, 
-            TimeSpan.FromSeconds(Time.timeSinceLevelLoad));
+            Time.timeSinceLevelLoad, 
+            (float)_playerData.ProgressUnits / _levelProgressUnits, 
+            _playerData.Bits);
         Time.timeScale = 0;
     }
 

@@ -9,7 +9,7 @@ using UnityEditor.Events;
 public class HUDController : MonoBehaviour
 {
     private float _health = 1.0f, _progress = 1.0f;
-    private float _currentHealth = 1.0f, _currentProgress = 1.0f;
+    private float _currentHealth = 1.0f, _currentProgress;
     private Image _healthBar, _progressBar;
     private TextMeshProUGUI _bitCounter;
     private GameManager _gameManager;
@@ -44,12 +44,12 @@ public class HUDController : MonoBehaviour
     {
         if (Math.Abs(_health - _currentHealth) > 0.001f)
         {
-            _currentHealth = Mathf.MoveTowards(_currentHealth, _health, Time.deltaTime);
+            _currentHealth = Mathf.MoveTowards(_currentHealth, _health, Time.unscaledDeltaTime);
             _healthBar.fillAmount = _currentHealth;
         }
         else if (Math.Abs(_progress - _currentProgress) > 0.001f)
         {
-            _currentProgress = Mathf.MoveTowards(_currentProgress, _progress, Time.deltaTime);
+            _currentProgress = Mathf.MoveTowards(_currentProgress, _progress, Time.unscaledDeltaTime);
             _progressBar.fillAmount = _currentProgress;
         }
     }
