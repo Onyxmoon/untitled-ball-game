@@ -42,7 +42,7 @@
 }
 
 .unity-base-slider__dragger {
-    background-color: rgba(1, 102, 157, 255);
+    background-color: rgb(1, 102, 157);
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
     border-top-right-radius: 0;
@@ -152,4 +152,38 @@
     background-image: url('project://database/Assets/UI%20Toolkit/Textures/Buttons/Type-1/Button_T1_Hover.png?fileID=21300000&guid=df33bfc0a4219a8489fc2b686aaf84f6&type=3#Button_T1_Hover');
     -unity-background-image-tint-color: rgba(255, 255, 255, 0.51);
     transition-duration: 0.3s;
+}
+
+#LevelRow.locked .metadata {
+    display: none;
+}
+
+#LevelRow .icon {
+    display: none;
+}
+
+#LevelRow.locked .icon {
+    -unity-background-image-tint-color: rgb(99, 99, 99);
+    display: flex;
+    visibility: visible;
+}
+
+#LevelRow.locked .level {
+    color: rgb(99, 99, 99);
+}
+
+#LevelRow:hover {
+    background-color: rgba(1, 102, 157, 0.13);
+}
+
+#LevelRow:active {
+    background-color: rgba(0, 150, 231, 0.26);
+}
+
+#LevelRow.locked:hover {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+#LevelRow.locked:active {
+    background-color: rgba(0, 150, 231, 0);
 }
