@@ -18,7 +18,7 @@ MonoBehaviour:
   viewPosition: {x: -519.00006, y: 692.9998}
   gameObject: {fileID: 0}
   description: 
-  maxRotationDelta: 60
+  maxRotationDelta: 50
   weight: 0.5
   scanTag: Player
 --- !u!114 &-8194174055831754522
@@ -39,7 +39,7 @@ MonoBehaviour:
   viewPosition: {x: -291.91833, y: 692.9999}
   gameObject: {fileID: 0}
   description: 
-  speedForce: 6.5
+  speedForce: 6.4
 --- !u!114 &-7097235011192972523
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -284,7 +284,7 @@ MonoBehaviour:
   viewPosition: {x: 975, y: 603}
   gameObject: {fileID: 0}
   description: 
-  healthDelta: -0.01
+  healthDelta: -0.0025
 --- !u!114 &1996018700025946158
 MonoBehaviour:
   m_ObjectHideFlags: 0
