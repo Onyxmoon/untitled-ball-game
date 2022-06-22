@@ -8,7 +8,7 @@ using UnityEditor.Events;
 
 public class HUDController : MonoBehaviour
 {
-    private float _health = 1.0f, _progress = 1.0f;
+    private float _health = 1.0f, _progress;
     private float _currentHealth = 1.0f, _currentProgress;
     private Image _healthBar, _progressBar;
     private TextMeshProUGUI _bitCounter;
