@@ -14,6 +14,11 @@ public class SceneDatabase : ScriptableObject
         return sceneDatas[index];
     }
 
+    public IEnumerable<SceneData> GetSceneDatas()
+    {
+        return sceneDatas;
+    }
+
     public SceneData GetSceneDataFromBuildIndex(int buildIndex)
     {
         var foundSceneData = sceneDatas.Find(data => data.sceneBuildIndex == buildIndex);

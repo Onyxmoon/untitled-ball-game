@@ -2,9 +2,9 @@
     <Style src="project://database/Assets/UI%20Toolkit/RootStyle.uss?fileID=7433441132597879392&amp;guid=6ef72ba4c0b6af34385eb3209b020b9b&amp;type=3#RootStyle" />
     <Style src="project://database/Assets/UI%20Toolkit/Menu/MenuStyle.uss?fileID=7433441132597879392&amp;guid=2dd086fdae910f74494cc0c70e59e6c3&amp;type=3#MenuStyle" />
     <ui:VisualElement name="LevelRow" focusable="false" class="LevelRow" style="padding-left: 12px; padding-right: 12px; padding-top: 6px; padding-bottom: 6px; flex-direction: row; justify-content: space-between; height: 100px; border-left-width: 1.5px; border-right-width: 1.5px; border-top-width: 1.5px; border-bottom-width: 1.5px; border-left-color: rgb(1, 102, 157); border-right-color: rgb(1, 102, 157); border-top-color: rgb(1, 102, 157); border-bottom-color: rgb(1, 102, 157);">
-        <ui:VisualElement class="label" style="flex-basis: 0; flex-grow: 1;">
+        <ui:VisualElement class="label" style="flex-basis: 0; flex-grow: 1; justify-content: space-between;">
             <ui:Label text="Level I" display-tooltip-when-elided="true" name="Level" class="level" />
-            <ui:VisualElement class="metadata" style="flex-direction: row; justify-content: space-between;">
+            <ui:VisualElement class="metadata" style="flex-direction: row; justify-content: space-between; align-items: stretch;">
                 <ui:Label text="Best time: ..." display-tooltip-when-elided="true" name="Time" style="font-size: 20px;" />
                 <ui:Label text="Progress: 90 %" display-tooltip-when-elided="true" name="Progress" style="font-size: 20px;" />
             </ui:VisualElement>

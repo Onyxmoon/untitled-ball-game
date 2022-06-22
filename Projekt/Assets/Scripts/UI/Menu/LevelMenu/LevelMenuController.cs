@@ -1,10 +1,10 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using System.Linq;
-using UnityEngine.Audio;
+using UnityEngine.SceneManagement;
+
 
 public class LevelMenuController : MonoBehaviour
 {
@@ -12,9 +12,9 @@ public class LevelMenuController : MonoBehaviour
     #region General properties
 
     private UIDocument _uiDocument;
-    private Button _buttonClose;
+    private SceneController _sceneController;
 
-    public AudioMixer audioMixer;
+    public VisualTreeAsset levelListItem;
     public AudioSource soundAudioSource;
     public AudioClip audioClipButtonHoverSound;
     public AudioClip audioClipButtonClickSound;
@@ -22,9 +22,13 @@ public class LevelMenuController : MonoBehaviour
     #endregion
 
     #region Visual Elements
-
+    
+    private Button _buttonClose;
+    
     // Level list
-    private ListView _levelList;
+    private ListView _levelListView;
+    private List<SceneData> _levelList;
+    private HighscoreDatabase _highscoreDatabase;
 
     #endregion
     
@@ -32,6 +36,10 @@ public class LevelMenuController : MonoBehaviour
     
     void OnEnable()
     {
+        // Get data sources
+        _sceneController = SceneController.Instance;
+        _highscoreDatabase = Resources.Load<HighscoreDatabase>("HighscoreDatabase");
+        
         // Get components
         _uiDocument = GetComponent<UIDocument>();
         soundAudioSource = GetComponent<AudioSource>();
@@ -46,7 +54,7 @@ public class LevelMenuController : MonoBehaviour
         
         // Bind ui elements
         _buttonClose = _uiDocument.rootVisualElement.Q<Button>("Button_Close");
-        _levelList = _uiDocument.rootVisualElement.Q<ListView>("LevelList");
+        _levelListView = _uiDocument.rootVisualElement.Q<ListView>("LevelList");
 
         PrepareMenuItems();
         HookUpMenuEvents();
@@ -74,11 +82,61 @@ public class LevelMenuController : MonoBehaviour
                 };
             }
         });
+        
+        // Prepare level list
+        _levelList = _sceneController.GetLevels().ToList();
+        _levelListView.makeItem = MakeLevelListItem;
+        _levelListView.bindItem = BindLevelListItem;
+        _levelListView.itemsSource = _levelList;
+    }
+    
+    private VisualElement MakeLevelListItem()
+    {
+        return levelListItem.CloneTree();
+    }
+    
+    private void BindLevelListItem(VisualElement element, int index)
+    {
+        element.Q<Label>("Level").text = $"Level {_levelList[index].sceneBuildIndex}";
+
+        if (IsLevelLocked(index))
+        {
+            if (_highscoreDatabase.GetHighscoreDatabase()
+                .Exists(data => data.sceneBuildIndex == _levelList[index].sceneBuildIndex))
+            {
+                var highscore = _highscoreDatabase.GetHighscoreDatabase()
+                    .Find(data => data.sceneBuildIndex == _levelList[index].sceneBuildIndex);
+
+                var t = TimeSpan.FromSeconds(highscore.neededTime);
+                element.Q<Label>("Time").text = $"Time: {t.Hours:D2}h:{t.Minutes:D2}m:{t.Seconds:D2}s:{t.Milliseconds:D3}ms";
+
+                element.Q<Label>("Progress").text = $"Progress: {highscore.levelProgress * 100:F1}%";
+            }
+            else
+            {
+                element.Q<Label>("Time").text = "Time: –";
+
+                element.Q<Label>("Progress").text = "Progress: –";
+            }
+        }
+        else
+        {
+            element.SetEnabled(false);
+
+            element.pickingMode = PickingMode.Ignore;
+
+            element.Q<VisualElement>("LevelRow").pickingMode = PickingMode.Ignore;
+
+            element.Q<VisualElement>("LevelRow").SetEnabled(false);
+            
+            element.Q<VisualElement>("LevelRow").AddToClassList("locked");
+        }
     }
 
     private void HookUpMenuEvents()
     {
         _buttonClose.clicked += ButtonCloseOnClicked;
+        _levelListView.onSelectionChange += LevelListViewOnSelectionChange;
     }
 
     #endregion
@@ -94,6 +152,27 @@ public class LevelMenuController : MonoBehaviour
                 element.style.opacity = f;
             });
         Destroy(gameObject, durationMs / 1000f);
+    }
+    
+    private void LevelListViewOnSelectionChange(IEnumerable<object> obj)
+    {
+        if (IsLevelLocked(_levelListView.selectedIndex))
+        {
+            _sceneController.LoadScene(((SceneData)obj.First()).sceneBuildIndex, LoadSceneMode.Single);
+        }
+    }
+
+    #endregion
+
+    #region Utilities
+
+    private bool IsLevelLocked(int levelIndex)
+    {
+        
+        return (_highscoreDatabase.GetHighscoreDatabase()
+            .Exists(data => data.sceneBuildIndex == _levelList[levelIndex].sceneBuildIndex) 
+               || (levelIndex - 1 > 0 && _highscoreDatabase.GetHighscoreDatabase()
+            .Exists(data => data.sceneBuildIndex == _levelList[levelIndex - 1].sceneBuildIndex)));
     }
 
     #endregion
