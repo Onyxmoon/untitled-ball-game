@@ -39,7 +39,7 @@ MonoBehaviour:
   viewPosition: {x: -291.91833, y: 692.9999}
   gameObject: {fileID: 0}
   description: 
-  speedForce: 6
+  speedForce: 6.5
 --- !u!114 &-7097235011192972523
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55,10 +55,10 @@ MonoBehaviour:
   state: 0
   executed: 0
   guid: a9808d07c1c77410db794d7263ada17a
-  viewPosition: {x: 240.64503, y: 397.5}
+  viewPosition: {x: 262.49997, y: 397.50006}
   gameObject: {fileID: 0}
   description: 
-  maxRotationDelta: 1
+  maxRotationDelta: 10
   weight: 1
 --- !u!114 &-6505138770447116248
 MonoBehaviour:
@@ -100,6 +100,28 @@ MonoBehaviour:
   children:
   - {fileID: 5353066408995721463}
   - {fileID: 2120805298114770842}
+--- !u!114 &-4772035008880340732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36e9386eb2b354440bf6e4805d624101, type: 3}
+  m_Name: SequenceNode
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 030d60f9e31214877855f120e07f6171
+  viewPosition: {x: 0.000021576881, y: -342.81296}
+  gameObject: {fileID: 0}
+  description: 
+  children:
+  - {fileID: 2998605353576478275}
+  - {fileID: -6505138770447116248}
+  isFailingWhenChildFails: 1
 --- !u!114 &-4305181126422486493
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -115,10 +137,10 @@ MonoBehaviour:
   state: 0
   executed: 0
   guid: c7fadee173fa4a643afcadcfa866ca12
-  viewPosition: {x: 0, y: -283.36005}
+  viewPosition: {x: -1.3225261, y: -513.4827}
   gameObject: {fileID: 0}
   description: 
-  child: {fileID: -6505138770447116248}
+  child: {fileID: -4772035008880340732}
 --- !u!114 &-3781274251414252326
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221,6 +243,8 @@ MonoBehaviour:
   - {fileID: 2120805298114770842}
   - {fileID: 7534756643809613032}
   - {fileID: -7097235011192972523}
+  - {fileID: -4772035008880340732}
+  - {fileID: 2998605353576478275}
   gameObject: {fileID: 0}
 --- !u!114 &26047245587356917
 MonoBehaviour:
@@ -322,6 +346,25 @@ MonoBehaviour:
   description: 
   repelForce: 5
   ExceptionTag: Player
+--- !u!114 &2998605353576478275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c5200c4cf8d04db882919f77e6f9696, type: 3}
+  m_Name: SpooferSetPredictionPathLength
+  m_EditorClassIdentifier: 
+  state: 0
+  executed: 0
+  guid: 614882dfb8462459abffb0e928aac2c5
+  viewPosition: {x: -321.51547, y: -137.50006}
+  gameObject: {fileID: 0}
+  description: 
+  pathlength: 50
 --- !u!114 &4327215512237761778
 MonoBehaviour:
   m_ObjectHideFlags: 0
