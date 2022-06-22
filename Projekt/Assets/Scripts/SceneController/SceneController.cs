@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -48,6 +49,12 @@ public class SceneController : MonoBehaviour
     public Scene GetSceneInformation()
     {
         return _currentScene;
+    }
+
+    public IEnumerable<SceneData> GetLevels()
+    {
+        // Removes first and last element with O(n)
+        return sceneDatabase.GetSceneDatas().Skip(1).Reverse().Skip(1).Reverse();
     }
 
     #region Scene control

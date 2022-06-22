@@ -12,4 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61c99e95be92904469ad63ba2f355791, type: 3}
   m_Name: HighscoreDatabase
   m_EditorClassIdentifier: Assembly-CSharp::HighscoreDatabase
-  highscoreDatas: []
+  highscoreDatas:
+  - sceneBuildIndex: 1
+    neededTime: 25.74
+    levelProgress: 1
+    collectedBits: 3
+  - sceneBuildIndex: 1
+    neededTime: 24.92
+    levelProgress: 1
+    collectedBits: 3
+  - sceneBuildIndex: 2
+    neededTime: 12.320561
+    levelProgress: 0.79
+    collectedBits: 2
+  - sceneBuildIndex: 1
+    neededTime: 18.993631
+    levelProgress: 0.33333334
+    collectedBits: 1
+  - sceneBuildIndex: 8
+    neededTime: 141.20262
+    levelProgress: 0.29032257
+    collectedBits: 9
