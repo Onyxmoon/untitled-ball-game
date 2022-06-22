@@ -1,6 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI%20Toolkit/RootStyle.uss?fileID=7433441132597879392&amp;guid=6ef72ba4c0b6af34385eb3209b020b9b&amp;type=3#RootStyle" />
     <Style src="project://database/Assets/UI%20Toolkit/Menu/MenuStyle.uss?fileID=7433441132597879392&amp;guid=2dd086fdae910f74494cc0c70e59e6c3&amp;type=3#MenuStyle" />
+    <Style src="project://database/Assets/UI%20Toolkit/Menu/LevelMenu/LevelMenuStyle.uss?fileID=7433441132597879392&amp;guid=89c5c407f56204dc0be818558a7b2dc9&amp;type=3#LevelMenuStyle" />
     <ui:VisualElement class="dim" />
     <ui:VisualElement style="width: 100%; height: 100%; padding-left: 80px; padding-right: 80px; padding-top: 80px; padding-bottom: 40px;">
         <ui:VisualElement style="background-image: url(&apos;project://database/Assets/UI%20Toolkit/Textures/Popup/Background.png?fileID=2800000&amp;guid=0be4e7c5f9ff0684b97e495024b6fbea&amp;type=3#Background&apos;); width: 100%; height: 100%; -unity-slice-left: 150; -unity-slice-top: 150; -unity-slice-right: 150; -unity-slice-bottom: 150; -unity-background-scale-mode: stretch-to-fill; padding-left: 80px; padding-top: 40px; padding-right: 120px; padding-bottom: 120px;">

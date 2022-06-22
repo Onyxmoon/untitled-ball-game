@@ -1,0 +1,37 @@
+#LevelRow .icon {
+    display: none;
+}
+
+#LevelRow.locked .icon {
+    -unity-background-image-tint-color: rgb(99, 99, 99);
+    display: flex;
+    visibility: visible;
+}
+
+#LevelRow.locked .level {
+    color: rgb(99, 99, 99);
+}
+
+#LevelRow:hover {
+    background-color: rgba(1, 102, 157, 0.13);
+}
+
+#LevelRow:active {
+    background-color: rgba(0, 150, 231, 0.26);
+}
+
+#LevelRow.locked:hover {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+#LevelRow.locked:active {
+    background-color: rgba(0, 150, 231, 0);
+}
+
+#LevelRow.locked .metadata {
+    display: none;
+}
+
+.unity-list-view__item:hover {
+    background-color: rgba(0, 120, 188, 0.24);
+}
