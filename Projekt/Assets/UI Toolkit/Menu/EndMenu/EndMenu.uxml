@@ -6,8 +6,11 @@
             <ui:Label text="Congratulations" display-tooltip-when-elided="true" name="Headline" class="textHeadline" />
             <ui:VisualElement name="Spacer" style="max-height: 15%; min-height: 10%; height: auto; flex-basis: auto; flex-grow: 1;" />
             <ui:Label text="You successfully passed all levels!" display-tooltip-when-elided="true" name="Description" style="-unity-font-style: normal; margin-left: 10px; margin-right: 10px; margin-top: 0; margin-bottom: 80px;" />
-            <ui:Label text="Your time" display-tooltip-when-elided="true" name="Label_Time" style="-unity-font-style: bold; margin-bottom: 10px;" />
-            <ui:Label text="00h:00m:00s:00ms" display-tooltip-when-elided="true" name="Time" style="padding-bottom: 0; margin-bottom: 40px;" />
+            <ui:Label text="Your time and progress" display-tooltip-when-elided="true" name="Label_Time" style="-unity-font-style: bold; margin-bottom: 10px;" />
+            <ui:VisualElement style="flex-direction: row;">
+                <ui:Label text="00h:00m:00s:00ms" display-tooltip-when-elided="true" name="Time" style="padding-bottom: 0; margin-bottom: 40px; margin-right: 10px;" />
+                <ui:Label text="(100%)" display-tooltip-when-elided="true" name="Progress" style="padding-bottom: 0; margin-bottom: 40px; margin-left: 4px;" />
+            </ui:VisualElement>
         </ui:VisualElement>
         <ui:Button text="Back to main menu" display-tooltip-when-elided="true" name="Button_Menu" class="button" style="position: absolute; left: 80px; top: auto; bottom: 75px;" />
     </ui:VisualElement>

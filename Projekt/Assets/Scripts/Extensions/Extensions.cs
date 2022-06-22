@@ -1,4 +1,6 @@
 using System;
+using JetBrains.Annotations;
+using UnityEngine;
 
 public static class Extensions
 {
@@ -10,5 +12,24 @@ public static class Extensions
         var arr = (T[])Enum.GetValues(src.GetType());
         var j = Array.IndexOf<T>(arr, src) + 1;
         return (arr.Length==j) ? arr[0] : arr[j];            
+    }
+
+    public static CollisionInformation GetCollisionInformation(this Collision collision)
+    {
+        var collisionInformation = new CollisionInformation
+        {
+            contactPoint = collision.contactCount > 0 ? collision.GetContact(0) : null,
+            collider = collision.collider,
+            rigidbody = collision.rigidbody
+        };
+
+        return collisionInformation;
+    }
+
+    public class CollisionInformation
+    {
+        public ContactPoint? contactPoint;
+        public Collider collider;
+        [CanBeNull] public Rigidbody rigidbody;
     }
 }

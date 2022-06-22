@@ -20,7 +20,7 @@ public class FirewallController : MonoBehaviour
     
     // Collision player data
     public float repelForce = 3;
-    private Collision objectCollision;
+    private Extensions.CollisionInformation objectCollision;
 
     // Colors
     private readonly Color _armedColor = new Color(9.08241081f, 1.52166009f, 3.08436155f, 0.0509803891f);
@@ -67,7 +67,7 @@ public class FirewallController : MonoBehaviour
         }
     }
 
-    public Collision GetCurrentCollision()
+    public Extensions.CollisionInformation GetCurrentCollision()
     {
         return objectCollision;
     }
@@ -79,10 +79,11 @@ public class FirewallController : MonoBehaviour
 
     public void RepelCollidingObject(float localRepelForce)
     {
-        if (objectCollision != null)
+        if (objectCollision.collider != null && objectCollision.rigidbody != null)
         {
-            objectCollision.rigidbody
-                .AddForce(-objectCollision.GetContact(0).normal * localRepelForce, ForceMode.Impulse);
+            if (objectCollision.contactPoint != null)
+                objectCollision.rigidbody
+                    .AddForce(-objectCollision.contactPoint.Value.normal * localRepelForce, ForceMode.Impulse);
             objectCollision = null;
         }
     }
@@ -118,7 +119,7 @@ public class FirewallController : MonoBehaviour
 
     public void OnCollisionEnter(Collision collision)
     {
-        objectCollision = collision;
+        objectCollision = collision.GetCollisionInformation();
     }
 
     public void OnCollisionExit(Collision other)

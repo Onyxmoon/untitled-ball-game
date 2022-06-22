@@ -18,14 +18,36 @@ public class HighscoreDatabase : ScriptableObject
         return highscoreDatas;
     }
 
-    public void SaveHighscoreForLevel(int sceneBuildIndex, TimeSpan timeSpan)
+    public void SaveHighscoreForLevel(int sceneBuildIndex, float timeSpan, float progress, int collectedBits)
     {
-        var highscoreData = new HighscoreData
+        var candidateHighscoreData = new HighscoreData
         {
             sceneBuildIndex = sceneBuildIndex,
-            neededTime = timeSpan
+            neededTime = timeSpan,
+            levelProgress = progress,
+            collectedBits = collectedBits
         };
-        highscoreDatas.Add(highscoreData);
+        
+        // Check against last highscore
+        if (highscoreDatas.Exists(data => data.sceneBuildIndex == sceneBuildIndex))
+        {
+            var lastHighscoreData = highscoreDatas.Find(data => data.sceneBuildIndex == sceneBuildIndex);
+
+            if (candidateHighscoreData.levelProgress >= lastHighscoreData.levelProgress)
+            {
+                highscoreDatas.Remove(lastHighscoreData);
+                highscoreDatas.Add(candidateHighscoreData);
+            } else if ((Mathf.Abs((candidateHighscoreData.neededTime - lastHighscoreData.neededTime) 
+                                  / lastHighscoreData.neededTime)) > 0.5)
+            {
+                highscoreDatas.Remove(lastHighscoreData);
+                highscoreDatas.Add(candidateHighscoreData);
+            }
+        }
+        else
+        {
+            highscoreDatas.Add(candidateHighscoreData);
+        }
     }
 }
 
@@ -33,6 +55,10 @@ public class HighscoreDatabase : ScriptableObject
 public struct HighscoreData
 {
     public int sceneBuildIndex;
+    
+    public float neededTime;
 
-    public TimeSpan neededTime;
+    public float levelProgress;
+
+    public int collectedBits;
 }

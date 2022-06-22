@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: c44dfd55c0c359e42a252d5c64aaacc4
+guid: 9f1055fc1fbff734e99950208437bd2b
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -50,5 +50,5 @@ ScriptedImporter:
         y: 0
         width: 0
         height: 0
-      spriteID: 094beb38d9d149e4a822c4e709f2af19
+      spriteID: 648c7e0f5f22bdf4d8839838732d05d3
     PhysicsOutlines: []
