@@ -122,6 +122,21 @@ public class PlayerControl : MonoBehaviour
         }
     }
 
+    public void OnPause(InputAction.CallbackContext context)
+    {
+        if (context.started)
+        {
+            if (GameManager.Instance.IsLevelPaused)
+            {
+                GameManager.Instance.LevelUnpaused();
+            }
+            else
+            {
+                GameManager.Instance.LevelPaused();
+            }
+        }
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.collider.CompareTag("Allow Walljump"))

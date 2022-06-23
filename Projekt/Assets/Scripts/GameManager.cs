@@ -30,9 +30,13 @@ public class GameManager : MonoBehaviour
     public UnityEvent<int> onBitsDeltaChanged = new();
     public UnityEvent<PlayerData> onLevelFailed = new();
     public UnityEvent<PlayerData> onLevelFinished = new();
+    public UnityEvent onLevelPaused = new();
+    public UnityEvent onLevelUnpaused = new();
     public UnityEvent<float[]> onMusicSpectrumChanged = new();
 
     #endregion
+
+    #region Attributes
 
     private SceneController _sceneController;
     
@@ -47,6 +51,14 @@ public class GameManager : MonoBehaviour
     private HighscoreDatabase _highscoreDatabase;
 
     private int _levelProgressUnits;
+
+    #endregion
+
+    #region Properties
+
+    public bool IsLevelPaused { get; private set; } = false;
+
+    #endregion
 
 
     #region Control flow
@@ -96,7 +108,7 @@ public class GameManager : MonoBehaviour
         
         if (_playerData.Health <= 0)
         {
-            onLevelFailed.Invoke(_playerData);
+            LevelFailed();
         }
     }
     
@@ -176,6 +188,20 @@ public class GameManager : MonoBehaviour
             (float)_playerData.ProgressUnits / _levelProgressUnits, 
             _playerData.Bits);
         Time.timeScale = 0;
+    }
+
+    public void LevelPaused()
+    {
+        Time.timeScale = 0;
+        IsLevelPaused = true;
+        onLevelPaused.Invoke();
+    }
+
+    public void LevelUnpaused()
+    {
+        Time.timeScale = 1;
+        IsLevelPaused = false;
+        onLevelUnpaused.Invoke();
     }
 
     public void ReturnToMenu()

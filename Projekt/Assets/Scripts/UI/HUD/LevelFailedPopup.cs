@@ -73,7 +73,6 @@ public class LevelFailedPopup : MonoBehaviour
         var t = TimeSpan.FromSeconds(Time.timeSinceLevelLoad);
         var timeHuman = $"{t.Hours:D2}h:{t.Minutes:D2}m:{t.Seconds:D2}s:{t.Milliseconds:D3}ms";
         textTime.text = timeHuman;
-        Time.timeScale = 0;
     }
     
     private void HidePopup()
