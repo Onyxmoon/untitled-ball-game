@@ -17,7 +17,7 @@ public class BehaviourTreeExecutor : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         behaviourTree.Update();
     }
