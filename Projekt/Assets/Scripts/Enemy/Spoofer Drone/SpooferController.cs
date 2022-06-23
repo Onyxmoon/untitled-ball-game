@@ -53,27 +53,11 @@ public class SpooferController : MonoBehaviour
             objectCollision = null;
         }
     }
-    /// <summary>
-    /// @Author Philipp Borucki
-    /// </summary>
     public void FixedUpdate()
     {
         transform.rotation = Quaternion.Slerp(primaryMovementRotationUpdate, secondaryMovementRotationUpdate, 0.5f);
-
         Vector3 movement = transform.rotation * Vector3.forward;
-        // If direction delta >= 25 degrees, else normal force
-        if (Mathf.Abs(Vector3.Angle(movement, _rigidbody.velocity)) > 25)
-        {
-            // increase force for smooth & fast direction change depending on the angle 
-            float turnSpeedFactor = Mathf.Lerp(0.1f, speed, Mathf.InverseLerp(0.0f, 180f,
-                Mathf.Abs(Vector3.Angle(movement, _rigidbody.velocity))));
-            _rigidbody.AddForce(movement * speed * turnSpeedFactor, ForceMode.Force);
-        }
-        else
-        {
-            _rigidbody.AddForce(movement * speed, ForceMode.Force);
-        }
-
+        _rigidbody.AddForce(movement * speed, ForceMode.Force);
         speed = 0;
     }
 

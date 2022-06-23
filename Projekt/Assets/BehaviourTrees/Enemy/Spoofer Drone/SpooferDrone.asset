@@ -15,11 +15,11 @@ MonoBehaviour:
   state: 0
   executed: 0
   guid: 3d3c41123e5814f48b5c12d4f59d5fb3
-  viewPosition: {x: -519.00006, y: 692.9998}
+  viewPosition: {x: -519, y: 693}
   gameObject: {fileID: 0}
   description: 
-  maxRotationDelta: 50
-  weight: 0.5
+  maxRotationDelta: 60
+  weight: 1
   scanTag: Player
 --- !u!114 &-8194174055831754522
 MonoBehaviour:
@@ -36,10 +36,10 @@ MonoBehaviour:
   state: 0
   executed: 0
   guid: 411da0b97bce9da4494ae8c179962288
-  viewPosition: {x: -291.91833, y: 692.9999}
+  viewPosition: {x: -294.645, y: 693}
   gameObject: {fileID: 0}
   description: 
-  speedForce: 6.4
+  speedForce: 31
 --- !u!114 &-7097235011192972523
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58,7 +58,7 @@ MonoBehaviour:
   viewPosition: {x: 262.49997, y: 397.50006}
   gameObject: {fileID: 0}
   description: 
-  maxRotationDelta: 10
+  maxRotationDelta: 12.5
   weight: 1
 --- !u!114 &-6505138770447116248
 MonoBehaviour:
@@ -261,11 +261,11 @@ MonoBehaviour:
   state: 0
   executed: 0
   guid: 9038f40c3bde94cc2b7395ed8e48cb8d
-  viewPosition: {x: 161.70976, y: 693}
+  viewPosition: {x: 168, y: 693}
   gameObject: {fileID: 0}
   description: 
   maxRotationDelta: 30
-  weight: 0.5
+  weight: 1
 --- !u!114 &785705394711108724
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -344,7 +344,7 @@ MonoBehaviour:
   viewPosition: {x: 371.75156, y: 693}
   gameObject: {fileID: 0}
   description: 
-  repelForce: 5
+  repelForce: 2
   ExceptionTag: Player
 --- !u!114 &2998605353576478275
 MonoBehaviour:
@@ -364,7 +364,7 @@ MonoBehaviour:
   viewPosition: {x: -321.51547, y: -137.50006}
   gameObject: {fileID: 0}
   description: 
-  pathlength: 50
+  pathlength: 30
 --- !u!114 &4327215512237761778
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -403,7 +403,7 @@ MonoBehaviour:
   viewPosition: {x: -267, y: 397.5}
   gameObject: {fileID: 0}
   description: 
-  repelForce: 1.5
+  repelForce: 1
   ExceptionTag: Player
 --- !u!114 &5353066408995721463
 MonoBehaviour:
@@ -501,7 +501,7 @@ MonoBehaviour:
   state: 0
   executed: 0
   guid: 3ea65f1c2eff749f183f3bd42a3fa396
-  viewPosition: {x: 562.11365, y: 692.9999}
+  viewPosition: {x: 576.3786, y: 693}
   gameObject: {fileID: 0}
   description: 
-  speedForce: 7.5
+  speedForce: 32
