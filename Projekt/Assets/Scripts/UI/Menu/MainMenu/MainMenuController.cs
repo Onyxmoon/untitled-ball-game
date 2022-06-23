@@ -3,7 +3,9 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class MainMenuController : MonoBehaviour
 {
 
@@ -17,6 +19,7 @@ public class MainMenuController : MonoBehaviour
 
     public GameObject creditsPopup;
     public GameObject settingsMenu;
+    public GameObject levelMenu;
     
     #region Prepare menu
 
@@ -49,7 +52,6 @@ public class MainMenuController : MonoBehaviour
             {
                 soundAudioSource.PlayOneShot(audioClipButtonHoverSound);
             });
-            
             
             // Set click sound
             button.clicked += delegate
@@ -92,7 +94,8 @@ public class MainMenuController : MonoBehaviour
 
     private void ButtonSelectLevelOnclicked()
     {
-        throw new NotImplementedException();
+        var controller = Instantiate(levelMenu, gameObject.transform.parent);
+        controller.GetComponent<LevelMenuController>().soundAudioSource = soundAudioSource;
     }
 
     private void ButtonStartGameOnclicked()

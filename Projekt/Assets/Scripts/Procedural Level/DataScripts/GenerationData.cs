@@ -2,7 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+/// <summary>
+/// @Author Markus Huth
+/// </summary>
 [Serializable]
 public class GenerationData
     {
@@ -133,7 +135,6 @@ public class GenerationData
                     isEqual = false;
                 }
             }
-            
             if(this.PlatformAmount != other.PlatformAmount)
             {
                 isEqual = false;
@@ -142,7 +143,6 @@ public class GenerationData
             {
                 isEqual = false;
             }
-            
             return isEqual;
         }
     }

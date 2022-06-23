@@ -3,7 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class CollectibleBitController : MonoBehaviour
 {
     public Vector3 angularVelocity;
@@ -12,7 +14,7 @@ public class CollectibleBitController : MonoBehaviour
     private float _noiseStrength = 0.27f;
     
     private Material _material;
-    private bool _collected = false;
+    private bool _collected;
     
     // Constants & statics
     private static readonly int MaterialPropertyCutOffHeight = UnityEngine.Shader.PropertyToID("_CutoffHeight");
@@ -32,6 +34,8 @@ public class CollectibleBitController : MonoBehaviour
         // Random rotation
         angularVelocity = Random.insideUnitSphere;
         GetComponent<Rigidbody>().angularVelocity = angularVelocity;
+        // Register as progress unit
+        GameManager.Instance.RegisterForLevelProgress(CollectibleType.Bit);
     }
 
     private void FixedUpdate()
@@ -63,15 +67,8 @@ public class CollectibleBitController : MonoBehaviour
             {
                 dissolveHeight = 0.5f;
                 _collected = true;
+                StartCoroutine(DissolveBit());
             }
-        }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Player") && _collected)
-        {
-            StartCoroutine(DissolveBit());
         }
     }
 

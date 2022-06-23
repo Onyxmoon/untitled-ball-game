@@ -2,7 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
-
+/// <summary>
+/// @Author Markus Huth
+/// </summary>
 [RequireComponent(typeof(Rigidbody), typeof(Collider))]
 public class SpooferHiveController : MonoBehaviour
 {
@@ -114,7 +116,6 @@ public class SpooferHiveController : MonoBehaviour
     }
     public Vector3 GetPredictionPathAverage()
     {
-        //Debug.Log(_pathPredictionAverage);
         return _pathPredictionAverage;
     }
     public void SetPredictionPathLength(float length)

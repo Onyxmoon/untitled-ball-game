@@ -42,7 +42,7 @@
 }
 
 .unity-base-slider__dragger {
-    background-color: rgba(1, 102, 157, 255);
+    background-color: rgb(1, 102, 157);
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
     border-top-right-radius: 0;

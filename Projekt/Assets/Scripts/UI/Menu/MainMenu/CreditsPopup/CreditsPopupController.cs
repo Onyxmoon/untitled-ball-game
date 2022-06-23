@@ -1,10 +1,8 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
-using Image = UnityEngine.UI.Image;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class CreditsPopupController : MonoBehaviour
 {
 
@@ -16,7 +14,6 @@ public class CreditsPopupController : MonoBehaviour
     public AudioClip audioClipButtonHoverSound;
     public AudioClip audioClipButtonClickSound;
     
-
     #region Prepare menu
     
     void OnEnable()

@@ -1,6 +1,8 @@
 
 using UnityEngine;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class DebugActionNode : ActionNode
 {
     public string message;

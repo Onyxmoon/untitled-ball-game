@@ -5,19 +5,21 @@ using UnityEngine.UI;
 #if UNITY_EDITOR
 using UnityEditor.Events;
 #endif
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class HUDController : MonoBehaviour
 {
-    private float _health = 1.0f, _energy = 1.0f;
-    private float _currentHealth = 1.0f, _currentEnergy = 1.0f;
-    private Image _healthBar, _energyBar;
+    private float _health = 1.0f, _progress;
+    private float _currentHealth = 1.0f, _currentProgress;
+    private Image _healthBar, _progressBar;
     private TextMeshProUGUI _bitCounter;
     private GameManager _gameManager;
 
     private void OnEnable()
     {
         _healthBar = GameObject.Find("Health/HealthBarImage").GetComponent<Image>();
-        _energyBar = GameObject.Find("Energy/EnergyBarImage").GetComponent<Image>();
+        _progressBar = GameObject.Find("Progress/ProgressBarImage").GetComponent<Image>();
         _bitCounter = GameObject.Find("Bits/BitsLabel (TMP)/Text (TMP)").GetComponent<TextMeshProUGUI>();
     }
 
@@ -30,12 +32,12 @@ public class HUDController : MonoBehaviour
     private void RegisterListenersOnGameManager()
     {
         #if UNITY_EDITOR
-            UnityEventTools.AddPersistentListener(_gameManager.onHealthDeltaChanged, OnHealthChanged);
-            UnityEventTools.AddPersistentListener(_gameManager.onEnergyDeltaChanged, OnEnergyChanged);
+            UnityEventTools.AddPersistentListener(_gameManager.onHealthChanged, OnHealthChanged);
+            UnityEventTools.AddPersistentListener(_gameManager.onProgressChanged, OnProgressChanged);
             UnityEventTools.AddPersistentListener(_gameManager.onBitsDeltaChanged, OnBitsChanged);
         #else
-            _gameManager.onHealthDeltaChanged.AddListener(OnHealthChanged);
-            _gameManager.onEnergyDeltaChanged.AddListener(OnEnergyChanged);
+            _gameManager.onHealthChanged.AddListener(OnHealthChanged);
+            _gameManager.onProgressChanged.AddListener(OnProgressChanged);
             _gameManager.onBitsDeltaChanged.AddListener(OnBitsChanged);
         #endif
     }
@@ -44,13 +46,13 @@ public class HUDController : MonoBehaviour
     {
         if (Math.Abs(_health - _currentHealth) > 0.001f)
         {
-            _currentHealth = Mathf.MoveTowards(_currentHealth, _health, Time.deltaTime);
+            _currentHealth = Mathf.MoveTowards(_currentHealth, _health, Time.unscaledDeltaTime);
             _healthBar.fillAmount = _currentHealth;
         }
-        else if (Math.Abs(_energy - _currentEnergy) > 0.001f)
+        else if (Math.Abs(_progress - _currentProgress) > 0.001f)
         {
-            _currentEnergy = Mathf.MoveTowards(_currentEnergy, _energy, Time.deltaTime);
-            _energyBar.fillAmount = _currentEnergy;
+            _currentProgress = Mathf.MoveTowards(_currentProgress, _progress, Time.unscaledDeltaTime);
+            _progressBar.fillAmount = _currentProgress;
         }
     }
 
@@ -59,9 +61,9 @@ public class HUDController : MonoBehaviour
         _health = healthInPercentile;
     }
 
-    public void OnEnergyChanged(float energyInPercentile)
+    public void OnProgressChanged(float progressInPercentile)
     {
-        _energy = energyInPercentile;
+        _progress = progressInPercentile;
     }
 
     public void OnBitsChanged(int currentBits)

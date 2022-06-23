@@ -4,7 +4,9 @@ using UnityEditor.Events;
 #endif
 using UnityEngine;
 using UnityEngine.InputSystem;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class Player : MonoBehaviour
 {
 

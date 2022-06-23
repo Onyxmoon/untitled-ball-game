@@ -1,4 +1,6 @@
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class RootNode : Node
 {
     public Node child;

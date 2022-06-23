@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class MainMenuVisuals : MonoBehaviour
 {
     public GameObject playerCamera;
@@ -38,7 +40,6 @@ public class MainMenuVisuals : MonoBehaviour
             _playerRigidbody.AddForce(movement * moveSpeedFacor);
         }
     }
-
 
     private void OnTriggerEnter(Collider other)
     {

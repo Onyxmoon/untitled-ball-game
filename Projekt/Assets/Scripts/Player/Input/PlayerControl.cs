@@ -3,7 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class PlayerControl : MonoBehaviour
 {
     // Player metrics
@@ -119,6 +121,21 @@ public class PlayerControl : MonoBehaviour
                                     * (maxJumpingForce * 0.4f), ForceMode.Impulse);
             }
 
+        }
+    }
+
+    public void OnPause(InputAction.CallbackContext context)
+    {
+        if (context.started)
+        {
+            if (GameManager.Instance.IsLevelPaused)
+            {
+                GameManager.Instance.LevelUnpaused();
+            }
+            else
+            {
+                GameManager.Instance.LevelPaused();
+            }
         }
     }
 

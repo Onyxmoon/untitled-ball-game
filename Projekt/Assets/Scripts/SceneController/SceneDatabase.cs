@@ -1,9 +1,9 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 [CreateAssetMenu(fileName = "SceneDatabase", menuName = "ScriptableObjects/SceneDatabase", order = 1)]
 public class SceneDatabase : ScriptableObject
 {
@@ -12,6 +12,11 @@ public class SceneDatabase : ScriptableObject
     public SceneData GetSceneData(int index)
     {
         return sceneDatas[index];
+    }
+
+    public IEnumerable<SceneData> GetSceneDatas()
+    {
+        return sceneDatas;
     }
 
     public SceneData GetSceneDataFromBuildIndex(int buildIndex)

@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+/// <summary>
+/// @Author Philipp Borucki, refactored into a generic verion and additional collision modes by Markus Huth
+/// </summary>
 public class BehaviourCollisionController : MonoBehaviour
 {
     private Extensions.CollisionInformation _collision;

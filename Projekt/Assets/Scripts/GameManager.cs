@@ -1,11 +1,14 @@
 using System;
-using System.Linq;
 using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using Random = UnityEngine.Random;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class GameManager : MonoBehaviour
 {
     // Singleton
@@ -23,21 +26,43 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public UnityEvent<float> onHealthDeltaChanged = new();
-    public UnityEvent<float> onEnergyDeltaChanged = new();
+    #region Events
+
+    public UnityEvent<float> onHealthChanged = new();
+    public UnityEvent<float> onProgressChanged = new();
     public UnityEvent<int> onBitsDeltaChanged = new();
     public UnityEvent<PlayerData> onLevelFailed = new();
     public UnityEvent<PlayerData> onLevelFinished = new();
+    public UnityEvent onLevelPaused = new();
+    public UnityEvent onLevelUnpaused = new();
     public UnityEvent<float[]> onMusicSpectrumChanged = new();
 
-    private PlayerData _playerData = new PlayerData();
-    private MusicMode _musicMode = MusicMode.Background;
-    private AudioAnalyzer _analyzer;
-    private SceneController _sceneController;
-    private HighscoreDatabase _highscoreDatabase;
-    private AudioSource _audioSource;
-    private Camera _camera;
+    #endregion
 
+    #region Attributes
+
+    private SceneController _sceneController;
+    
+    private PlayerData _playerData;
+    private MusicMode _musicMode = MusicMode.Background;
+    
+    private Camera _camera;
+    
+    private AudioAnalyzer _analyzer;
+    private AudioSource _audioSource;
+    
+    private HighscoreDatabase _highscoreDatabase;
+
+    private int _levelProgressUnits;
+
+    #endregion
+
+    #region Properties
+
+    public bool IsLevelPaused { get; private set; } = false;
+
+    #endregion
+    
     #region Control flow
 
     private void Awake()
@@ -51,7 +76,6 @@ public class GameManager : MonoBehaviour
             _instance = this;
             _playerData.Name = "Player";
             _playerData.Health = 1.0f;
-            _playerData.Energy = 1.0f;
             _playerData.Bits = 0;
         }
             
@@ -61,6 +85,13 @@ public class GameManager : MonoBehaviour
     {
         _sceneController = SceneController.Instance;
         _highscoreDatabase = Resources.Load<HighscoreDatabase>("HighscoreDatabase");
+        #if !UNITY_EDITOR
+            if (SaveGame.PersistedObjectExists("HighscoreDatabase"))
+            {
+                _highscoreDatabase = SaveGame.LoadObject<HighscoreDatabase>("HighscoreDatabase");
+            }
+        #endif
+        
         _audioSource = GetComponent<AudioSource>();
         _analyzer = GetComponent<AudioAnalyzer>();
         _analyzer.onSpectrumChanged.AddListener(spectrum => onMusicSpectrumChanged.Invoke(spectrum));
@@ -82,24 +113,24 @@ public class GameManager : MonoBehaviour
     public void HealthDeltaChanged(float delta)
     {
         _playerData.Health = Mathf.Clamp01(_playerData.Health + delta);
-        onHealthDeltaChanged.Invoke(_playerData.Health);
+        onHealthChanged.Invoke(_playerData.Health);
         
         if (_playerData.Health <= 0)
         {
-            onLevelFailed.Invoke(_playerData);
+            LevelFailed();
         }
-    }
-    
-    public void EnergyDeltaChanged(float delta)
-    {
-        _playerData.Energy = Mathf.Clamp01(_playerData.Energy + delta);
-        onEnergyDeltaChanged.Invoke(_playerData.Energy);
     }
     
     public void BitsDeltaChanged(int delta)
     {
         _playerData.Bits = _playerData.Bits + delta >= 0 ? _playerData.Bits + delta : 0;
         onBitsDeltaChanged.Invoke(_playerData.Bits);
+    }
+    
+    public void ProgressDeltaChanged(int progressUnits)
+    {
+        _playerData.ProgressUnits = Math.Clamp(_playerData.ProgressUnits + progressUnits, 0, _levelProgressUnits);
+        onProgressChanged.Invoke((float)_playerData.ProgressUnits / _levelProgressUnits);
     }
 
     #endregion
@@ -112,12 +143,42 @@ public class GameManager : MonoBehaviour
         {
             case CollectibleType.Bit:
                 BitsDeltaChanged(1);
+                MakeProgress(CollectibleType.Bit);
                 return true;
             default:
                 throw new ArgumentOutOfRangeException(nameof(type), type, null);
         }
     }
     
+    #endregion
+
+    #region Progress control
+
+    public void RegisterForLevelProgress(int progressUnits)
+    {
+        _levelProgressUnits += progressUnits;
+        onProgressChanged.Invoke((float)_playerData.ProgressUnits / _levelProgressUnits);
+    }
+    
+    public void RegisterForLevelProgress(CollectibleType collectibleType)
+    {
+        RegisterForLevelProgress(collectibleType switch
+        {
+            CollectibleType.Bit => 1,
+            _ => 0
+        });
+    }
+
+    private void MakeProgress(CollectibleType collectibleType)
+    {
+        ProgressDeltaChanged(collectibleType switch
+        {
+            CollectibleType.Bit => 1,
+            _ => 0
+        });
+        
+    }
+
     #endregion
 
     #region Scene and level control
@@ -132,8 +193,27 @@ public class GameManager : MonoBehaviour
     {
         onLevelFinished.Invoke(_playerData);
         _highscoreDatabase.SaveHighscoreForLevel(_sceneController.GetSceneInformation().buildIndex, 
-            TimeSpan.FromSeconds(Time.timeSinceLevelLoad));
+            Time.timeSinceLevelLoad, 
+            _levelProgressUnits == 0 ? 0 : (float)_playerData.ProgressUnits / _levelProgressUnits, 
+            _playerData.Bits);
+        #if !UNITY_EDITOR
+            SaveGame.PersistObject(_highscoreDatabase, "HighscoreDatabase");
+        #endif
         Time.timeScale = 0;
+    }
+
+    public void LevelPaused()
+    {
+        Time.timeScale = 0;
+        IsLevelPaused = true;
+        onLevelPaused.Invoke();
+    }
+
+    public void LevelUnpaused()
+    {
+        Time.timeScale = 1;
+        IsLevelPaused = false;
+        onLevelUnpaused.Invoke();
     }
 
     public void ReturnToMenu()
