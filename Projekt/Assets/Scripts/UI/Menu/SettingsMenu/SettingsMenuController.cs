@@ -1,11 +1,12 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using System.Linq;
 using UnityEngine.Audio;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class SettingsMenuController : MonoBehaviour
 {
 

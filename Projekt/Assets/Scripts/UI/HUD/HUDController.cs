@@ -5,7 +5,9 @@ using UnityEngine.UI;
 #if UNITY_EDITOR
 using UnityEditor.Events;
 #endif
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class HUDController : MonoBehaviour
 {
     private float _health = 1.0f, _progress;

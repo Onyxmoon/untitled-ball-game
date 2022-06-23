@@ -1,5 +1,7 @@
 using UnityEngine;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public abstract class Node : ScriptableObject
 {
     [HideInInspector] public State state = State.Active;

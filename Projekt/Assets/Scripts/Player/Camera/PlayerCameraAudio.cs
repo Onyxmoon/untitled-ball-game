@@ -1,7 +1,9 @@
 using System;
 using System.Linq;
 using UnityEngine;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 [RequireComponent(typeof(Camera))]
 public class PlayerCameraAudio : MonoBehaviour
 {

@@ -3,7 +3,9 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class MainMenuController : MonoBehaviour
 {
 
@@ -50,7 +52,6 @@ public class MainMenuController : MonoBehaviour
             {
                 soundAudioSource.PlayOneShot(audioClipButtonHoverSound);
             });
-            
             
             // Set click sound
             button.clicked += delegate

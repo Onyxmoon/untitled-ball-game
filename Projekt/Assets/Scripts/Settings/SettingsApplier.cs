@@ -1,7 +1,9 @@
 using System;
 using UnityEngine;
 using UnityEngine.Audio;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class SettingsApplier : MonoBehaviour
 {
     public AudioMixer audioMixer;
@@ -10,7 +12,6 @@ public class SettingsApplier : MonoBehaviour
     {
         LoadAndApplySettings();
     }
-
 
     #region Setting groups
 

@@ -7,6 +7,9 @@ using Random = UnityEngine.Random;
 namespace Shader
 {
 #if UNITY_EDITOR
+    /// <summary>
+    /// @Author Philipp Borucki
+    /// </summary>
     public class HologramShaderEditor : ShaderGUI
     {
         private List<MaterialProperty> propertiesList = new List<MaterialProperty>();

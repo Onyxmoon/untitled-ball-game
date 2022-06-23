@@ -3,7 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class PlayerControl : MonoBehaviour
 {
     // Player metrics

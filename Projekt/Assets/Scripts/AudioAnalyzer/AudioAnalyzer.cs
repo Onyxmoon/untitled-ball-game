@@ -3,7 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 [RequireComponent(typeof(AudioSource))]
 public class AudioAnalyzer : MonoBehaviour
 {

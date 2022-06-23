@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+/// <summary>
+/// @Author Markus Huth
+/// </summary>
 public class HiveDisableAllProjectiles : ActionNode
 {
     private SpooferHiveController _spooferHiveController;

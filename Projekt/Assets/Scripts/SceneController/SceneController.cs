@@ -4,7 +4,9 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class SceneController : MonoBehaviour
 {
     // Singleton
@@ -18,7 +20,6 @@ public class SceneController : MonoBehaviour
                 var gameObject = new GameObject();
                 gameObject.AddComponent<SceneController>();
             }
-
             return _instance;
         }
     }
@@ -38,7 +39,6 @@ public class SceneController : MonoBehaviour
             _instance = this;
             _instance.sceneDatabase = Resources.Load<SceneDatabase>("SceneDatabase");
         }
-            
     }
 
     private void Start()
@@ -58,7 +58,6 @@ public class SceneController : MonoBehaviour
     }
 
     #region Scene control
-
     public void ReloadScene()
     {
         LoadScene(_currentScene.buildIndex, LoadSceneMode.Single);

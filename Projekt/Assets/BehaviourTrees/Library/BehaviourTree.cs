@@ -12,7 +12,9 @@ using UnityEngine;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 [CreateAssetMenu]
 public class BehaviourTree : ScriptableObject
 {
@@ -58,7 +60,6 @@ public class BehaviourTree : ScriptableObject
     {
         Undo.RecordObject(this, "Behaviour Tree – Deleted node");
         nodes.Remove(node);
-        //AssetDatabase.RemoveObjectFromAsset(node);
         Undo.DestroyObjectImmediate(node);
         AssetDatabase.SaveAssets();
     }

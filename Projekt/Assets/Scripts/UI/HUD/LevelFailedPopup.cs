@@ -5,7 +5,9 @@ using UnityEngine.UI;
 #if UNITY_EDITOR
 using UnityEditor.Events;
 #endif
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class LevelFailedPopup : MonoBehaviour
 {
     public Button buttonRestart, buttonClose;
@@ -15,8 +17,6 @@ public class LevelFailedPopup : MonoBehaviour
     private CanvasGroup _canvasGroup;
     private float desiredAlpha = 0.0f;
     
-    
-
     // Start is called before the first frame update
     void Start()
     {

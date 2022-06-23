@@ -1,8 +1,9 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 [CreateAssetMenu(fileName = "HighscoreDatabase", menuName = "ScriptableObjects/HighscoreDatabase", order = 1)]
 public class HighscoreDatabase : ScriptableObject
 {

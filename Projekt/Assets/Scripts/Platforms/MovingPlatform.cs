@@ -2,27 +2,24 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+/// <summary>
+/// @Author Markus Huth
+/// </summary>
 [RequireComponent(typeof(Rigidbody))]
 public class MovingPlatform : MonoBehaviour
 {
     public Vector3 startPosPath = new Vector3(0, 0, 0);
     public Vector3 endPosPath = new Vector3(0, 0, 0);
     public Vector3 movementTime = new Vector3(0, 0, 0);
-
     public bool easeInOut;
     public bool easeInMiddle;
-
-
     [Range(0.0f, 1.0f)]
     public float platformStartingPosition = 0.0f;
     
     private Rigidbody rb;
-    
     private Vector3 lowPos = new Vector3(0, 0, 0);
     private Vector3 highPos = new Vector3(0, 0, 0);
     private Vector3 distances = new Vector3(0, 0, 0);
-
     private AnimationCurve positionCurve;
     private Vector3 elapsedTime = new Vector3(0, 0, 0);
     private Vector3 evaluatedSpeed = new Vector3(0, 0, 0);
@@ -35,14 +32,11 @@ public class MovingPlatform : MonoBehaviour
         distances.x = Mathf.Abs(highPos.x - lowPos.x);
         distances.y = Mathf.Abs(highPos.y - lowPos.y);
         distances.z = Mathf.Abs(highPos.z - lowPos.z);
-
         // Setting the Position the platform will start in by adjusting the time it is starting with
         elapsedTime = new Vector3(platformStartingPosition * movementTime.x, platformStartingPosition * movementTime.y, platformStartingPosition * movementTime.z);
-        
         if(easeInOut) {
             if(easeInMiddle)
             {   
-                
                 float middleTangent = 0.5f;
                 float middleWeight = 1.0f/3.0f;
                 Keyframe[] keyframes = new Keyframe[3];
@@ -56,25 +50,16 @@ public class MovingPlatform : MonoBehaviour
                 keyframes[1].outTangent = middleTangent;
                 keyframes[1].inWeight = middleWeight;
                 keyframes[1].outWeight = middleWeight;
-
                 positionCurve = new AnimationCurve(keyframes);
             } else if (!easeInMiddle){
                 positionCurve = AnimationCurve.EaseInOut(0.0f, 0.0f, 1.0f, 1.0f);
             }
-            
         }
         else if(!easeInOut) {
             positionCurve = AnimationCurve.Linear(0.0f, 0.0f, 1.0f, 1.0f);
         }
         positionCurve.preWrapMode = WrapMode.PingPong;
         positionCurve.postWrapMode = WrapMode.PingPong;
-
-
-    }
-
-    void Update()
-    {
-        
     }
     void FixedUpdate()
     {
@@ -88,7 +73,6 @@ public class MovingPlatform : MonoBehaviour
         if(movementTime.z != 0) {
         evaluatedSpeed.z = Mathf.Abs(elapsedTime.z/movementTime.z);
         }
-
         // Resetting elapsed Times after a full loop to prevent them to go to infinity
         if(evaluatedSpeed.x >= 2.0f){
             elapsedTime.x = elapsedTime.x - (2.0f * Mathf.Abs(movementTime.x));
@@ -99,8 +83,6 @@ public class MovingPlatform : MonoBehaviour
         if(evaluatedSpeed.z >= 2.0f){
             elapsedTime.z = elapsedTime.z - (2.0f * Mathf.Abs(movementTime.z));
         }
-        
-        
         internalMovement.x = positionCurve.Evaluate(evaluatedSpeed.x) * distances.x;
         internalMovement.y = positionCurve.Evaluate(evaluatedSpeed.y) * distances.y;
         internalMovement.z = positionCurve.Evaluate(evaluatedSpeed.z) * distances.z;
@@ -108,7 +90,6 @@ public class MovingPlatform : MonoBehaviour
         elapsedTime.x += Time.deltaTime;
         elapsedTime.y += Time.deltaTime;
         elapsedTime.z += Time.deltaTime;
-        
     }
 
 

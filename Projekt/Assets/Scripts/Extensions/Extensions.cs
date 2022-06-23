@@ -1,7 +1,9 @@
 using System;
 using JetBrains.Annotations;
 using UnityEngine;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public static class Extensions
 {
 
