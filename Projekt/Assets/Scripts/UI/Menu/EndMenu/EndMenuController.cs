@@ -24,6 +24,12 @@ public class EndMenuController : MonoBehaviour
     {
         // Get highscore database
         _highscoreDatabase = Resources.Load<HighscoreDatabase>("HighscoreDatabase");
+        #if !UNITY_EDITOR
+        if (SaveGame.PersistedObjectExists("HighscoreDatabase"))
+        {
+            _highscoreDatabase = SaveGame.LoadObject<HighscoreDatabase>("HighscoreDatabase");
+        }
+        #endif
         
         // Get scene controller
         _sceneController = SceneController.Instance;

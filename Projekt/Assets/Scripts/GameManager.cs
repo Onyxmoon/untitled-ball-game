@@ -1,6 +1,8 @@
 using System;
 using System.Linq;
 using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
@@ -59,8 +61,7 @@ public class GameManager : MonoBehaviour
     public bool IsLevelPaused { get; private set; } = false;
 
     #endregion
-
-
+    
     #region Control flow
 
     private void Awake()
@@ -83,6 +84,13 @@ public class GameManager : MonoBehaviour
     {
         _sceneController = SceneController.Instance;
         _highscoreDatabase = Resources.Load<HighscoreDatabase>("HighscoreDatabase");
+        #if !UNITY_EDITOR
+            if (SaveGame.PersistedObjectExists("HighscoreDatabase"))
+            {
+                _highscoreDatabase = SaveGame.LoadObject<HighscoreDatabase>("HighscoreDatabase");
+            }
+        #endif
+        
         _audioSource = GetComponent<AudioSource>();
         _analyzer = GetComponent<AudioAnalyzer>();
         _analyzer.onSpectrumChanged.AddListener(spectrum => onMusicSpectrumChanged.Invoke(spectrum));
@@ -187,6 +195,9 @@ public class GameManager : MonoBehaviour
             Time.timeSinceLevelLoad, 
             (float)_playerData.ProgressUnits / _levelProgressUnits, 
             _playerData.Bits);
+        #if !UNITY_EDITOR
+            SaveGame.PersistObject(_highscoreDatabase, "HighscoreDatabase");
+        #endif
         Time.timeScale = 0;
     }
 

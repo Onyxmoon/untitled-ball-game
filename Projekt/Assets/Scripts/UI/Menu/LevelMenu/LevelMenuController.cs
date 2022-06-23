@@ -39,6 +39,12 @@ public class LevelMenuController : MonoBehaviour
         // Get data sources
         _sceneController = SceneController.Instance;
         _highscoreDatabase = Resources.Load<HighscoreDatabase>("HighscoreDatabase");
+        #if !UNITY_EDITOR
+        if (SaveGame.PersistedObjectExists("HighscoreDatabase"))
+        {
+            _highscoreDatabase = SaveGame.LoadObject<HighscoreDatabase>("HighscoreDatabase");
+        }
+        #endif
         
         // Get components
         _uiDocument = GetComponent<UIDocument>();
@@ -171,8 +177,9 @@ public class LevelMenuController : MonoBehaviour
         
         return (_highscoreDatabase.GetHighscoreDatabase()
             .Exists(data => data.sceneBuildIndex == _levelList[levelIndex].sceneBuildIndex) 
-               || (levelIndex - 1 > 0 && _highscoreDatabase.GetHighscoreDatabase()
-            .Exists(data => data.sceneBuildIndex == _levelList[levelIndex - 1].sceneBuildIndex)));
+               || (levelIndex - 1 >= 0 && _highscoreDatabase.GetHighscoreDatabase()
+            .Exists(data => data.sceneBuildIndex == _levelList[levelIndex - 1].sceneBuildIndex))
+               || levelIndex == 0);
     }
 
     #endregion
