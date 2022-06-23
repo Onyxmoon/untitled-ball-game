@@ -1,0 +1,185 @@
+\documentclass[a4paper,10pt,landscape]{article}
+\usepackage{fontspec}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel} 
+\usepackage{amssymb,amsmath,amsthm,amsfonts}
+\usepackage{multicol,multirow}
+\usepackage{calc}
+\usepackage{ifthen}
+\usepackage[landscape]{geometry}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue]{hyperref}
+
+
+\ifthenelse{\lengthtest { \paperwidth = 11in}}
+    { \geometry{top=.5in,left=.5in,right=.5in,bottom=.5in} }
+	{\ifthenelse{ \lengthtest{ \paperwidth = 297mm}}
+		{\geometry{top=1cm,left=1cm,right=1cm,bottom=2cm} }
+		{\geometry{top=1cm,left=1cm,right=1cm,bottom=2cm} }
+	}
+\pagestyle{empty}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%x
+                                {\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0mm}%
+                                {-1explus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%
+                                {\normalfont\normalsize\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {1ex plus .2ex}%
+                                {\normalfont\small\bfseries}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt plus 0.5ex}
+% -----------------------------------------------------------------------
+
+\begin{document}
+
+\raggedright
+\footnotesize
+
+\begin{center}
+     \Large{\textbf{Untitled Ball Game: Kurzanleitung}} \\
+\vspace{10pt}
+\end{center}
+\begin{multicols*}{3}
+\setlength{\premulticols}{10pt}
+\setlength{\postmulticols}{10pt}
+\setlength{\multicolsep}{1pt}
+\setlength{\columnsep}{2pt}
+
+\section{Einführung}
+Diese Kurzanleitung soll Hinweise zum Spielen von »Untitled Ball Game« geben. Ein Spiel, welches im Rahmen der Veranstaltung »Spieleprogrammierung« im Sommersemester 2022 an der Hochschule Flensburg entstanden ist.
+
+\section{Grundidee und Spielziel}
+In diesem Spiel geht es darum, den Spieler-Charakter durch freischwebende Plattformer-Level mit steigendem Schwierigkeitsgrad zu steuern. Der sphärische Spieler-Charakter stellt dabei ein IP-Paket da, welches seine verlorene Bits einsammeln muss und währendessen dabei auf Herausforderungen im Level trifft, dessen Ende es erreichen muss.
+
+\section{Hauptmenü}
+Das Hauptmenü stellt verschiedene Optionen bereit:
+
+\subsection{»Start Game«}
+Startet das Spiel, beginnend beim ersten Level.
+
+\subsection{»Select Level«}
+Hier kann ein bereits erreichtes Level direkt angewählt werden. Des Weiteren stehen auch die besten Werte, welche in einem Level errungen wurden, bereit.
+
+\subsection{»Settings«}
+In den Einstellungen können folgende Anpassungen vorgenommen werden:
+\begin{itemize}
+    \item Grafik
+    \begin{itemize}
+        \item Auflösung
+        \item Fenstermodus
+        \item Qualität
+    \end{itemize}
+    \item Sound
+    \begin{itemize}
+        \item Gesamt-Lautstärke
+        \item Musik-Lautstärke
+        \item Effekt-Lautstärke (vorbereitend)
+    \end{itemize}
+    \item Game
+    \begin{itemize}
+        \item Kamera-Modus (Siehe auch Steuerung)
+    \end{itemize}
+\end{itemize}
+
+\subsection{»Credits«}
+Zeigt Informationen über die Autoren dieses Spiels.
+
+\subsection{»Quit«}
+Beendet das Spiel.
+
+\section{Steuerung}
+Die Steuerung erfolgt primär mit Maus \& Tastatur. In dieser Kurzanleitung wird die Bedienung mit Maus \& Tastatur beschrieben. Die Steuerung mit anderen Controllern-Typen ist vorgesehen und vorbereitet.
+
+\vspace{8pt}
+\begin{tabular}{ll}
+\emph{Beschreibung} & \emph{Kommando}\\
+Fortbewegung & WASD-Layout oder Pfeiltasten\\
+Springen & Leertaste\\
+Kamermodus ändern & C-Taste\\
+Pausieren / Menü & ESC-Taste
+\end{tabular}
+
+\vspace{8pt}
+Es gibt drei Kamera-Modi:
+\begin{itemize}
+    \item \textbf{Statische Kamera (einstellbar mit rechter Maustaste).}\newline 
+    Der Spieler bewegt sich statisch in feste Richtungen
+    \item \textbf{Fixierte Kamerarichtung (einstellbar mit rechter Maustaste).}\newline 
+    Der Spieler bewegt sich in Blickrichtung der Kamera. Die Kamera-Position kann manuell angepasst werden.
+    \item \textbf{Dynamische Kamerarichtung.}\newline
+    Der Spieler bewegt sich in Blickrichtung. Die Kamera rotiert sich mit der Ausrichtung des Spielers.
+\end{itemize}
+
+\section{Levelelemente}
+Level werden prozedural (fester Seed) generiert und bestehen aus verschiedenen Plattformen bzw. Elementen, welche spielbar angeordnet werden.
+
+\subsection{Firewall}
+Die Firewall lässt den Spieler erst passieren, wenn der Sensor auf der Plattform neben ihr betätigt wurde. Ansonsten stößt diese den Spieler ab und verursacht Schaden. 
+\newline\newline
+\textbf{Vorsicht: Es handelt sich um einen Zeitschalter. Eile ist gefragt!}
+
+\subsection{Speed-Plattform}
+Speed-Plattformen (erkennbar an den pfeilförmigen violetten Speedpads) ermöglichen dem Spieler, für kurze Zeit schneller zu rollen. Allerdings ist dies nicht immer nur von Vorteil.
+
+\subsection{Laser-Plattform}
+Auf Laser-Plattformen muss der Spieler einem Laser ausweichen, welcher sich horizontal auf der Plattform vor und zurück bewegt. Der Spieler kann ihn überspringen, wird aber bei Berührung abgestoßen und bekommt Schaden.
+
+\subsection{Flip-Plattform}
+Die Flip-Plattform hält garantiert eine Belohnung in Form von Bits bereit, hat aber leider den Nebeneffekt, dass diese sich längs kippt, wenn der Spieler auf einer Seite verweilt.
+\newline\newline
+\textbf{Vorsicht: Rollt der Spieler herunter, kann er schnell das Level unschön »verlassen«}
+
+\subsection{Spoofer-Plattform}
+Größere Plattformen beherbergen manchmal ein Spoofer-Hive und der Schwarm ist auch nicht weit. Die kleinen Spoofer werden, sobald der Spieler in der Nähe ist, versuchen diesen zu attakieren und dabei auch von der Plattform zu schubsen. Entweder wird geschickt ausgewichen oder man wählt den direkten Weg und schubst das Hive von der Plattform. Die Spoofer werden ihre Behausung schnell vermissen und ihr nachjagen. Auch diese Plattformen halten garantiert Belohnungen bereit.
+
+\section{Ressources von Dritten}
+Es wurde versucht, auf Snippets sowie Ressourcen von Dritten zu verzichten. Wenn es doch zu Ähnlichkeiten kommen sollte, ist dies nicht beabsichtigt.
+
+\begin{itemize}
+\item Musik \& Sounds
+\begin{itemize}
+    \item Druid Music (CC0)
+    
+    \url{https://druidmusic1.bandcamp.com/}
+    \item Artist Music (CC0)
+    
+    \url{https://soundcloud.com/artistmusic-cc0}
+    \item Alphabet Material Sounds
+    
+    \url{https://material.io/design/sound/sound-resources.html}
+\end{itemize}
+
+\item 
+Grafiken
+
+\begin{itemize}
+    \item Logo der Hochschule Flensburg
+\end{itemize}
+\item
+Fonts
+
+\begin{itemize}
+    \item \emph{Technor} von Indian Type Foundry
+    
+    \url{https://www.fontshare.com/fonts/technor}
+\end{itemize}
+
+\item
+Weitere Inspirationsquellen werden im Quellcode an den spezifischen Stellen vermerkt.
+
+\end{itemize}
+\vfill
+\hrule
+\smallskip
+
+\noindent Philipp {\sc Borucki}\\
+Markus L. {\sc Huth}
+\end{multicols*}
+
+\end{document}
