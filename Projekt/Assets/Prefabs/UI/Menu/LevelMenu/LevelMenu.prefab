@@ -65,9 +65,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   levelListItem: {fileID: 9197481963319205126, guid: 12fb7e41d54412946a26458f2a262fe6,
     type: 3}
-  soundAudioSource: {fileID: 0}
-  audioClipButtonHoverSound: {fileID: 0}
-  audioClipButtonClickSound: {fileID: 0}
+  soundAudioSource: {fileID: 4939342808966084864}
+  audioClipButtonHoverSound: {fileID: 8300000, guid: 23c5033e778b94aa0b223272690d5844,
+    type: 3}
+  audioClipButtonClickSound: {fileID: 8300000, guid: 599a4f0411054a4498b45e6cd36c35a0,
+    type: 3}
 --- !u!82 &4939342808966084864
 AudioSource:
   m_ObjectHideFlags: 0
