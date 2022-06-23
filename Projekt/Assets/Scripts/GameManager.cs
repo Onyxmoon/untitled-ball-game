@@ -36,6 +36,8 @@ public class GameManager : MonoBehaviour
 
     #endregion
 
+    #region Attributes
+
     private SceneController _sceneController;
     
     private PlayerData _playerData;
@@ -49,6 +51,14 @@ public class GameManager : MonoBehaviour
     private HighscoreDatabase _highscoreDatabase;
 
     private int _levelProgressUnits;
+
+    #endregion
+
+    #region Properties
+
+    public bool IsLevelPaused { get; private set; } = false;
+
+    #endregion
 
 
     #region Control flow
@@ -183,12 +193,14 @@ public class GameManager : MonoBehaviour
     public void LevelPaused()
     {
         Time.timeScale = 0;
+        IsLevelPaused = true;
         onLevelPaused.Invoke();
     }
 
     public void LevelUnpaused()
     {
         Time.timeScale = 1;
+        IsLevelPaused = false;
         onLevelUnpaused.Invoke();
     }
 

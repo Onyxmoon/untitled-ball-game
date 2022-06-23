@@ -19,13 +19,16 @@ public class LevelPausedPopup : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        // Register listeners in game manager
         _gameManager = GameManager.Instance;
         #if UNITY_EDITOR
             UnityEventTools.AddPersistentListener(_gameManager.onLevelPaused, OnLevelPaused);
+            UnityEventTools.AddPersistentListener(_gameManager.onLevelUnpaused, OnLevelUnpaused);
         #else
-            _gameManager.onLevelPaused.AddListener(OnLevelPaused);    
+            _gameManager.onLevelPaused.AddListener(OnLevelPaused); 
+            _gameManager.onLevelUnpaused.AddListener(OnLevelUnpaused);  
         #endif
-        
+
         // Wire and setup ui
         buttonContinue.onClick.AddListener(ActionButtonContinue);
         buttonExit.onClick.AddListener(ActionButtonExit);
@@ -47,9 +50,14 @@ public class LevelPausedPopup : MonoBehaviour
         _gameManager.ReturnToMenu();
     }
 
-    public void OnLevelPaused()
+    private void OnLevelPaused()
     {
         ShowPopup();
+    }
+    
+    private void OnLevelUnpaused()
+    {
+        HidePopup();
     }
 
     #endregion

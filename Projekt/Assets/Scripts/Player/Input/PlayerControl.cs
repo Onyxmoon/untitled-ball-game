@@ -126,7 +126,14 @@ public class PlayerControl : MonoBehaviour
     {
         if (context.started)
         {
-            GameManager.Instance.LevelPaused();
+            if (GameManager.Instance.IsLevelPaused)
+            {
+                GameManager.Instance.LevelUnpaused();
+            }
+            else
+            {
+                GameManager.Instance.LevelPaused();
+            }
         }
     }
 
