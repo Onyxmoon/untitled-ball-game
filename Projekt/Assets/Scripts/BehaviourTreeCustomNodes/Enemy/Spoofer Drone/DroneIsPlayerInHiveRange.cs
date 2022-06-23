@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+/// <summary>
+/// @Author Markus Huth
+/// </summary>
 public class DroneIsPlayerInHiveRange : ActionNode
 {
     private SpooferController _spooferController;

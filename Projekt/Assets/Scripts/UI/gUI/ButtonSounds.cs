@@ -1,10 +1,8 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.UI;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class ButtonSounds : MonoBehaviour, IPointerEnterHandler, IPointerDownHandler
 {
 

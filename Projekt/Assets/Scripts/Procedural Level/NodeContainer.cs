@@ -2,12 +2,14 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+/// <summary>
+/// @Author Markus Huth
+/// </summary>
 [ExecuteAlways, RequireComponent(typeof(TileSize))]
 public class NodeContainer : MonoBehaviour
 {
-    private TileSize MyTileSize;
-    
     [SerializeField]private List<LevelNode> nodeGroup;
+    private TileSize MyTileSize;
     void Start()
     {
         MyTileSize = GetComponent<TileSize>();
@@ -15,10 +17,6 @@ public class NodeContainer : MonoBehaviour
         {
         AssumeNodes();
         }
-    }
-    void Update()
-    {
-        
     }
     void AssumeNodes(){
         nodeGroup = new List<LevelNode>();

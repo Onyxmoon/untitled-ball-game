@@ -1,11 +1,11 @@
-using System;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 #if UNITY_EDITOR
 using UnityEditor.Events;
 #endif
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class LevelPausedPopup : MonoBehaviour
 {
     public Button buttonContinue, buttonExit;
@@ -14,8 +14,6 @@ public class LevelPausedPopup : MonoBehaviour
     private CanvasGroup _canvasGroup;
     private float desiredAlpha = 0.0f;
     
-    
-
     // Start is called before the first frame update
     void Start()
     {

@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class FlipPlatform : MonoBehaviour
 {
     public float maxAngle = 45;

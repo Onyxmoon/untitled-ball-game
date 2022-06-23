@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public struct PlayerData
 {
     public string Name { get; set; }

@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class EndMenuVisuals : MonoBehaviour
 {
     public GameObject playerCamera;
@@ -24,7 +26,6 @@ public class EndMenuVisuals : MonoBehaviour
         var cameraPos = playerCamera.transform.position;
         cameraPos.x = transform.position.x + _startXOffset;
         playerCamera.transform.position = cameraPos;
-        
     }
 
     private void FixedUpdate()

@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+/// <summary>
+/// @Author Markus Huth
+/// </summary>
 public class RotateToTarget
 {
     public static Quaternion RotateThisToTarget(Transform thisTransform, Vector3 targetPosition, float maxRotationDelta, float weight)

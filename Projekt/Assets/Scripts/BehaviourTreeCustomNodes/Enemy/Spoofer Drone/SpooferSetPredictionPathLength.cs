@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+/// <summary>
+/// @Author Markus Huth
+/// </summary>
 public class SpooferSetPredictionPathLength : ActionNode
 {
     public float pathlength = 100f;

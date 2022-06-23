@@ -3,7 +3,9 @@ using UnityEngine.Events;
 #if UNITY_EDITOR
 using UnityEditor.Events;
 #endif
-
+/// <summary>
+/// @Author Markus Huth, with elemnets from Philipp Borucki
+/// </summary>
 [RequireComponent(typeof(Rigidbody), typeof(SphereCollider))]
 public class SpooferController : MonoBehaviour
 {
@@ -37,24 +39,26 @@ public class SpooferController : MonoBehaviour
             objectCollision = collisionCollider;
         }
     }
-
+    /// <summary>
+    /// @Author Philipp Borucki, changed by Markus Huth into a self repelling function
+    /// </summary>
     public void RepelFromCollidingObject(float localRepelForce)
     {
         if (objectCollision != null)
         {
             Vector3 vecToCollision = transform.position - objectCollision.ClosestPointOnBounds(transform.position);
             float strengthDistanceFactor = _sphereCollider.radius - vecToCollision.magnitude;
-            //float strengthDistanceFactor = 1f/vecToCollision.magnitude;
             _rigidbody
                 .AddForce((vecToCollision.normalized) * localRepelForce, ForceMode.Impulse);
             objectCollision = null;
         }
     }
-
+    /// <summary>
+    /// @Author Philipp Borucki
+    /// </summary>
     public void FixedUpdate()
     {
         transform.rotation = Quaternion.Slerp(primaryMovementRotationUpdate, secondaryMovementRotationUpdate, 0.5f);
-        //transform.rotation = secondaryMovementRotationUpdate*primaryMovementRotationUpdate;
 
         Vector3 movement = transform.rotation * Vector3.forward;
         // If direction delta >= 25 degrees, else normal force

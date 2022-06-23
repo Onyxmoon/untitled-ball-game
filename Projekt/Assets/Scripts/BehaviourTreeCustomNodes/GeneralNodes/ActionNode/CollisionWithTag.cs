@@ -2,7 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-
+/// <summary>
+/// @Author Philipp Borucki, refactored by Markus Huth into a generic version
+/// </summary>
 public class CollisionWithTag : ActionNode
 
 {

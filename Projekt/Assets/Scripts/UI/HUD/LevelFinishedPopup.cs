@@ -5,7 +5,9 @@ using UnityEngine.UI;
 #if UNITY_EDITOR
 using UnityEditor.Events;
 #endif
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class LevelFinishedPopup : MonoBehaviour
 {
     public Button buttonNextLevel, buttonClose;
@@ -14,7 +16,6 @@ public class LevelFinishedPopup : MonoBehaviour
     private GameManager _gameManager;
     private CanvasGroup _canvasGroup;
     private float desiredAlpha = 0.0f;
-
 
     // Start is called before the first frame update
     private void Start()
@@ -26,7 +27,6 @@ public class LevelFinishedPopup : MonoBehaviour
         #else
             _gameManager.onLevelFinished.AddListener(OnLevelFinished);    
         #endif
-
         // Wire and setup ui
         buttonClose.onClick.AddListener(OnButtonClose);
         buttonNextLevel.onClick.AddListener(OnButtonNextLevel);
@@ -53,7 +53,6 @@ public class LevelFinishedPopup : MonoBehaviour
     }
 
     #endregion
-
 
     // Update is called once per frame
     void Update()

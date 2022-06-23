@@ -4,7 +4,9 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class EndMenuController : MonoBehaviour
 {
 

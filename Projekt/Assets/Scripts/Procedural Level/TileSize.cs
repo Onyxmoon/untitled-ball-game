@@ -3,6 +3,9 @@ using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
 [ExecuteAlways]
+/// <summary>
+/// @Author Markus Huth, with effiency adjustments by Philipp Borucki
+/// </summary>
 public class TileSize : MonoBehaviour
 {
     Collider myCollider;
@@ -15,9 +18,7 @@ public class TileSize : MonoBehaviour
     void Start()
     {
         myCollider = GetComponent<Collider>();
-
     }
-
 
     void Update()
     {

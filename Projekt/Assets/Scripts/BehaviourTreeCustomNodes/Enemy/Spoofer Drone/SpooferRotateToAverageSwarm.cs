@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+/// <summary>
+/// @Author Markus Huth
+/// </summary>
 public class SpooferRotateToAverageSwarm : ActionNode
 {
     [Range(0.0f, 360.0f)]

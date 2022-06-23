@@ -3,7 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class CollectibleBitController : MonoBehaviour
 {
     public Vector3 angularVelocity;

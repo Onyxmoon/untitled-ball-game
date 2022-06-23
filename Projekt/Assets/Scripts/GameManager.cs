@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
@@ -7,7 +6,9 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using Random = UnityEngine.Random;
-
+/// <summary>
+/// @Author Philipp Borucki
+/// </summary>
 public class GameManager : MonoBehaviour
 {
     // Singleton
