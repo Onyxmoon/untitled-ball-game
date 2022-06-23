@@ -194,7 +194,7 @@ public class GameManager : MonoBehaviour
         onLevelFinished.Invoke(_playerData);
         _highscoreDatabase.SaveHighscoreForLevel(_sceneController.GetSceneInformation().buildIndex, 
             Time.timeSinceLevelLoad, 
-            (float)_playerData.ProgressUnits / _levelProgressUnits, 
+            _levelProgressUnits == 0 ? 0 : (float)_playerData.ProgressUnits / _levelProgressUnits, 
             _playerData.Bits);
         #if !UNITY_EDITOR
             SaveGame.PersistObject(_highscoreDatabase, "HighscoreDatabase");

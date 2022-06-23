@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 /// <summary>
 /// @Author Philipp Borucki
+/// Inspired by minim for P5 and Algorithmic Beat Mapping in Unity by Jesse
 /// </summary>
 [RequireComponent(typeof(AudioSource))]
 public class AudioAnalyzer : MonoBehaviour
